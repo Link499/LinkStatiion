@@ -1,0 +1,146 @@
+[
+  {
+    "code": "P001",
+    "name": "珍珠奶茶",
+    "category": "奶茶",
+    "price": 18.00,
+    "unit": "杯",
+    "isKeyProduct": true
+  },
+  {
+    "code": "P002",
+    "name": "椰果奶茶",
+    "category": "奶茶",
+    "price": 18.00,
+    "unit": "杯",
+    "isKeyProduct": true
+  },
+  {
+    "code": "P003",
+    "name": "波霸奶茶",
+    "category": "奶茶",
+    "price": 20.00,
+    "unit": "杯",
+    "isKeyProduct": true
+  },
+  {
+    "code": "P004",
+    "name": "芋泥波波",
+    "category": "奶茶",
+    "price": 22.00,
+    "unit": "杯",
+    "isKeyProduct": true
+  },
+  {
+    "code": "P005",
+    "name": "杨枝甘露",
+    "category": "果茶",
+    "price": 24.00,
+    "unit": "杯",
+    "isKeyProduct": true
+  },
+  {
+    "code": "P006",
+    "name": "柠檬水",
+    "category": "果茶",
+    "price": 15.00,
+    "unit": "杯",
+    "isKeyProduct": false
+  },
+  {
+    "code": "P007",
+    "name": "百香果茶",
+    "category": "果茶",
+    "price": 18.00,
+    "unit": "杯",
+    "isKeyProduct": false
+  },
+  {
+    "code": "P008",
+    "name": "葡萄多多的",
+    "category": "果茶",
+    "price": 22.00,
+    "unit": "杯",
+    "isKeyProduct": true
+  },
+  {
+    "code": "P009",
+    "name": "抹茶拿铁",
+    "category": "特调",
+    "price": 22.00,
+    "unit": "杯",
+    "isKeyProduct": false
+  },
+  {
+    "code": "P010",
+    "name": "红豆奶茶",
+    "category": "奶茶",
+    "price": 18.00,
+    "unit": "杯",
+    "isKeyProduct": false
+  },
+  {
+    "code": "P011",
+    "name": "燕麦奶茶",
+    "category": "奶茶",
+    "price": 20.00,
+    "unit": "杯",
+    "isKeyProduct": false
+  },
+  {
+    "code": "P012",
+    "name": "芋泥啵啵",
+    "category": "奶茶",
+    "price": 24.00,
+    "unit": "杯",
+    "isKeyProduct": true
+  },
+  {
+    "code": "P013",
+    "name": "茉莉奶绿",
+    "category": "奶茶",
+    "price": 18.00,
+    "unit": "杯",
+    "isKeyProduct": false
+  },
+  {
+    "code": "P014",
+    "name": "烧仙草奶茶",
+    "category": "奶茶",
+    "price": 22.00,
+    "unit": "杯",
+    "isKeyProduct": false
+  },
+  {
+    "code": "P015",
+    "name": "芒果冰沙",
+    "category": "冰沙",
+    "price": 20.00,
+    "unit": "杯",
+    "isKeyProduct": false
+  },
+  {
+    "code": "P016",
+    "name": "草莓冰沙",
+    "category": "冰沙",
+    "price": 20.00,
+    "unit": "杯",
+    "isKeyProduct": false
+  },
+  {
+    "code": "P017",
+    "name": "芝芝莓莓",
+    "category": "水果茶",
+    "price": 28.00,
+    "unit": "杯",
+    "isKeyProduct": true
+  },
+  {
+    "code": "P018",
+    "name": "多肉葡萄",
+    "category": "水果茶",
+    "price": 26.00,
+    "unit": "杯",
+    "isKeyProduct": true
+  }
+]
