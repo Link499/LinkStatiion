@@ -35,7 +35,7 @@ const statusClass = computed(() => {
 // 数量文本
 const quantityText = computed(() => {
   if (!props.inventory) return '-'
-  return props.inventory.quantity?.toString() || '0'
+  return props.inventory ? props.inventory.quantity.toString() : '0'
 })
 
 // 上架
@@ -93,14 +93,14 @@ function getPlatformName(code: string): string {
       <button 
         class="btn btn-success btn-sm" 
         @click="handleOnline"
-        :disabled="inventory?.status === 'online'"
+        :disabled="inventory && inventory.status === 'online'"
       >
         上架
       </button>
       <button 
         class="btn btn-danger btn-sm" 
         @click="handleOffline"
-        :disabled="inventory?.status === 'offline'"
+        :disabled="inventory && inventory.status === 'offline'"
       >
         下架
       </button>

@@ -223,7 +223,7 @@ onMounted(() => {
                 class="platform-item"
                 :class="{ offline: inv.status === 'offline' }"
               >
-                <span class="platform-name">{{ platforms.find(p => p.key === plat)?.name || plat }}</span>
+                <span class="platform-name">{{ (platforms.find(p => p.key === plat) || {name: plat}).name }}</span>
                 <span class="platform-qty">{{ inv.quantity || '-' }}</span>
               </div>
             </div>
