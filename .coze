@@ -3,8 +3,8 @@ requires = ["nodejs-24"]
 
 [dev]
 build = ["pnpm", "install"]
-run = ["pnpm", "dev"]
+run = ["npx", "vite", "--port", "5000", "--host"]
 
 [deploy]
-build = ["pnpm", "build"]
-run = ["pnpm", "preview"]
+build = ["pnpm", "install", "&&", "npx", "vite", "build"]
+run = ["npx", "vite", "--port", "5000", "--host"]

@@ -69,11 +69,11 @@ function delay(ms: number) {
 export const webAPI = {
   account: {
     list: async (): Promise<MockAccount[]> => {
-      await delay(300)
+      await delay(50)
       return [...mockAccounts]
     },
     save: async (account: Partial<MockAccount>): Promise<MockAccount> => {
-      await delay(500)
+      await delay(100)
       if (account.id) {
         const index = mockAccounts.findIndex(a => a.id === account.id)
         if (index >= 0) {
@@ -92,7 +92,7 @@ export const webAPI = {
       return newAccount
     },
     delete: async (id: number): Promise<boolean> => {
-      await delay(300)
+      await delay(50)
       const index = mockAccounts.findIndex(a => a.id === id)
       if (index >= 0) {
         mockAccounts.splice(index, 1)
@@ -101,17 +101,17 @@ export const webAPI = {
       return false
     },
     test: async (platform: string): Promise<{ success: boolean; message: string }> => {
-      await delay(2000)
+      await delay(500)
       return { success: true, message: 'Web预览模式下无法测试真实登录' }
     }
   },
 
   inventory: {
     check: async (platform?: string): Promise<any[]> => {
-      await delay(1500)
+      await delay(100)  // 缩短延迟
       const results: any[] = []
+      const platforms = platform ? [platform] : ['jd', 'meituan', 'douyin', 'ele']
       for (const product of mockProducts) {
-        const platforms = platform ? [platform] : ['jd', 'meituan', 'douyin', 'ele']
         for (const p of platforms) {
           results.push({
             productId: product.code,
@@ -126,7 +126,7 @@ export const webAPI = {
       return results
     },
     set: async (productId: string, quantity: number, platforms?: string[]): Promise<Record<string, string>> => {
-      await delay(1000)
+      await delay(200)  // 缩短延迟
       const result: Record<string, string> = {}
       const targetPlatforms = platforms || ['jd', 'meituan', 'douyin', 'ele']
       for (const p of targetPlatforms) {
@@ -148,7 +148,7 @@ export const webAPI = {
       return result
     },
     batchSet: async (productIds: string[], quantity: number, platforms?: string[]): Promise<any[]> => {
-      await delay(3000)
+      await delay(500)  // 缩短延迟
       const results: any[] = []
       for (const productId of productIds) {
         results.push({
@@ -174,11 +174,11 @@ export const webAPI = {
 
   log: {
     list: async (limit = 50): Promise<MockLog[]> => {
-      await delay(300)
+      await delay(50)
       return mockLogs.slice(0, limit)
     },
     clear: async (): Promise<boolean> => {
-      await delay(300)
+      await delay(50)
       mockLogs = []
       return true
     }
@@ -186,15 +186,15 @@ export const webAPI = {
 
   product: {
     list: async (): Promise<MockProduct[]> => {
-      await delay(200)
+      await delay(50)
       return [...mockProducts]
     },
     get: async (code: string): Promise<MockProduct | null> => {
-      await delay(200)
+      await delay(50)
       return mockProducts.find(p => p.code === code) || null
     },
     update: async (product: Partial<MockProduct>): Promise<MockProduct | null> => {
-      await delay(300)
+      await delay(50)
       const index = mockProducts.findIndex(p => p.code === product.code)
       if (index >= 0) {
         mockProducts[index] = { ...mockProducts[index], ...product }

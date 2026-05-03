@@ -6,9 +6,7 @@ import ProductCard from './ProductCard.vue'
 // 数据状态
 const loading = ref(false)
 const products = ref<any[]>([])
-const inventoryStatus = ref<Record<string, any>>({})
 const currentPlatform = ref<string>('all')
-const batchProgress = ref({ current: 0, total: 0, status: '' })
 
 // 平台列表
 const platforms = [
@@ -32,51 +30,30 @@ const groupedProducts = computed(() => {
   return groups
 })
 
-// 筛选后的产品
-const filteredProducts = computed(() => {
-  if (currentPlatform.value === 'all') {
-    return products.value
-  }
-  return products.value
-})
-
-// 获取产品的库存状态
-function getInventoryStatus(productCode: string, platform: string): any {
-  const key = `${productCode}-${platform}`
-  return inventoryStatus.value[key] || { quantity: 0, status: 'unknown' }
-}
-
 // 刷新库存
 async function refreshInventory() {
   loading.value = true
   try {
-    const results = await api.inventory.check(currentPlatform.value === 'all' ? undefined : currentPlatform.value)
+    const results = await api.inventory.check()
     
-    // 更新库存状态
-    inventoryStatus.value = {}
+    // 按产品聚合库存信息
+    const productMap: Record<string, any> = {}
     for (const item of results) {
-      const key = `${item.productId}-${item.platform}`
-      inventoryStatus.value[key] = item
+      if (!productMap[item.productId]) {
+        productMap[item.productId] = {
+          code: item.productId,
+          name: item.productName,
+          category: '',
+          inventory: {}
+        }
+      }
+      productMap[item.productId].inventory[item.platform] = item
     }
     
-    // 如果是全部检查，也更新本地产品数据
-    if (currentPlatform.value === 'all' && results.length > 0) {
-      // 按产品聚合
-      const productMap: Record<string, any> = {}
-      for (const item of results) {
-        if (!productMap[item.productId]) {
-          productMap[item.productId] = {
-            ...products.value.find(p => p.code === item.productId),
-            inventory: {}
-          }
-        }
-        productMap[item.productId].inventory[item.platform] = item
-      }
-      products.value = Object.values(productMap)
-    }
+    // 更新产品列表
+    products.value = Object.values(productMap)
   } catch (error) {
     console.error('刷新库存失败:', error)
-    alert('刷新库存失败: ' + (error as Error).message)
   } finally {
     loading.value = false
   }
@@ -86,8 +63,8 @@ async function refreshInventory() {
 async function setInventory(productCode: string, quantity: number, platform?: string) {
   loading.value = true
   try {
-    const platforms = platform ? [platform] : undefined
-    const result = await api.inventory.set(productCode, quantity, platforms)
+    const targetPlatforms = platform ? [platform] : undefined
+    const result = await api.inventory.set(productCode, quantity, targetPlatforms)
     
     // 显示结果
     const successCount = Object.values(result).filter(v => v === 'success').length
@@ -120,7 +97,7 @@ async function batchOnline() {
     const productIds = products.value.map(p => p.code)
     const results = await api.inventory.batchSet(productIds, 1)
     
-    const successCount = results.filter(r => r.success).length
+    const successCount = results.filter((r: any) => r.success).length
     alert(`批量上架完成: ${successCount}/${results.length} 成功`)
     
     await refreshInventory()
@@ -141,7 +118,7 @@ async function batchOffline() {
     const productIds = products.value.map(p => p.code)
     const results = await api.inventory.batchSet(productIds, 0)
     
-    const successCount = results.filter(r => r.success).length
+    const successCount = results.filter((r: any) => r.success).length
     alert(`批量下架完成: ${successCount}/${results.length} 成功`)
     
     await refreshInventory()
@@ -153,20 +130,16 @@ async function batchOffline() {
   }
 }
 
-// 监听进度事件
-function onProgress(data: any) {
-  batchProgress.value = data
-}
-
-onMounted(async () => {
-  // 加载产品列表
-  products.value = await api.product.list()
-  
-  // 监听批量操作进度
-  api.on('inventory:progress', onProgress)
-  
-  // 自动刷新库存
-  await refreshInventory()
+// 初始化
+onMounted(() => {
+  // 不要自动刷新，让用户手动点击刷新
+  // 先显示产品列表
+  api.product.list().then(list => {
+    products.value = list.map(p => ({
+      ...p,
+      inventory: {}
+    }))
+  })
 })
 </script>
 
@@ -209,27 +182,14 @@ onMounted(async () => {
       <!-- 平台筛选 -->
       <div class="platform-tabs">
         <button
-          v-for="platform in platforms"
-          :key="platform.key"
+          v-for="p in platforms"
+          :key="p.key"
           class="platform-tab"
-          :class="{ active: currentPlatform === platform.key }"
-          @click="currentPlatform = platform.key"
+          :class="{ active: currentPlatform === p.key }"
+          @click="currentPlatform = p.key"
         >
-          {{ platform.name }}
+          {{ p.name }}
         </button>
-      </div>
-
-      <!-- 批量操作进度 -->
-      <div v-if="batchProgress.status === 'processing'" class="progress-info">
-        <div class="progress-text">
-          正在处理: {{ batchProgress.current }}/{{ batchProgress.total }}
-        </div>
-        <div class="progress-bar">
-          <div 
-            class="progress-fill" 
-            :style="{ width: `${(batchProgress.current / batchProgress.total) * 100}%` }"
-          ></div>
-        </div>
       </div>
     </div>
 
@@ -245,13 +205,47 @@ onMounted(async () => {
       <div v-for="(items, category) in groupedProducts" :key="category" class="category-section">
         <h3 class="category-title">{{ category }}</h3>
         <div class="product-grid">
-          <ProductCard
+          <div
             v-for="product in items"
             :key="product.code"
-            :product="product"
-            :inventory="getInventoryStatus(product.code, currentPlatform === 'all' ? 'jd' : currentPlatform)"
-            @set-inventory="(qty, platform) => setInventory(product.code, qty, platform)"
-          />
+            class="product-item"
+          >
+            <div class="product-header">
+              <span class="product-name">{{ product.name }}</span>
+              <span class="product-price">¥{{ product.price }}</span>
+            </div>
+            
+            <!-- 各平台库存状态 -->
+            <div class="platform-status">
+              <div 
+                v-for="(inv, plat) in product.inventory" 
+                :key="plat"
+                class="platform-item"
+                :class="{ offline: inv.status === 'offline' }"
+              >
+                <span class="platform-name">{{ platforms.find(p => p.key === plat)?.name || plat }}</span>
+                <span class="platform-qty">{{ inv.quantity || '-' }}</span>
+              </div>
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div class="product-actions">
+              <button 
+                class="btn btn-sm btn-success"
+                @click="setInventory(product.code, 1)"
+                :disabled="loading"
+              >
+                上架
+              </button>
+              <button 
+                class="btn btn-sm btn-danger"
+                @click="setInventory(product.code, 0)"
+                :disabled="loading"
+              >
+                下架
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -263,7 +257,7 @@ onMounted(async () => {
           <line x1="12" y1="22.08" x2="12" y2="12"/>
         </svg>
         <h3>暂无产品数据</h3>
-        <p>请先在设置中添加产品</p>
+        <p>点击"刷新库存"加载产品数据</p>
       </div>
     </div>
   </div>
@@ -298,35 +292,115 @@ onMounted(async () => {
   color: white;
 }
 
-.progress-info {
-  margin-top: 16px;
-  padding: 12px;
-  background: var(--bg-gray);
-  border-radius: var(--radius-md);
-}
-
-.progress-text {
-  font-size: 14px;
-  margin-bottom: 8px;
-  color: var(--text-secondary);
-}
-
-.category-section {
-  margin-bottom: 32px;
-}
-
-.category-title {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 16px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--primary-color);
-  display: inline-block;
-}
-
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  gap: 16px;
+}
+
+.product-item {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.product-name {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.product-price {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.platform-status {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.platform-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: var(--bg-gray);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+
+.platform-item.offline {
+  background: #fee2e2;
+}
+
+.platform-name {
+  color: var(--text-secondary);
+}
+
+.platform-qty {
+  font-weight: 600;
+}
+
+.product-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  color: var(--text-secondary);
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  color: var(--text-secondary);
+}
+
+.empty-state svg {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
 }
 </style>
