@@ -34,7 +34,6 @@ function getPlatformClass(platform: string): string {
 // 获取平台名称
 function getPlatformName(code: string): string {
   const platform = platformOptions.find(p => p.value === code)
-  const platform = platformOptions.find(p => p.value === code)
   return platform ? platform.label : code
 }
 
