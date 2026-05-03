@@ -12,7 +12,8 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
-    target: 'es2015'
+    target: 'es2015',
+    cssTarget: 'chrome49'
   },
   server: {
     port: 5000,

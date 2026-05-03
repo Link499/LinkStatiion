@@ -145,7 +145,7 @@ onMounted(() => {
             <td class="time-cell">{{ formatTime(log.createdAt) }}</td>
             <td>{{ getActionText(log.action) }}</td>
             <td>{{ log.productId || '-' }}</td>
-            <td>{{ log.quantity ?? '-' }}</td>
+            <td>{{ log.quantity || '-' }}</td>
             <td>
               <div class="platform-tags">
                 <span 

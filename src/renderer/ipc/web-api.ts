@@ -86,7 +86,7 @@ export const webAPI = {
         platform: account.platform || 'jd',
         username: account.username || '',
         remark: account.remark,
-        isActive: account.isActive ?? true
+        isActive: account.isActive !== false
       }
       mockAccounts.push(newAccount)
       return newAccount
