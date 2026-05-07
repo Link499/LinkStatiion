@@ -1,146 +1,31 @@
 [
-  {
-    "code": "P001",
-    "name": "珍珠奶茶",
-    "category": "奶茶",
-    "price": 18.00,
-    "unit": "杯",
-    "isKeyProduct": true
-  },
-  {
-    "code": "P002",
-    "name": "椰果奶茶",
-    "category": "奶茶",
-    "price": 18.00,
-    "unit": "杯",
-    "isKeyProduct": true
-  },
-  {
-    "code": "P003",
-    "name": "波霸奶茶",
-    "category": "奶茶",
-    "price": 20.00,
-    "unit": "杯",
-    "isKeyProduct": true
-  },
-  {
-    "code": "P004",
-    "name": "芋泥波波",
-    "category": "奶茶",
-    "price": 22.00,
-    "unit": "杯",
-    "isKeyProduct": true
-  },
-  {
-    "code": "P005",
-    "name": "杨枝甘露",
-    "category": "果茶",
-    "price": 24.00,
-    "unit": "杯",
-    "isKeyProduct": true
-  },
-  {
-    "code": "P006",
-    "name": "柠檬水",
-    "category": "果茶",
-    "price": 15.00,
-    "unit": "杯",
-    "isKeyProduct": false
-  },
-  {
-    "code": "P007",
-    "name": "百香果茶",
-    "category": "果茶",
-    "price": 18.00,
-    "unit": "杯",
-    "isKeyProduct": false
-  },
-  {
-    "code": "P008",
-    "name": "葡萄多多的",
-    "category": "果茶",
-    "price": 22.00,
-    "unit": "杯",
-    "isKeyProduct": true
-  },
-  {
-    "code": "P009",
-    "name": "抹茶拿铁",
-    "category": "特调",
-    "price": 22.00,
-    "unit": "杯",
-    "isKeyProduct": false
-  },
-  {
-    "code": "P010",
-    "name": "红豆奶茶",
-    "category": "奶茶",
-    "price": 18.00,
-    "unit": "杯",
-    "isKeyProduct": false
-  },
-  {
-    "code": "P011",
-    "name": "燕麦奶茶",
-    "category": "奶茶",
-    "price": 20.00,
-    "unit": "杯",
-    "isKeyProduct": false
-  },
-  {
-    "code": "P012",
-    "name": "芋泥啵啵",
-    "category": "奶茶",
-    "price": 24.00,
-    "unit": "杯",
-    "isKeyProduct": true
-  },
-  {
-    "code": "P013",
-    "name": "茉莉奶绿",
-    "category": "奶茶",
-    "price": 18.00,
-    "unit": "杯",
-    "isKeyProduct": false
-  },
-  {
-    "code": "P014",
-    "name": "烧仙草奶茶",
-    "category": "奶茶",
-    "price": 22.00,
-    "unit": "杯",
-    "isKeyProduct": false
-  },
-  {
-    "code": "P015",
-    "name": "芒果冰沙",
-    "category": "冰沙",
-    "price": 20.00,
-    "unit": "杯",
-    "isKeyProduct": false
-  },
-  {
-    "code": "P016",
-    "name": "草莓冰沙",
-    "category": "冰沙",
-    "price": 20.00,
-    "unit": "杯",
-    "isKeyProduct": false
-  },
-  {
-    "code": "P017",
-    "name": "芝芝莓莓",
-    "category": "水果茶",
-    "price": 28.00,
-    "unit": "杯",
-    "isKeyProduct": true
-  },
-  {
-    "code": "P018",
-    "name": "多肉葡萄",
-    "category": "水果茶",
-    "price": 26.00,
-    "unit": "杯",
-    "isKeyProduct": true
-  }
+  { "code": "55038462", "name": "FreeBuds 7i 有线充 贝母白", "category": "耳机", "bar69": "6942103164743", "isKeyProduct": true },
+  { "code": "51098NTN", "name": "Mate 70 Air 12+512 曜金黑", "category": "手机", "bar69": "6942103174391", "isKeyProduct": true },
+  { "code": "51098EJD", "name": "Mate 70 Pro 12+512 云杉绿", "category": "手机", "bar69": "6942103153136", "isKeyProduct": true },
+  { "code": "51098AXW", "name": "Mate 70 Pro 12+512 云杉绿", "category": "手机", "bar69": "6942103142512", "isKeyProduct": true },
+  { "code": "51098AXT", "name": "Mate 70 Pro 12+256 曜石黑", "category": "手机", "bar69": "6942103142574", "isKeyProduct": true },
+  { "code": "51098AXY", "name": "Mate 70 Pro 12+512 曜石黑", "category": "手机", "bar69": "6942103142499", "isKeyProduct": true },
+  { "code": "51098EJE", "name": "Mate 70 Pro 12+512 曜石黑", "category": "手机", "bar69": "6942103152719", "isKeyProduct": true },
+  { "code": "51098QCK", "name": "Mate 80 16+512 曜石黑", "category": "手机", "bar69": "6942103177354", "isKeyProduct": true },
+  { "code": "51098QCL", "name": "Mate 80 16+512 雪域白", "category": "手机", "bar69": "6942103177361", "isKeyProduct": true },
+  { "code": "51098PDH", "name": "nova 15 Ultra 12+512 零度白", "category": "手机", "bar69": "6942103183126", "isKeyProduct": true },
+  { "code": "51098KMT", "name": "Pura 80 12+512 丝绒黑", "category": "手机", "bar69": "6942103166242", "isKeyProduct": true },
+  { "code": "51098KNK", "name": "Pura 80 12+512 丝绒绿", "category": "手机", "bar69": "6942103166266", "isKeyProduct": true },
+  { "code": "51098KNG", "name": "Pura 80 12+512 丝绒白", "category": "手机", "bar69": "6942103166259", "isKeyProduct": true },
+  { "code": "51098HMY", "name": "Pura 80 Pro 12+512 釉黑", "category": "手机", "bar69": "6942103162459", "isKeyProduct": true },
+  { "code": "51098HQV", "name": "Pura 80 Pro+ 16+512 釉黑", "category": "手机", "bar69": "6942103162510", "isKeyProduct": true },
+  { "code": "51098UJQ", "name": "Pura 90 Pro 16+512 椰青白", "category": "手机", "bar69": "6942103194160", "isKeyProduct": true },
+  { "code": "51098UJX", "name": "Pura 90 Pro 12+512 椰青白", "category": "手机", "bar69": "6942103194122", "isKeyProduct": true },
+  { "code": "51098UJT", "name": "Pura 90 Pro 16+512 桑果黑", "category": "手机", "bar69": "6942103194153", "isKeyProduct": true },
+  { "code": "51098ULR", "name": "Pura 90 Pro Max 16+512 晨曦金", "category": "手机", "bar69": "6942103194245", "isKeyProduct": true },
+  { "code": "51098TPP", "name": "畅享 90 Plus 8+256 星空黑", "category": "手机", "bar69": "6942103189159", "isKeyProduct": true },
+  { "code": "51098TPN", "name": "畅享 90 Plus 8+256 星海蓝", "category": "手机", "bar69": "6942103189166", "isKeyProduct": true },
+  { "code": "55020ESU", "name": "WATCH 5 46mm 深锖色 黑色氟橡胶", "category": "手表", "bar69": "6942103153921", "isKeyProduct": true },
+  { "code": "55020HVD", "name": "WATCH FIT 5 悦动白 白色氟橡胶", "category": "手表", "bar69": "6942103192388", "isKeyProduct": true },
+  { "code": "55020FVC", "name": "WATCH GT 6 46mm 雅丹黑 黑色氟橡胶", "category": "手表", "bar69": "6942103167553", "isKeyProduct": true },
+  { "code": "55020FVH", "name": "WATCH GT 6 41mm 流光紫 紫色氟橡胶", "category": "手表", "bar69": "6942103167713", "isKeyProduct": true },
+  { "code": "55020EJX", "name": "手环10标准款 羽砂黑 黑色氟橡胶", "category": "手环", "bar69": "6942103149931", "isKeyProduct": true },
+  { "code": "55020HCY", "name": "手环11 悦动白 白色氟橡胶", "category": "手环", "bar69": "6942103184086", "isKeyProduct": true },
+  { "code": "55020HDA", "name": "手环11 羽砂黑 黑色氟橡胶", "category": "手环", "bar69": "6942103184079", "isKeyProduct": true },
+  { "code": "51098VDH", "name": "Pura 90 Pro Max 12+512 晨曦金", "category": "手机", "bar69": "6942103198281", "isKeyProduct": true }
 ]

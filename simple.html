@@ -151,7 +151,7 @@
             <div class="stat-item"><div class="stat-value stat-green" id="stat-online">0</div><div class="stat-label">已上架</div></div>
             <div class="stat-item"><div class="stat-value stat-red" id="stat-offline">0</div><div class="stat-label">已下架</div></div>
             <div class="stat-item"><div class="stat-value stat-orange" id="stat-error">0</div><div class="stat-label">异常</div></div>
-            <div class="stat-item"><div class="stat-value stat-blue" id="stat-total">18</div><div class="stat-label">总产品</div></div>
+            <div class="stat-item"><div class="stat-value stat-blue" id="stat-total">29</div><div class="stat-label">总产品</div></div>
         </div>
 
         <div class="action-bar">
@@ -261,24 +261,35 @@
 <script>
 // === 数据 ===
 var PRODUCTS = [
-    { code: 'NC-001', name: '珍珠奶茶', category: '经典奶茶', price: 12, unit: '杯', isKey: true },
-    { code: 'NC-002', name: '波霸奶茶', category: '经典奶茶', price: 13, unit: '杯', isKey: true },
-    { code: 'NC-003', name: '红豆奶茶', category: '经典奶茶', price: 14, unit: '杯', isKey: false },
-    { code: 'NC-004', name: '芋圆奶茶', category: '经典奶茶', price: 15, unit: '杯', isKey: true },
-    { code: 'NC-005', name: '椰果奶茶', category: '经典奶茶', price: 13, unit: '杯', isKey: false },
-    { code: 'NC-006', name: '杨枝甘露', category: '鲜果茶', price: 18, unit: '杯', isKey: true },
-    { code: 'NC-007', name: '芒果冰沙', category: '鲜果茶', price: 16, unit: '杯', isKey: true },
-    { code: 'NC-008', name: '草莓奶昔', category: '鲜果茶', price: 17, unit: '杯', isKey: false },
-    { code: 'NC-009', name: '百香果绿茶', category: '鲜果茶', price: 14, unit: '杯', isKey: false },
-    { code: 'NC-010', name: '柠檬养乐多', category: '鲜果茶', price: 15, unit: '杯', isKey: true },
-    { code: 'NC-011', name: '芝士奶盖绿茶', category: '奶盖系列', price: 16, unit: '杯', isKey: true },
-    { code: 'NC-012', name: '芝士奶盖红茶', category: '奶盖系列', price: 16, unit: '杯', isKey: false },
-    { code: 'NC-013', name: '芝士奶盖乌龙', category: '奶盖系列', price: 17, unit: '杯', isKey: true },
-    { code: 'NC-014', name: '黑糖鹿丸奶茶', category: '黑糖系列', price: 16, unit: '杯', isKey: true },
-    { code: 'NC-015', name: '黑糖鹿丸鲜奶', category: '黑糖系列', price: 15, unit: '杯', isKey: false },
-    { code: 'NC-016', name: '桂花乌龙拿铁', category: '特调', price: 18, unit: '杯', isKey: false },
-    { code: 'NC-017', name: '生椰拿铁', category: '特调', price: 17, unit: '杯', isKey: true },
-    { code: 'NC-018', name: '茉莉绿茶', category: '纯茶', price: 10, unit: '杯', isKey: false }
+    { code: '55038462', name: 'FreeBuds 7i 有线充 贝母白', category: '耳机', bar69: '6942103164743', isKey: true },
+    { code: '51098NTN', name: 'Mate 70 Air 12+512 曜金黑', category: '手机', bar69: '6942103174391', isKey: true },
+    { code: '51098EJD', name: 'Mate 70 Pro 12+512 云杉绿', category: '手机', bar69: '6942103153136', isKey: true },
+    { code: '51098AXW', name: 'Mate 70 Pro 12+512 云杉绿', category: '手机', bar69: '6942103142512', isKey: true },
+    { code: '51098AXT', name: 'Mate 70 Pro 12+256 曜石黑', category: '手机', bar69: '6942103142574', isKey: true },
+    { code: '51098AXY', name: 'Mate 70 Pro 12+512 曜石黑', category: '手机', bar69: '6942103142499', isKey: true },
+    { code: '51098EJE', name: 'Mate 70 Pro 12+512 曜石黑', category: '手机', bar69: '6942103152719', isKey: true },
+    { code: '51098QCK', name: 'Mate 80 16+512 曜石黑', category: '手机', bar69: '6942103177354', isKey: true },
+    { code: '51098QCL', name: 'Mate 80 16+512 雪域白', category: '手机', bar69: '6942103177361', isKey: true },
+    { code: '51098PDH', name: 'nova 15 Ultra 12+512 零度白', category: '手机', bar69: '6942103183126', isKey: true },
+    { code: '51098KMT', name: 'Pura 80 12+512 丝绒黑', category: '手机', bar69: '6942103166242', isKey: true },
+    { code: '51098KNK', name: 'Pura 80 12+512 丝绒绿', category: '手机', bar69: '6942103166266', isKey: true },
+    { code: '51098KNG', name: 'Pura 80 12+512 丝绒白', category: '手机', bar69: '6942103166259', isKey: true },
+    { code: '51098HMY', name: 'Pura 80 Pro 12+512 釉黑', category: '手机', bar69: '6942103162459', isKey: true },
+    { code: '51098HQV', name: 'Pura 80 Pro+ 16+512 釉黑', category: '手机', bar69: '6942103162510', isKey: true },
+    { code: '51098UJQ', name: 'Pura 90 Pro 16+512 椰青白', category: '手机', bar69: '6942103194160', isKey: true },
+    { code: '51098UJX', name: 'Pura 90 Pro 12+512 椰青白', category: '手机', bar69: '6942103194122', isKey: true },
+    { code: '51098UJT', name: 'Pura 90 Pro 16+512 桑果黑', category: '手机', bar69: '6942103194153', isKey: true },
+    { code: '51098ULR', name: 'Pura 90 Pro Max 16+512 晨曦金', category: '手机', bar69: '6942103194245', isKey: true },
+    { code: '51098TPP', name: '畅享 90 Plus 8+256 星空黑', category: '手机', bar69: '6942103189159', isKey: true },
+    { code: '51098TPN', name: '畅享 90 Plus 8+256 星海蓝', category: '手机', bar69: '6942103189166', isKey: true },
+    { code: '55020ESU', name: 'WATCH 5 46mm 深锖色 黑色氟橡胶', category: '手表', bar69: '6942103153921', isKey: true },
+    { code: '55020HVD', name: 'WATCH FIT 5 悦动白 白色氟橡胶', category: '手表', bar69: '6942103192388', isKey: true },
+    { code: '55020FVC', name: 'WATCH GT 6 46mm 雅丹黑 黑色氟橡胶', category: '手表', bar69: '6942103167553', isKey: true },
+    { code: '55020FVH', name: 'WATCH GT 6 41mm 流光紫 紫色氟橡胶', category: '手表', bar69: '6942103167713', isKey: true },
+    { code: '55020EJX', name: '手环10标准款 羽砂黑 黑色氟橡胶', category: '手环', bar69: '6942103149931', isKey: true },
+    { code: '55020HCY', name: '手环11 悦动白 白色氟橡胶', category: '手环', bar69: '6942103184086', isKey: true },
+    { code: '55020HDA', name: '手环11 羽砂黑 黑色氟橡胶', category: '手环', bar69: '6942103184079', isKey: true },
+    { code: '51098VDH', name: 'Pura 90 Pro Max 12+512 晨曦金', category: '手机', bar69: '6942103198281', isKey: true }
 ];
 
 var PLATFORMS = {
@@ -320,9 +331,9 @@ function init() {
 
     // 初始化示例日志
     logs = [
-        { id: 1, action: '批量上架', productId: 'NC-001', quantity: 30, platforms: ['jd', 'meituan'], status: 'success', time: formatTime(new Date(Date.now() - 3600000)) },
-        { id: 2, action: '下架产品', productId: 'NC-006', quantity: 0, platforms: ['douyin'], status: 'success', time: formatTime(new Date(Date.now() - 7200000)) },
-        { id: 3, action: '设置库存', productId: 'NC-014', quantity: 50, platforms: ['ele'], status: 'failed', time: formatTime(new Date(Date.now() - 10800000)) }
+        { id: 1, action: '批量上架', productId: '51098QCK', quantity: 30, platforms: ['jd', 'meituan'], status: 'success', time: formatTime(new Date(Date.now() - 3600000)) },
+        { id: 2, action: '下架产品', productId: '51098UJQ', quantity: 0, platforms: ['douyin'], status: 'success', time: formatTime(new Date(Date.now() - 7200000)) },
+        { id: 3, action: '设置库存', productId: '55020ESU', quantity: 50, platforms: ['ele'], status: 'failed', time: formatTime(new Date(Date.now() - 10800000)) }
     ];
 
     renderPlatformFilter();
@@ -372,16 +383,16 @@ function renderProducts() {
         platformsToShow.forEach(function(plat) {
             var info = inv[plat] || { quantity: 0, status: 'offline' };
             var cls = info.status === 'online' ? 'status-online' : (info.status === 'error' ? 'status-error' : 'status-offline');
-            var label = PLATFORMS[plat].name + ': ' + (info.status === 'online' ? info.quantity + p.unit : (info.status === 'error' ? '异常' : '已下架'));
+            var label = PLATFORMS[plat].name + ': ' + (info.status === 'online' ? '库存' + info.quantity : (info.status === 'error' ? '异常' : '已下架'));
             statusHtml += '<span class="status-badge ' + cls + '">' + label + '</span>';
         });
 
         var keyBadge = p.isKey ? '<span style="background:#fff7e6;color:#fa8c16;padding:1px 6px;border-radius:4px;font-size:10px;margin-left:4px;">重点</span>' : '';
+        var catColor = p.category === '手机' ? '#667eea' : (p.category === '耳机' ? '#52c41a' : (p.category === '手表' ? '#722ed1' : '#fa8c16'));
 
         html += '<div class="product-card">' +
             '<div class="name">' + p.name + keyBadge + '</div>' +
-            '<div class="code">' + p.code + ' · ' + p.category + '</div>' +
-            '<div class="price">' + p.price.toFixed(2) + '</div>' +
+            '<div class="code">SKU: ' + p.code + ' · <span style="color:' + catColor + '">' + p.category + '</span> · 69码: ' + p.bar69 + '</div>' +
             '<div class="status-row">' + statusHtml + '</div>' +
             '<div class="actions">' +
                 '<button class="btn btn-success btn-sm" onclick="setInventory(\'' + p.code + '\', 999)">上架</button>' +
