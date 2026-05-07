@@ -1,126 +1,195 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>O2O库存助手</title>
     <style>
+        :root {
+            --bg: #f5f6fa; --bg-card: #fff; --bg-sidebar: #fff; --bg-input: #f0f0f5;
+            --text: #333; --text-secondary: #666; --text-muted: #999;
+            --border: #e8e8e8; --border-light: #f0f0f0; --border-focus: #667eea;
+            --shadow: rgba(0,0,0,0.06); --shadow-heavy: rgba(0,0,0,0.12);
+            --primary: #667eea; --primary-dark: #5a6fd6; --primary-light: #f5f0ff;
+            --success: #52c41a; --danger: #ff4d4f; --warning: #fa8c16; --info: #1890ff;
+            --status-online-bg: #f6ffed; --status-online-text: #52c41a; --status-online-border: #b7eb8f;
+            --status-offline-bg: #fff2f0; --status-offline-text: #ff4d4f; --status-offline-border: #ffccc7;
+            --status-error-bg: #fff7e6; --status-error-text: #fa8c16; --status-error-border: #ffd591;
+            --log-success-bg: #f6ffed; --log-failed-bg: #fff2f0; --log-pending-bg: #e6f7ff;
+            --nav-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --modal-bg: rgba(0,0,0,0.4); --modal-card: #fff;
+            --agent-msg-bot-bg: #f5f6fa; --agent-msg-user-bg: #667eea;
+        }
+        [data-theme="dark"] {
+            --bg: #1a1a2e; --bg-card: #16213e; --bg-sidebar: #16213e; --bg-input: #0f3460;
+            --text: #e0e0e0; --text-secondary: #a0a0b0; --text-muted: #707080;
+            --border: #2a2a4a; --border-light: #222244; --border-focus: #667eea;
+            --shadow: rgba(0,0,0,0.2); --shadow-heavy: rgba(0,0,0,0.4);
+            --primary-light: #1a1a3e;
+            --status-online-bg: #0d2818; --status-offline-bg: #2d1215; --status-error-bg: #2d2010;
+            --log-success-bg: #0d2818; --log-failed-bg: #2d1215; --log-pending-bg: #0d1f2d;
+            --modal-bg: rgba(0,0,0,0.7); --modal-card: #16213e;
+            --agent-msg-bot-bg: #0f3460; --agent-msg-user-bg: #667eea;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f6fa; color: #333; overflow-x: hidden; }
-        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 48px; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+        .navbar { background: var(--nav-bg); color: #fff; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 48px; }
         .navbar h1 { font-size: 17px; font-weight: 600; }
+        .navbar-right { display: flex; align-items: center; gap: 10px; }
         .navbar .status { background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 10px; font-size: 11px; }
-        .tabs { display: flex; background: #fff; border-top: 1px solid #e8e8e8; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; padding: 4px 0 env(safe-area-inset-bottom, 6px); box-shadow: 0 -2px 10px rgba(0,0,0,0.06); }
-        .tab { flex: 1; text-align: center; padding: 6px 4px 2px; font-size: 10px; color: #999; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .theme-toggle { width: 36px; height: 22px; border-radius: 11px; background: rgba(255,255,255,0.3); position: relative; cursor: pointer; transition: background 0.3s; border: none; }
+        .theme-toggle::after { content: ''; width: 18px; height: 18px; border-radius: 50%; background: #fff; position: absolute; top: 2px; left: 2px; transition: left 0.3s; }
+        .theme-toggle.dark::after { left: 16px; }
+        .theme-toggle.dark { background: rgba(255,255,255,0.5); }
+        .tabs { display: flex; background: var(--bg-card); border-top: 1px solid var(--border); position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; padding: 4px 0 env(safe-area-inset-bottom, 6px); box-shadow: 0 -2px 10px var(--shadow); transition: background 0.3s; }
+        .tab { flex: 1; text-align: center; padding: 6px 4px 2px; font-size: 10px; color: var(--text-muted); cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 2px; }
         .tab .tab-icon { font-size: 20px; line-height: 1; }
-        .tab.active { color: #667eea; font-weight: 600; }
+        .tab.active { color: var(--primary); font-weight: 600; }
         .content { padding: 56px 0 120px; }
         .page { display: none; }
         .page.active { display: block; }
         .dashboard-layout { display: flex; min-height: calc(100vh - 56px - 120px); }
-        .category-sidebar { width: 72px; background: #fff; border-right: 1px solid #f0f0f0; padding: 8px 0; flex-shrink: 0; overflow-y: auto; position: fixed; top: 48px; bottom: 110px; z-index: 50; }
-        .cat-item { display: flex; flex-direction: column; align-items: center; padding: 10px 4px; cursor: pointer; transition: all 0.2s; border-left: 3px solid transparent; font-size: 11px; color: #666; gap: 4px; }
+        .category-sidebar { width: 72px; background: var(--bg-sidebar); border-right: 1px solid var(--border-light); padding: 8px 0; flex-shrink: 0; overflow-y: auto; position: fixed; top: 48px; bottom: 110px; z-index: 50; transition: background 0.3s; }
+        .cat-item { display: flex; flex-direction: column; align-items: center; padding: 10px 4px; cursor: pointer; transition: all 0.2s; border-left: 3px solid transparent; font-size: 11px; color: var(--text-secondary); gap: 4px; }
         .cat-item .cat-icon { font-size: 22px; line-height: 1; }
         .cat-item .cat-label { white-space: nowrap; }
-        .cat-item.active { color: #667eea; background: #f5f0ff; border-left-color: #667eea; font-weight: 600; }
-        .cat-item .cat-count { font-size: 9px; color: #999; background: #f0f0f0; padding: 1px 5px; border-radius: 8px; }
-        .cat-item.active .cat-count { background: #e8e0ff; color: #667eea; }
+        .cat-item.active { color: var(--primary); background: var(--primary-light); border-left-color: var(--primary); font-weight: 600; }
+        .cat-item .cat-count { font-size: 9px; color: var(--text-muted); background: var(--bg-input); padding: 1px 5px; border-radius: 8px; }
+        .cat-item.active .cat-count { background: #e8e0ff; color: var(--primary); }
+        [data-theme="dark"] .cat-item.active .cat-count { background: #2a2a5a; }
         .product-area { margin-left: 72px; flex: 1; padding: 10px 10px 0; }
         .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
-        .stat-item { background: #fff; border-radius: 8px; padding: 8px 4px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .stat-item { background: var(--bg-card); border-radius: 8px; padding: 8px 4px; text-align: center; box-shadow: 0 1px 3px var(--shadow); transition: background 0.3s; }
         .stat-value { font-size: 18px; font-weight: 700; }
-        .stat-label { font-size: 10px; color: #999; margin-top: 1px; }
-        .stat-green { color: #52c41a; } .stat-red { color: #ff4d4f; } .stat-orange { color: #fa8c16; } .stat-blue { color: #1890ff; }
-        .action-bar { display: flex; gap: 6px; margin-bottom: 10px; }
+        .stat-label { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+        .stat-green { color: var(--success); } .stat-red { color: var(--danger); } .stat-orange { color: var(--warning); } .stat-blue { color: var(--info); }
+        .action-bar { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
         .btn { padding: 6px 12px; border: none; border-radius: 6px; font-size: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500; }
         .btn:active { transform: scale(0.96); }
         .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
-        .btn-success { background: #52c41a; color: #fff; }
-        .btn-danger { background: #ff4d4f; color: #fff; }
-        .btn-outline { background: #fff; color: #667eea; border: 1px solid #667eea; }
+        .btn-success { background: var(--success); color: #fff; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-outline { background: var(--bg-card); color: var(--primary); border: 1px solid var(--primary); }
         .btn-sm { padding: 4px 8px; font-size: 11px; }
         .btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .product-list { display: flex; flex-direction: column; gap: 10px; }
-        .product-card-h { display: flex; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); transition: all 0.2s; min-height: 110px; }
+        .product-card-h { display: flex; background: var(--bg-card); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px var(--shadow); transition: all 0.2s; min-height: 110px; }
         .product-card-h:active { transform: scale(0.98); }
-        .product-img { width: 100px; min-height: 110px; background: linear-gradient(135deg, #f0f0ff, #e8e0ff); display: flex; align-items: center; justify-content: center; font-size: 40px; flex-shrink: 0; position: relative; }
+        .product-img { width: 100px; min-height: 110px; background: linear-gradient(135deg, var(--primary-light), #e8e0ff); display: flex; align-items: center; justify-content: center; font-size: 40px; flex-shrink: 0; position: relative; }
+        [data-theme="dark"] .product-img { background: linear-gradient(135deg, #1a1a3e, #2a2a5a); }
         .product-img .cat-tag { position: absolute; top: 6px; left: 6px; font-size: 9px; padding: 2px 6px; border-radius: 4px; color: #fff; font-weight: 500; }
-        .cat-phone { background: #667eea; } .cat-earphone { background: #52c41a; } .cat-watch { background: #722ed1; } .cat-band { background: #fa8c16; } .cat-accessory { background: #faad14; }
+        .cat-phone { background: #667eea; } .cat-earphone { background: #52c41a; } .cat-watch { background: #722ed1; } .cat-accessory { background: #fa8c16; }
         .product-info { flex: 1; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-        .product-name { font-size: 13px; font-weight: 600; color: #333; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 4px; }
-        .product-sku { font-size: 11px; color: #667eea; margin-bottom: 2px; }
-        .product-sn { font-size: 10px; color: #999; margin-bottom: 2px; }
-        .product-category { font-size: 10px; color: #fa8c16; margin-bottom: 6px; }
+        .product-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 4px; }
+        .product-sku { font-size: 11px; color: var(--primary); margin-bottom: 2px; }
+        .product-sn { font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
+        .product-category { font-size: 10px; color: var(--warning); margin-bottom: 6px; }
         .product-bottom { display: flex; align-items: center; justify-content: space-between; }
         .status-row { display: flex; gap: 3px; flex-wrap: wrap; flex: 1; }
         .status-badge { padding: 2px 6px; border-radius: 8px; font-size: 9px; font-weight: 500; }
-        .status-online { background: #f6ffed; color: #52c41a; border: 1px solid #b7eb8f; }
-        .status-offline { background: #fff2f0; color: #ff4d4f; border: 1px solid #ffccc7; }
-        .status-error { background: #fff7e6; color: #fa8c16; border: 1px solid #ffd591; }
+        .status-online { background: var(--status-online-bg); color: var(--status-online-text); border: 1px solid var(--status-online-border); }
+        .status-offline { background: var(--status-offline-bg); color: var(--status-offline-text); border: 1px solid var(--status-offline-border); }
+        .status-error { background: var(--status-error-bg); color: var(--status-error-text); border: 1px solid var(--status-error-border); }
         .card-actions { display: flex; gap: 4px; flex-shrink: 0; margin-left: 6px; }
         .card-actions .btn { padding: 4px 8px; font-size: 10px; border-radius: 4px; }
         .pagination { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 12px 0; }
-        .page-info { font-size: 12px; color: #666; }
+        .page-info { font-size: 12px; color: var(--text-secondary); }
+
+        /* Agent Bar */
         .agent-bar { position: fixed; bottom: 56px; left: 12px; right: 12px; z-index: 90; padding-bottom: env(safe-area-inset-bottom, 4px); }
-        .agent-input-wrap { display: flex; align-items: center; background: #fff; border-radius: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.12); padding: 4px 6px 4px 14px; height: 44px; }
-        .agent-input-wrap input { flex: 1; border: none; outline: none; font-size: 14px; background: transparent; color: #333; }
-        .agent-input-wrap input::placeholder { color: #bbb; }
+        .agent-input-wrap { display: flex; align-items: center; background: var(--bg-card); border-radius: 24px; box-shadow: 0 2px 12px var(--shadow-heavy); padding: 4px 6px 4px 14px; height: 44px; transition: background 0.3s; }
+        .agent-input-wrap input { flex: 1; border: none; outline: none; font-size: 14px; background: transparent; color: var(--text); }
+        .agent-input-wrap input::placeholder { color: var(--text-muted); }
         .agent-btn { width: 32px; height: 32px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; flex-shrink: 0; margin-left: 4px; transition: all 0.2s; }
         .agent-btn:active { transform: scale(0.9); }
-        .agent-btn-plus { background: #f0f0f5; color: #666; font-size: 20px; }
-        .agent-btn-voice { background: #f0f0f5; color: #666; }
+        .agent-btn-plus { background: var(--bg-input); color: var(--text-secondary); font-size: 20px; }
+        .agent-btn-voice { background: var(--bg-input); color: var(--text-secondary); }
         .agent-btn-send { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
-        .agent-panel { position: fixed; bottom: 110px; left: 12px; right: 12px; background: #fff; border-radius: 16px 16px 24px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); z-index: 95; max-height: 50vh; display: none; flex-direction: column; overflow: hidden; }
+        .agent-panel { position: fixed; bottom: 110px; left: 12px; right: 12px; background: var(--bg-card); border-radius: 16px 16px 24px 24px; box-shadow: 0 4px 20px var(--shadow-heavy); z-index: 95; max-height: 50vh; display: none; flex-direction: column; overflow: hidden; transition: background 0.3s; }
         .agent-panel.show { display: flex; }
-        .agent-panel-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #f0f0f0; }
+        .agent-panel-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
         .agent-panel-header h4 { font-size: 14px; }
         .agent-messages { flex: 1; overflow-y: auto; padding: 12px 16px; }
         .agent-msg { margin-bottom: 10px; }
-        .agent-msg-bot { background: #f5f6fa; padding: 8px 12px; border-radius: 12px 12px 12px 4px; font-size: 13px; max-width: 85%; display: inline-block; }
-        .agent-msg-user { background: #667eea; color: #fff; padding: 8px 12px; border-radius: 12px 12px 4px 12px; font-size: 13px; max-width: 85%; margin-left: auto; display: inline-block; }
+        .agent-msg-bot { background: var(--agent-msg-bot-bg); color: var(--text); padding: 8px 12px; border-radius: 12px 12px 12px 4px; font-size: 13px; max-width: 85%; display: inline-block; }
+        .agent-msg-user { background: var(--agent-msg-user-bg); color: #fff; padding: 8px 12px; border-radius: 12px 12px 4px 12px; font-size: 13px; max-width: 85%; margin-left: auto; display: inline-block; }
+
+        /* Accounts / Logs / Settings */
         .account-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
-        .account-card { background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: space-between; }
+        .account-card { background: var(--bg-card); border-radius: 12px; padding: 14px; box-shadow: 0 1px 4px var(--shadow); display: flex; align-items: center; justify-content: space-between; transition: background 0.3s; }
         .account-info { flex: 1; }
         .account-info .platform-name { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
-        .account-info .username { font-size: 12px; color: #666; }
-        .account-info .remark { font-size: 11px; color: #999; margin-top: 2px; }
-        .form-card { background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); margin: 0 16px 14px; }
+        .account-info .username { font-size: 12px; color: var(--text-secondary); }
+        .account-info .remark { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .form-card { background: var(--bg-card); border-radius: 12px; padding: 14px; box-shadow: 0 1px 4px var(--shadow); margin: 0 16px 14px; transition: background 0.3s; }
         .form-card h3 { font-size: 14px; margin-bottom: 10px; }
         .form-group { margin-bottom: 10px; }
-        .form-group label { display: block; font-size: 12px; color: #666; margin-bottom: 3px; }
-        .form-group input, .form-group select { width: 100%; padding: 7px 10px; border: 1px solid #d9d9d9; border-radius: 8px; font-size: 13px; outline: none; }
-        .form-group input:focus, .form-group select:focus { border-color: #667eea; }
+        .form-group label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 3px; }
+        .form-group input, .form-group select { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; outline: none; background: var(--bg-card); color: var(--text); transition: border 0.2s; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--border-focus); }
         .log-list { display: flex; flex-direction: column; gap: 8px; padding: 0 16px; }
-        .log-item { background: #fff; border-radius: 10px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); font-size: 12px; }
+        .log-item { background: var(--bg-card); border-radius: 10px; padding: 10px 12px; box-shadow: 0 1px 3px var(--shadow); font-size: 12px; transition: background 0.3s; }
         .log-item .log-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
         .log-item .log-action { font-weight: 600; }
-        .log-item .log-time { font-size: 10px; color: #999; }
-        .log-item .log-detail { color: #666; font-size: 11px; }
+        .log-item .log-time { font-size: 10px; color: var(--text-muted); }
+        .log-item .log-detail { color: var(--text-secondary); font-size: 11px; }
         .log-status { padding: 2px 6px; border-radius: 8px; font-size: 10px; }
-        .log-success { background: #f6ffed; color: #52c41a; } .log-failed { background: #fff2f0; color: #ff4d4f; } .log-pending { background: #e6f7ff; color: #1890ff; }
-        .setting-group { background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); margin: 0 16px 10px; }
-        .setting-group h3 { font-size: 14px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #f0f0f0; }
-        .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f5f5f5; }
+        .log-success { background: var(--log-success-bg); color: var(--success); }
+        .log-failed { background: var(--log-failed-bg); color: var(--danger); }
+        .log-pending { background: var(--log-pending-bg); color: var(--info); }
+        .setting-group { background: var(--bg-card); border-radius: 12px; padding: 14px; box-shadow: 0 1px 4px var(--shadow); margin: 0 16px 10px; transition: background 0.3s; }
+        .setting-group h3 { font-size: 14px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border-light); }
+        .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-light); }
         .setting-item:last-child { border-bottom: none; }
         .setting-label { font-size: 13px; }
-        .setting-desc { font-size: 11px; color: #999; margin-top: 1px; }
+        .setting-desc { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
         .toggle { width: 40px; height: 22px; border-radius: 11px; background: #ccc; position: relative; cursor: pointer; transition: background 0.3s; }
-        .toggle.on { background: #667eea; }
+        .toggle.on { background: var(--primary); }
         .toggle::after { content: ''; width: 18px; height: 18px; border-radius: 50%; background: #fff; position: absolute; top: 2px; left: 2px; transition: left 0.3s; }
         .toggle.on::after { left: 20px; }
         .toast { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.75); color: #fff; padding: 6px 16px; border-radius: 16px; font-size: 12px; z-index: 999; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
         .toast.show { opacity: 1; }
-        .empty { text-align: center; padding: 30px 16px; color: #999; }
+        .empty { text-align: center; padding: 30px 16px; color: var(--text-muted); }
         .empty .icon { font-size: 36px; margin-bottom: 6px; }
-        .modal-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); z-index: 200; display: none; align-items: center; justify-content: center; }
+        .modal-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--modal-bg); z-index: 200; display: none; align-items: center; justify-content: center; }
         .modal-mask.show { display: flex; }
-        .modal { background: #fff; border-radius: 14px; padding: 20px; width: 85%; max-width: 340px; }
+        .modal { background: var(--modal-card); border-radius: 14px; padding: 20px; width: 90%; max-width: 400px; max-height: 80vh; overflow-y: auto; }
         .modal h3 { font-size: 15px; margin-bottom: 12px; }
         .modal .btn-row { display: flex; gap: 8px; margin-top: 14px; justify-content: flex-end; }
+
+        /* 上架数量弹窗 */
+        .qty-modal-product { font-size: 12px; color: var(--text-secondary); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-light); }
+        .qty-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-light); }
+        .qty-row:last-child { border-bottom: none; }
+        .qty-platform { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+        .qty-platform-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .qty-controls { display: flex; align-items: center; gap: 8px; }
+        .qty-btn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .qty-btn:active { background: var(--bg-input); }
+        .qty-value { width: 40px; text-align: center; font-size: 14px; font-weight: 600; }
+
+        /* 批量上架弹窗 */
+        .batch-list { max-height: 50vh; overflow-y: auto; }
+        .batch-item { padding: 10px 0; border-bottom: 1px solid var(--border-light); }
+        .batch-item:last-child { border-bottom: none; }
+        .batch-product-name { font-size: 12px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+        .batch-platforms { display: flex; flex-wrap: wrap; gap: 8px; }
+        .batch-plat-qty { display: flex; align-items: center; gap: 4px; font-size: 11px; }
+        .batch-plat-qty .qty-controls { gap: 4px; }
+        .batch-plat-qty .qty-btn { width: 22px; height: 22px; font-size: 12px; }
+        .batch-plat-qty .qty-value { width: 28px; font-size: 12px; }
+        .batch-plat-label { font-size: 11px; font-weight: 500; display: flex; align-items: center; gap: 3px; }
+        .batch-summary { background: var(--primary-light); border-radius: 8px; padding: 8px 12px; margin-top: 10px; font-size: 11px; color: var(--text-secondary); }
     </style>
 </head>
 <body>
-    <div class="navbar"><h1>O2O库存助手</h1><span class="status">Web预览</span></div>
+    <div class="navbar">
+        <h1>O2O库存助手</h1>
+        <div class="navbar-right">
+            <span class="status">Web预览</span>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="切换主题"></button>
+        </div>
+    </div>
     <div id="toast" class="toast"></div>
 
     <!-- 库存看板 -->
@@ -136,8 +205,8 @@
                 </div>
                 <div class="action-bar">
                     <button class="btn btn-primary btn-sm" onclick="refreshInventory()">刷新库存</button>
-                    <button class="btn btn-success btn-sm" onclick="batchOperation(999)">一键上架</button>
-                    <button class="btn btn-danger btn-sm" onclick="batchOperation(0)">一键下架</button>
+                    <button class="btn btn-success btn-sm" onclick="openBatchModal(999)">一键上架</button>
+                    <button class="btn btn-danger btn-sm" onclick="openBatchModal(0)">一键下架</button>
                 </div>
                 <div class="product-list" id="product-list"></div>
                 <div class="pagination" id="pagination"></div>
@@ -176,23 +245,53 @@
             <div class="setting-item"><div><div class="setting-label">有头模式</div><div class="setting-desc">显示浏览器窗口，方便调试</div></div><div class="toggle on" onclick="toggleSetting(this)"></div></div>
         </div>
         <div class="setting-group">
+            <h3>外观</h3>
+            <div class="setting-item"><div><div class="setting-label">深色模式</div><div class="setting-desc">切换界面明暗主题</div></div><div class="toggle" id="darkToggle" onclick="toggleTheme();this.classList.toggle('on')"></div></div>
+        </div>
+        <div class="setting-group">
             <h3>关于</h3>
-            <div class="setting-item"><div class="setting-label">版本</div><div style="color:#999">1.0.0 MVP</div></div>
-            <div class="setting-item"><div class="setting-label">运行环境</div><div style="color:#999">Web预览模式</div></div>
-            <div class="setting-item"><div class="setting-label">支持平台</div><div style="color:#999">京东秒送 / 美团闪购 / 抖店 / 饿了么</div></div>
+            <div class="setting-item"><div class="setting-label">版本</div><div style="color:var(--text-muted)">1.0.0 MVP</div></div>
+            <div class="setting-item"><div class="setting-label">运行环境</div><div style="color:var(--text-muted)">Web预览模式</div></div>
+            <div class="setting-item"><div class="setting-label">支持平台</div><div style="color:var(--text-muted)">京东秒送 / 美团闪购 / 抖店 / 饿了么</div></div>
         </div>
     </div>
 
     <!-- Agent对话面板 -->
     <div class="agent-panel" id="agent-panel">
-        <div class="agent-panel-header"><h4>O2O智能助手</h4><span style="color:#999;font-size:12px;cursor:pointer;" onclick="toggleAgentPanel()">收起</span></div>
+        <div class="agent-panel-header"><h4>O2O智能助手</h4><span style="color:var(--text-muted);font-size:12px;cursor:pointer;" onclick="toggleAgentPanel()">收起</span></div>
         <div class="agent-messages" id="agent-messages">
             <div class="agent-msg"><div class="agent-msg-bot">你好！我是O2O库存助手，可以帮你查询库存、批量操作等。有什么需要帮忙的？</div></div>
         </div>
     </div>
 
+    <!-- 单品上架数量弹窗 -->
+    <div class="modal-mask" id="qty-modal">
+        <div class="modal">
+            <h3 id="qty-modal-title">设置上架数量</h3>
+            <div class="qty-modal-product" id="qty-modal-product"></div>
+            <div id="qty-modal-platforms"></div>
+            <div class="btn-row">
+                <button class="btn btn-outline btn-sm" onclick="closeQtyModal()">取消</button>
+                <button class="btn btn-primary btn-sm" onclick="confirmQtyModal()">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 批量操作弹窗 -->
+    <div class="modal-mask" id="batch-modal">
+        <div class="modal">
+            <h3 id="batch-modal-title">批量上架</h3>
+            <div class="batch-summary" id="batch-summary"></div>
+            <div class="batch-list" id="batch-list"></div>
+            <div class="btn-row">
+                <button class="btn btn-outline btn-sm" onclick="closeBatchModal()">取消</button>
+                <button class="btn btn-primary btn-sm" id="batch-confirm-btn" onclick="confirmBatchModal()">确认执行</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 确认弹窗 -->
-    <div class="modal-mask" id="confirm-modal"><div class="modal"><h3 id="modal-title">确认操作</h3><p id="modal-msg" style="font-size:13px;color:#666;"></p><div class="btn-row"><button class="btn btn-outline btn-sm" onclick="closeModal()">取消</button><button class="btn btn-primary btn-sm" onclick="confirmAction()">确认</button></div></div></div>
+    <div class="modal-mask" id="confirm-modal"><div class="modal"><h3 id="modal-title">确认操作</h3><p id="modal-msg" style="font-size:13px;color:var(--text-secondary);"></p><div class="btn-row"><button class="btn btn-outline btn-sm" onclick="closeModal()">取消</button><button class="btn btn-primary btn-sm" onclick="confirmAction()">确认</button></div></div></div>
 
     <!-- 底部Agent对话框 -->
     <div class="agent-bar" id="agent-bar">
@@ -265,6 +364,15 @@ var PAGE_SIZE=6;
 var isLoading=false;
 var pendingAction=null;
 var agentPanelOpen=false;
+var isDark=false;
+
+// 单品上架临时数量
+var qtyModalCode=null;
+var qtyModalData={};
+
+// 批量操作临时数据
+var batchModalData={};
+var batchModalQuantity=0;
 
 function init(){
     PRODUCTS.forEach(function(p){
@@ -277,10 +385,21 @@ function init(){
         });
     });
     accounts=[{id:1,platform:'jd',username:'jd_shop_001',remark:'主账号',isActive:true},{id:2,platform:'meituan',username:'mt_shop_001',remark:'',isActive:true}];
-    logs=[{id:1,action:'批量上架',productId:'51098QCK',quantity:30,platforms:['jd','meituan'],status:'success',time:fmtTime(new Date(Date.now()-3600000))},{id:2,action:'下架产品',productId:'51098UJQ',quantity:0,platforms:['douyin'],status:'success',time:fmtTime(new Date(Date.now()-7200000))},{id:3,action:'设置库存',productId:'55020ESU',quantity:50,platforms:['ele'],status:'failed',time:fmtTime(new Date(Date.now()-10800000))}];
+    logs=[{id:1,action:'批量上架',productId:'51098QCK',quantity:30,platforms:['jd','meituan'],status:'success',time:fmtTime(new Date(Date.now()-3600000))},{id:2,action:'下架产品',productId:'51098UJQ',quantity:0,platforms:['douyin'],status:'success',time:fmtTime(new Date(Date.now()-7200000))}];
     renderSidebar();renderProducts();renderAccounts();renderLogs();updateStats();
 }
 
+/* ========== 主题切换 ========== */
+function toggleTheme(){
+    isDark=!isDark;
+    document.documentElement.setAttribute('data-theme',isDark?'dark':'light');
+    var btn=document.getElementById('themeToggle');
+    if(isDark){btn.classList.add('dark');}else{btn.classList.remove('dark');}
+    var dt=document.getElementById('darkToggle');
+    if(dt){if(isDark)dt.classList.add('on');else dt.classList.remove('on');}
+}
+
+/* ========== Tab切换 ========== */
 function switchTab(name){
     var tabs=document.querySelectorAll('.tab');var pages=document.querySelectorAll('.page');
     tabs.forEach(function(t){t.classList.remove('active');});pages.forEach(function(p){p.classList.remove('active');});
@@ -292,6 +411,7 @@ function switchTab(name){
     closeAgentPanel();
 }
 
+/* ========== 侧边栏 ========== */
 function renderSidebar(){
     var html='';
     CATEGORIES.forEach(function(cat){
@@ -309,6 +429,7 @@ function getFiltered(){
     return PRODUCTS.filter(function(p){return p.category===currentCategory;});
 }
 
+/* ========== 产品列表 ========== */
 function renderProducts(){
     var filtered=getFiltered();var total=filtered.length;var totalPages=Math.ceil(total/PAGE_SIZE);
     if(currentPage>totalPages)currentPage=totalPages||1;
@@ -324,7 +445,7 @@ function renderProducts(){
         });
         var catCls='cat-'+(p.category==='耳机'?'earphone':(p.category==='手表'?'watch':(p.category==='配件'?'accessory':p.category.toLowerCase())));
         var catIcon=p.category==='手机'?'&#128241;':(p.category==='耳机'?'&#127911;':(p.category==='手表'?'&#8986;':'&#9881;'));
-        html+='<div class="product-card-h"><div class="product-img">'+catIcon+'<span class="cat-tag '+catCls+'">'+p.category+'</span></div><div class="product-info"><div><div class="product-name">'+p.name+'</div><div class="product-sku">SKU: '+p.code+'</div><div class="product-sn">69码: '+p.bar69+'</div><div class="product-category">'+p.category+(p.isKey?' · 重点':'')+'</div></div><div class="product-bottom"><div class="status-row">'+statusHtml+'</div><div class="card-actions"><button class="btn btn-success btn-sm" onclick="setInventory(\''+p.code+'\',999)">上架</button><button class="btn btn-danger btn-sm" onclick="setInventory(\''+p.code+'\',0)">下架</button></div></div></div></div>';
+        html+='<div class="product-card-h"><div class="product-img">'+catIcon+'<span class="cat-tag '+catCls+'">'+p.category+'</span></div><div class="product-info"><div><div class="product-name">'+p.name+'</div><div class="product-sku">SKU: '+p.code+'</div><div class="product-sn">69码: '+p.bar69+'</div><div class="product-category">'+p.category+(p.isKey?' · 重点':'')+'</div></div><div class="product-bottom"><div class="status-row">'+statusHtml+'</div><div class="card-actions"><button class="btn btn-success btn-sm" onclick="openQtyModal(\''+p.code+'\')">上架</button><button class="btn btn-danger btn-sm" onclick="setInventory(\''+p.code+'\',0)">下架</button></div></div></div></div>';
     });
     document.getElementById('product-list').innerHTML=html||'<div class="empty"><div class="icon">&#128230;</div>该分类暂无产品</div>';
     var pagHtml='';
@@ -338,35 +459,152 @@ function renderProducts(){
 
 function goPage(page){var filtered=getFiltered();var totalPages=Math.ceil(filtered.length/PAGE_SIZE);if(page<1||page>totalPages)return;currentPage=page;renderProducts();window.scrollTo(0,0);}
 
-function setInventory(code,quantity){
+/* ========== 单品上架 - 弹窗选择数量 ========== */
+function openQtyModal(code){
     var product=PRODUCTS.find(function(p){return p.code===code;});if(!product)return;
-    var action=quantity>0?'上架':'下架';
-    showModal('确认'+action,'确定要'+action+'【'+product.name+'】吗？',function(){doSetInventory(code,quantity);});
+    qtyModalCode=code;
+    qtyModalData={};
+    document.getElementById('qty-modal-title').textContent='设置上架数量';
+    document.getElementById('qty-modal-product').textContent=product.name+' ('+product.code+')';
+    var html='';
+    Object.keys(PLATFORMS).forEach(function(plat){
+        var info=(inventoryData[code]||{})[plat]||{quantity:0,status:'offline'};
+        var defaultQty=info.status==='online'?info.quantity:30;
+        qtyModalData[plat]=defaultQty;
+        html+='<div class="qty-row"><div class="qty-platform"><span class="qty-platform-dot" style="background:'+PLATFORMS[plat].color+'"></span>'+PLATFORMS[plat].name+'</div><div class="qty-controls"><button class="qty-btn" onclick="adjustQty(\''+plat+'\',-1)">-</button><span class="qty-value" id="qty-val-'+plat+'">'+defaultQty+'</span><button class="qty-btn" onclick="adjustQty(\''+plat+'\',1)">+</button></div></div>';
+    });
+    document.getElementById('qty-modal-platforms').innerHTML=html;
+    document.getElementById('qty-modal').classList.add('show');
+}
+
+function adjustQty(plat,delta){
+    var val=qtyModalData[plat]||0;
+    val=Math.max(0,val+delta);
+    qtyModalData[plat]=val;
+    var el=document.getElementById('qty-val-'+plat);
+    if(el)el.textContent=val;
+}
+
+function closeQtyModal(){document.getElementById('qty-modal').classList.remove('show');qtyModalCode=null;qtyModalData={};}
+
+function confirmQtyModal(){
+    if(!qtyModalCode)return;
+    var code=qtyModalCode;var data=qtyModalData;
+    if(isLoading)return;isLoading=true;showToast('正在上架...');
+    setTimeout(function(){
+        Object.keys(data).forEach(function(plat){
+            var q=data[plat];
+            if(q>0){inventoryData[code][plat]={quantity:q,status:'online'};}
+            else{inventoryData[code][plat]={quantity:0,status:'offline'};}
+        });
+        addLog('上架产品',code,0,Object.keys(data),'success');renderProducts();updateStats();isLoading=false;showToast('上架成功');
+    },600);
+    closeQtyModal();
+}
+
+/* ========== 下架（直接确认） ========== */
+function setInventory(code,quantity){
+    if(quantity===0){
+        var product=PRODUCTS.find(function(p){return p.code===code;});if(!product)return;
+        showModal('确认下架','确定要下架【'+product.name+'】吗？',function(){doSetInventory(code,0);});
+    }
 }
 
 function doSetInventory(code,quantity){
-    if(isLoading)return;isLoading=true;showToast(quantity>0?'正在上架...':'正在下架...');
+    if(isLoading)return;isLoading=true;showToast('正在下架...');
     setTimeout(function(){
-        Object.keys(PLATFORMS).forEach(function(plat){inventoryData[code][plat]=quantity>0?{quantity:quantity,status:'online'}:{quantity:0,status:'offline'};});
-        addLog(quantity>0?'上架产品':'下架产品',code,quantity,Object.keys(PLATFORMS),'success');renderProducts();updateStats();isLoading=false;showToast(quantity>0?'上架成功':'下架成功');
+        Object.keys(PLATFORMS).forEach(function(plat){inventoryData[code][plat]={quantity:0,status:'offline'};});
+        addLog('下架产品',code,0,Object.keys(PLATFORMS),'success');renderProducts();updateStats();isLoading=false;showToast('下架成功');
     },600);
 }
 
-function batchOperation(quantity){
+/* ========== 批量操作 - 弹窗选择每个平台数量 ========== */
+function openBatchModal(quantity){
+    batchModalQuantity=quantity;
     var action=quantity>0?'上架':'下架';
-    showModal('批量'+action,'确定要批量'+action+'所有产品吗？',function(){doBatch(quantity);});
+    document.getElementById('batch-modal-title').textContent='批量'+action;
+    var filtered=getFiltered();
+    batchModalData={};
+    filtered.forEach(function(p){
+        batchModalData[p.code]={};
+        Object.keys(PLATFORMS).forEach(function(plat){
+            var info=(inventoryData[p.code]||{})[plat]||{quantity:0,status:'offline'};
+            batchModalData[p.code][plat]=quantity>0?(info.status==='online'?info.quantity:30):0;
+        });
+    });
+    updateBatchSummary();
+    renderBatchList();
+    document.getElementById('batch-modal').classList.add('show');
 }
 
-function doBatch(quantity){
-    if(isLoading)return;isLoading=true;showToast(quantity>0?'正在批量上架...':'正在批量下架...');
+function renderBatchList(){
+    var filtered=getFiltered();
+    var html='';
+    filtered.forEach(function(p){
+        var platHtml='';
+        Object.keys(PLATFORMS).forEach(function(plat){
+            var val=batchModalData[p.code][plat];
+            if(batchModalQuantity===0){
+                platHtml+='<span class="batch-plat-label"><span class="qty-platform-dot" style="background:'+PLATFORMS[plat].color+';width:6px;height:6px;border-radius:50%;display:inline-block"></span>'+PLATFORMS[plat].name+': 下架</span>';
+            }else{
+                platHtml+='<div class="batch-plat-qty"><span class="batch-plat-label"><span class="qty-platform-dot" style="background:'+PLATFORMS[plat].color+';width:6px;height:6px;border-radius:50%;display:inline-block"></span>'+PLATFORMS[plat].name+'</span><div class="qty-controls"><button class="qty-btn" onclick="adjustBatchQty(\''+p.code+'\',\''+plat+'\',-5)">-</button><span class="qty-value" id="bqty-'+p.code+'-'+plat+'">'+val+'</span><button class="qty-btn" onclick="adjustBatchQty(\''+p.code+'\',\''+plat+'\',5)">+</button></div></div>';
+            }
+        });
+        html+='<div class="batch-item"><div class="batch-product-name">'+p.name+'</div><div class="batch-platforms">'+platHtml+'</div></div>';
+    });
+    document.getElementById('batch-list').innerHTML=html;
+}
+
+function adjustBatchQty(code,plat,delta){
+    var val=batchModalData[code][plat]||0;
+    val=Math.max(0,val+delta);
+    batchModalData[code][plat]=val;
+    var el=document.getElementById('bqty-'+code+'-'+plat);
+    if(el)el.textContent=val;
+    updateBatchSummary();
+}
+
+function updateBatchSummary(){
+    var filtered=getFiltered();
+    var totalByPlat={};
+    Object.keys(PLATFORMS).forEach(function(plat){totalByPlat[plat]=0;});
+    filtered.forEach(function(p){
+        Object.keys(PLATFORMS).forEach(function(plat){
+            totalByPlat[plat]+=batchModalData[p.code][plat]||0;
+        });
+    });
+    var html='';
+    Object.keys(PLATFORMS).forEach(function(plat){
+        html+='<span style="margin-right:8px;">'+PLATFORMS[plat].name+': '+totalByPlat[plat]+'台</span>';
+    });
+    html='<span>共'+filtered.length+'款产品 | </span>'+html;
+    document.getElementById('batch-summary').innerHTML=html;
+}
+
+function closeBatchModal(){document.getElementById('batch-modal').classList.remove('show');batchModalData={};}
+
+function confirmBatchModal(){
+    if(isLoading)return;isLoading=true;
+    var action=batchModalQuantity>0?'上架':'下架';
+    showToast('正在批量'+action+'...');
     var filtered=getFiltered();var idx=0;
     function next(){
-        if(idx>=filtered.length){addLog(quantity>0?'批量上架':'批量下架','ALL',quantity,Object.keys(PLATFORMS),'success');renderProducts();updateStats();isLoading=false;showToast(quantity>0?'全部上架成功':'全部下架成功');return;}
-        var p=filtered[idx];Object.keys(PLATFORMS).forEach(function(plat){inventoryData[p.code][plat]=quantity>0?{quantity:quantity,status:'online'}:{quantity:0,status:'offline'};});idx++;setTimeout(next,100);
+        if(idx>=filtered.length){
+            addLog('批量'+action,'ALL',0,Object.keys(PLATFORMS),'success');
+            renderProducts();updateStats();isLoading=false;showToast('全部'+action+'成功');return;
+        }
+        var p=filtered[idx];
+        Object.keys(PLATFORMS).forEach(function(plat){
+            var q=batchModalData[p.code][plat]||0;
+            if(q>0){inventoryData[p.code][plat]={quantity:q,status:'online'};}
+            else{inventoryData[p.code][plat]={quantity:0,status:'offline'};}
+        });
+        idx++;setTimeout(next,80);
     }
-    next();
+    closeBatchModal();next();
 }
 
+/* ========== 刷新库存 ========== */
 function refreshInventory(){
     if(isLoading)return;isLoading=true;showToast('正在检查库存...');
     setTimeout(function(){
@@ -381,6 +619,7 @@ function updateStats(){
     document.getElementById('stat-online').textContent=online;document.getElementById('stat-offline').textContent=offline;document.getElementById('stat-error').textContent=error;document.getElementById('stat-total').textContent=filtered.length;
 }
 
+/* ========== 账号管理 ========== */
 function renderAccounts(){
     if(accounts.length===0){document.getElementById('account-list').innerHTML='<div class="empty"><div class="icon">&#128203;</div>暂无账号</div>';return;}
     var html='';accounts.forEach(function(acc){var plat=PLATFORMS[acc.platform]||{name:acc.platform,color:'#999'};html+='<div class="account-card"><div class="account-info"><div class="platform-name" style="color:'+plat.color+'">'+plat.name+'</div><div class="username">'+acc.username+'</div>'+(acc.remark?'<div class="remark">'+acc.remark+'</div>':'')+'</div><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="testAccount('+acc.id+')">测试</button><button class="btn btn-danger btn-sm" onclick="deleteAccount('+acc.id+')">删除</button></div></div>';});
@@ -396,9 +635,9 @@ function addAccount(){
 }
 
 function testAccount(id){var acc=accounts.find(function(a){return a.id===id;});if(!acc)return;showToast('正在测试 '+PLATFORMS[acc.platform].name+' 账号...');setTimeout(function(){showToast('账号测试成功');addLog('测试账号','',0,[acc.platform],'success');},1200);}
-
 function deleteAccount(id){var acc=accounts.find(function(a){return a.id===id;});if(!acc)return;showModal('删除账号','确定删除 '+PLATFORMS[acc.platform].name+' 账号【'+acc.username+'】吗？',function(){accounts=accounts.filter(function(a){return a.id!==id;});renderAccounts();addLog('删除账号','',0,[acc.platform],'success');showToast('账号已删除');});}
 
+/* ========== 操作日志 ========== */
 function addLog(action,productId,quantity,platforms,status){logs.unshift({id:logs.length+1,action:action,productId:productId,quantity:quantity,platforms:platforms||[],status:status,time:fmtTime(new Date())});renderLogs();}
 
 function renderLogs(){
@@ -408,15 +647,16 @@ function renderLogs(){
         var statusText=log.status==='success'?'成功':(log.status==='failed'?'失败':'进行中');
         var platNames=(log.platforms||[]).map(function(p){return PLATFORMS[p]?PLATFORMS[p].name:p;}).join(', ');
         var productName='';if(log.productId){var p=PRODUCTS.find(function(pr){return pr.code===log.productId;});productName=p?p.name:log.productId;}
-        html+='<div class="log-item"><div class="log-header"><span class="log-action">'+log.action+(productName?' · '+productName:'')+'</span><span class="log-status '+statusCls+'">'+statusText+'</span></div><div class="log-detail">'+(platNames?'平台: '+platNames:'')+(log.quantity!==undefined&&log.quantity!==0?' | 数量: '+log.quantity:'')+'</div><div class="log-time">'+log.time+'</div></div>';
+        html+='<div class="log-item"><div class="log-header"><span class="log-action">'+log.action+(productName?' · '+productName:'')+'</span><span class="log-status '+statusCls+'">'+statusText+'</span></div><div class="log-detail">'+(platNames?'平台: '+platNames:'')+'</div><div class="log-time">'+log.time+'</div></div>';
     });
     document.getElementById('log-list').innerHTML=html;
 }
 
 function refreshLogs(){showToast('日志已刷新');renderLogs();}
 function clearLogs(){showModal('清空日志','确定清空所有操作日志吗？',function(){logs=[];renderLogs();showToast('日志已清空');});}
-function toggleSetting(el){el.classList.toggle('on');showToast(el.classList.contains('on')?'已开启':'已关闭');}
+function toggleSetting(el){el.classList.toggle('on');if(el.id==='darkToggle'){toggleTheme();}else{showToast(el.classList.contains('on')?'已开启':'已关闭');}}
 
+/* ========== Agent ========== */
 function toggleAgentPanel(){var panel=document.getElementById('agent-panel');if(agentPanelOpen){closeAgentPanel();}else{panel.classList.add('show');agentPanelOpen=true;}}
 function closeAgentPanel(){document.getElementById('agent-panel').classList.remove('show');agentPanelOpen=false;}
 
@@ -424,15 +664,15 @@ function sendAgentMsg(){
     var input=document.getElementById('agent-input');var msg=input.value.trim();if(!msg)return;input.value='';
     addAgentMessage(msg,'user');
     var response='';
-    if(msg.indexOf('上架')>=0&&msg.indexOf('手机')>=0){currentCategory='手机';currentPage=1;renderSidebar();renderProducts();updateStats();response='已切换到手机分类，正在为您上架所有手机产品...';setTimeout(function(){doBatch(999);},500);}
-    else if(msg.indexOf('上架')>=0&&msg.indexOf('全部')>=0){currentCategory='all';currentPage=1;renderSidebar();renderProducts();response='正在为您上架所有产品...';setTimeout(function(){doBatch(999);},500);}
-    else if(msg.indexOf('下架')>=0&&msg.indexOf('全部')>=0){currentCategory='all';currentPage=1;renderSidebar();renderProducts();response='正在为您下架所有产品...';setTimeout(function(){doBatch(0);},500);}
+    if(msg.indexOf('上架')>=0&&msg.indexOf('手机')>=0){currentCategory='手机';currentPage=1;renderSidebar();renderProducts();updateStats();response='已切换到手机分类，点击「一键上架」可设置各平台数量。';}
+    else if(msg.indexOf('上架')>=0&&msg.indexOf('全部')>=0){currentCategory='all';currentPage=1;renderSidebar();renderProducts();response='已切换到全部分类，点击「一键上架」可设置各平台数量。';}
+    else if(msg.indexOf('下架')>=0){response='点击页面上的「一键下架」按钮即可批量下架。';}
     else if(msg.indexOf('查询')>=0||msg.indexOf('库存')>=0){response='当前分类共 '+getFiltered().length+' 款产品。已上架：'+document.getElementById('stat-online').textContent+'，已下架：'+document.getElementById('stat-offline').textContent;}
     else if(msg.indexOf('手机')>=0){currentCategory='手机';currentPage=1;renderSidebar();renderProducts();updateStats();response='已切换到手机分类，共 '+getFiltered().length+' 款手机产品。';}
     else if(msg.indexOf('手表')>=0){currentCategory='手表';currentPage=1;renderSidebar();renderProducts();updateStats();response='已切换到手表分类，共 '+getFiltered().length+' 款手表产品。';}
     else if(msg.indexOf('耳机')>=0){currentCategory='耳机';currentPage=1;renderSidebar();renderProducts();updateStats();response='已切换到耳机分类，共 '+getFiltered().length+' 款耳机产品。';}
     else if(msg.indexOf('配件')>=0){currentCategory='配件';currentPage=1;renderSidebar();renderProducts();updateStats();response='已切换到配件分类，共 '+getFiltered().length+' 款配件产品。';}
-    else{response='我可以帮你：上架所有手机、上架全部产品、下架全部产品、查询库存、切换分类（手机/手表/耳机/配件）。请输入指令试试！';}
+    else{response='我可以帮你：查询库存、切换分类（手机/手表/耳机/配件）。上架/下架请点击页面按钮操作，支持设置各平台数量。';}
     setTimeout(function(){addAgentMessage(response,'bot');},400);
 }
 
@@ -441,6 +681,7 @@ function addAgentMessage(text,type){
     if(!agentPanelOpen)toggleAgentPanel();
 }
 
+/* ========== 通用 ========== */
 function showToast(msg){var toast=document.getElementById('toast');toast.textContent=msg;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},2000);}
 function showModal(title,msg,cb){document.getElementById('modal-title').textContent=title;document.getElementById('modal-msg').textContent=msg;document.getElementById('confirm-modal').classList.add('show');pendingAction=cb;}
 function closeModal(){document.getElementById('confirm-modal').classList.remove('show');pendingAction=null;}
