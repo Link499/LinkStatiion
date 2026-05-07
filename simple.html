@@ -6,58 +6,680 @@
     <title>O2O库存助手</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .container {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            max-width: 500px;
-            text-align: center;
-        }
-        h1 { color: #333; margin-bottom: 20px; font-size: 28px; }
-        .status { 
-            background: #4CAF50; 
-            color: white; 
-            padding: 10px 20px; 
-            border-radius: 25px;
-            display: inline-block;
-            margin-bottom: 20px;
-        }
-        .info { color: #666; line-height: 1.8; }
-        .btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            border-radius: 30px;
-            font-size: 18px;
-            cursor: pointer;
-            margin-top: 20px;
-            text-decoration: none;
-            display: inline-block;
-        }
-        .btn:hover { opacity: 0.9; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; color: #333; }
+        
+        /* 顶部导航 */
+        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+        .navbar h1 { font-size: 18px; font-weight: 600; }
+        .navbar .status { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 12px; font-size: 12px; }
+
+        /* Tab导航 */
+        .tabs { display: flex; background: #fff; border-bottom: 1px solid #e8e8e8; overflow-x: auto; }
+        .tab { flex: 1; text-align: center; padding: 12px 8px; font-size: 14px; color: #666; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.2s; }
+        .tab.active { color: #667eea; border-bottom-color: #667eea; font-weight: 600; }
+        .tab:hover { background: #f5f5f5; }
+
+        /* 内容区 */
+        .content { padding: 16px; max-width: 800px; margin: 0 auto; }
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* 操作栏 */
+        .action-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .btn { padding: 8px 16px; border: none; border-radius: 8px; font-size: 13px; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+        .btn:active { transform: scale(0.96); }
+        .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
+        .btn-primary:hover { opacity: 0.9; }
+        .btn-success { background: #52c41a; color: #fff; }
+        .btn-danger { background: #ff4d4f; color: #fff; }
+        .btn-warning { background: #faad14; color: #fff; }
+        .btn-outline { background: #fff; color: #667eea; border: 1px solid #667eea; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+        /* 平台筛选 */
+        .platform-filter { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+        .platform-tag { padding: 6px 14px; border-radius: 16px; font-size: 12px; cursor: pointer; border: 1px solid #d9d9d9; background: #fff; color: #666; transition: all 0.2s; }
+        .platform-tag.active { border-color: #667eea; color: #667eea; background: #f0f0ff; }
+
+        /* 产品卡片 */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+        .product-card { background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); transition: all 0.2s; }
+        .product-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); transform: translateY(-1px); }
+        .product-card .name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .product-card .code { font-size: 11px; color: #999; margin-bottom: 8px; }
+        .product-card .price { font-size: 16px; color: #ff4d4f; font-weight: 600; margin-bottom: 8px; }
+        .product-card .price::before { content: '¥'; font-size: 12px; }
+        .product-card .status-row { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+        .status-badge { padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 500; }
+        .status-online { background: #f6ffed; color: #52c41a; border: 1px solid #b7eb8f; }
+        .status-offline { background: #fff2f0; color: #ff4d4f; border: 1px solid #ffccc7; }
+        .status-error { background: #fff7e6; color: #fa8c16; border: 1px solid #ffd591; }
+        .product-card .actions { display: flex; gap: 6px; }
+        .product-card .actions .btn { flex: 1; text-align: center; padding: 5px 0; font-size: 11px; }
+
+        /* 账号管理 */
+        .account-list { display: flex; flex-direction: column; gap: 12px; }
+        .account-card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: space-between; }
+        .account-info { flex: 1; }
+        .account-info .platform-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+        .account-info .username { font-size: 13px; color: #666; }
+        .account-info .remark { font-size: 12px; color: #999; margin-top: 2px; }
+        .account-actions { display: flex; gap: 8px; }
+
+        /* 添加账号表单 */
+        .form-card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 16px; }
+        .form-card h3 { font-size: 15px; margin-bottom: 12px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 13px; color: #666; margin-bottom: 4px; }
+        .form-group input, .form-group select { width: 100%; padding: 8px 12px; border: 1px solid #d9d9d9; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.2s; }
+        .form-group input:focus, .form-group select:focus { border-color: #667eea; }
+
+        /* 操作日志 */
+        .log-list { display: flex; flex-direction: column; gap: 8px; }
+        .log-item { background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); font-size: 13px; }
+        .log-item .log-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+        .log-item .log-action { font-weight: 600; }
+        .log-item .log-time { font-size: 11px; color: #999; }
+        .log-item .log-detail { color: #666; font-size: 12px; }
+        .log-status { padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+        .log-success { background: #f6ffed; color: #52c41a; }
+        .log-failed { background: #fff2f0; color: #ff4d4f; }
+        .log-pending { background: #e6f7ff; color: #1890ff; }
+
+        /* 设置 */
+        .setting-group { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 12px; }
+        .setting-group h3 { font-size: 15px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #f0f0f0; }
+        .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f5f5f5; }
+        .setting-item:last-child { border-bottom: none; }
+        .setting-label { font-size: 14px; }
+        .setting-desc { font-size: 12px; color: #999; margin-top: 2px; }
+        .toggle { width: 44px; height: 24px; border-radius: 12px; background: #ccc; position: relative; cursor: pointer; transition: background 0.3s; }
+        .toggle.on { background: #667eea; }
+        .toggle::after { content: ''; width: 20px; height: 20px; border-radius: 50%; background: #fff; position: absolute; top: 2px; left: 2px; transition: left 0.3s; }
+        .toggle.on::after { left: 22px; }
+
+        /* 统计栏 */
+        .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+        .stat-item { background: #fff; border-radius: 10px; padding: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+        .stat-value { font-size: 22px; font-weight: 700; }
+        .stat-label { font-size: 11px; color: #999; margin-top: 2px; }
+        .stat-green { color: #52c41a; }
+        .stat-red { color: #ff4d4f; }
+        .stat-orange { color: #fa8c16; }
+        .stat-blue { color: #1890ff; }
+
+        /* Toast提示 */
+        .toast { position: fixed; top: 60px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.75); color: #fff; padding: 8px 20px; border-radius: 20px; font-size: 13px; z-index: 999; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        .toast.show { opacity: 1; }
+
+        /* 空状态 */
+        .empty { text-align: center; padding: 40px 20px; color: #999; }
+        .empty .icon { font-size: 40px; margin-bottom: 8px; }
+
+        /* 加载 */
+        .loading { text-align: center; padding: 20px; color: #999; font-size: 13px; }
+        .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid #667eea; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 6px; vertical-align: middle; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* 弹窗 */
+        .modal-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); z-index: 200; display: none; align-items: center; justify-content: center; }
+        .modal-mask.show { display: flex; }
+        .modal { background: #fff; border-radius: 16px; padding: 24px; width: 90%; max-width: 360px; }
+        .modal h3 { font-size: 16px; margin-bottom: 16px; }
+        .modal .btn-row { display: flex; gap: 10px; margin-top: 16px; justify-content: flex-end; }
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="navbar">
         <h1>O2O库存助手</h1>
-        <div class="status">服务运行中</div>
-        <div class="info">
-            <p>多平台库存管理工具</p>
-            <p>支持：京东秒送、美团闪购、抖店、饿了么</p>
-            <p>端口: 5000</p>
-        </div>
-        <a href="/" class="btn">刷新页面</a>
+        <span class="status">Web预览模式</span>
     </div>
+
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('dashboard')">库存看板</div>
+        <div class="tab" onclick="switchTab('accounts')">账号管理</div>
+        <div class="tab" onclick="switchTab('logs')">操作日志</div>
+        <div class="tab" onclick="switchTab('settings')">设置</div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- 库存看板 -->
+    <div id="page-dashboard" class="content page active">
+        <div class="stats-bar">
+            <div class="stat-item"><div class="stat-value stat-green" id="stat-online">0</div><div class="stat-label">已上架</div></div>
+            <div class="stat-item"><div class="stat-value stat-red" id="stat-offline">0</div><div class="stat-label">已下架</div></div>
+            <div class="stat-item"><div class="stat-value stat-orange" id="stat-error">0</div><div class="stat-label">异常</div></div>
+            <div class="stat-item"><div class="stat-value stat-blue" id="stat-total">18</div><div class="stat-label">总产品</div></div>
+        </div>
+
+        <div class="action-bar">
+            <button class="btn btn-primary" onclick="refreshInventory()">刷新库存</button>
+            <button class="btn btn-success" onclick="batchOperation(999)">一键上架全部</button>
+            <button class="btn btn-danger" onclick="batchOperation(0)">一键下架全部</button>
+        </div>
+
+        <div class="platform-filter" id="platform-filter"></div>
+        <div class="product-grid" id="product-grid"></div>
+    </div>
+
+    <!-- 账号管理 -->
+    <div id="page-accounts" class="content page">
+        <div class="form-card">
+            <h3>添加平台账号</h3>
+            <div class="form-group">
+                <label>平台</label>
+                <select id="acc-platform">
+                    <option value="jd">京东秒送</option>
+                    <option value="meituan">美团闪购</option>
+                    <option value="douyin">抖店</option>
+                    <option value="ele">饿了么</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" id="acc-username" placeholder="请输入用户名">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="acc-password" placeholder="请输入密码">
+            </div>
+            <div class="form-group">
+                <label>备注</label>
+                <input type="text" id="acc-remark" placeholder="备注信息（选填）">
+            </div>
+            <button class="btn btn-primary" onclick="addAccount()" style="width:100%">添加账号</button>
+        </div>
+        <div class="account-list" id="account-list"></div>
+    </div>
+
+    <!-- 操作日志 -->
+    <div id="page-logs" class="content page">
+        <div class="action-bar">
+            <button class="btn btn-outline" onclick="refreshLogs()">刷新日志</button>
+            <button class="btn btn-danger btn-sm" onclick="clearLogs()">清空日志</button>
+        </div>
+        <div class="log-list" id="log-list"></div>
+    </div>
+
+    <!-- 设置 -->
+    <div id="page-settings" class="content page">
+        <div class="setting-group">
+            <h3>自动化设置</h3>
+            <div class="setting-item">
+                <div>
+                    <div class="setting-label">操作延迟</div>
+                    <div class="setting-desc">平台操作间随机延迟，防反爬</div>
+                </div>
+                <div class="toggle on" id="toggle-delay" onclick="toggleSetting(this)"></div>
+            </div>
+            <div class="setting-item">
+                <div>
+                    <div class="setting-label">自动重试</div>
+                    <div class="setting-desc">操作失败时自动重试3次</div>
+                </div>
+                <div class="toggle on" id="toggle-retry" onclick="toggleSetting(this)"></div>
+            </div>
+            <div class="setting-item">
+                <div>
+                    <div class="setting-label">有头模式</div>
+                    <div class="setting-desc">显示浏览器窗口，方便调试</div>
+                </div>
+                <div class="toggle on" id="toggle-headful" onclick="toggleSetting(this)"></div>
+            </div>
+        </div>
+        <div class="setting-group">
+            <h3>关于</h3>
+            <div class="setting-item">
+                <div class="setting-label">版本</div>
+                <div style="color:#999">1.0.0 MVP</div>
+            </div>
+            <div class="setting-item">
+                <div class="setting-label">运行环境</div>
+                <div style="color:#999">Web预览模式</div>
+            </div>
+            <div class="setting-item">
+                <div class="setting-label">支持平台</div>
+                <div style="color:#999">京东秒送 / 美团闪购 / 抖店 / 饿了么</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 确认弹窗 -->
+    <div class="modal-mask" id="confirm-modal">
+        <div class="modal">
+            <h3 id="modal-title">确认操作</h3>
+            <p id="modal-msg" style="font-size:14px;color:#666;"></p>
+            <div class="btn-row">
+                <button class="btn btn-outline" onclick="closeModal()">取消</button>
+                <button class="btn btn-primary" id="modal-confirm" onclick="confirmAction()">确认</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+// === 数据 ===
+var PRODUCTS = [
+    { code: 'NC-001', name: '珍珠奶茶', category: '经典奶茶', price: 12, unit: '杯', isKey: true },
+    { code: 'NC-002', name: '波霸奶茶', category: '经典奶茶', price: 13, unit: '杯', isKey: true },
+    { code: 'NC-003', name: '红豆奶茶', category: '经典奶茶', price: 14, unit: '杯', isKey: false },
+    { code: 'NC-004', name: '芋圆奶茶', category: '经典奶茶', price: 15, unit: '杯', isKey: true },
+    { code: 'NC-005', name: '椰果奶茶', category: '经典奶茶', price: 13, unit: '杯', isKey: false },
+    { code: 'NC-006', name: '杨枝甘露', category: '鲜果茶', price: 18, unit: '杯', isKey: true },
+    { code: 'NC-007', name: '芒果冰沙', category: '鲜果茶', price: 16, unit: '杯', isKey: true },
+    { code: 'NC-008', name: '草莓奶昔', category: '鲜果茶', price: 17, unit: '杯', isKey: false },
+    { code: 'NC-009', name: '百香果绿茶', category: '鲜果茶', price: 14, unit: '杯', isKey: false },
+    { code: 'NC-010', name: '柠檬养乐多', category: '鲜果茶', price: 15, unit: '杯', isKey: true },
+    { code: 'NC-011', name: '芝士奶盖绿茶', category: '奶盖系列', price: 16, unit: '杯', isKey: true },
+    { code: 'NC-012', name: '芝士奶盖红茶', category: '奶盖系列', price: 16, unit: '杯', isKey: false },
+    { code: 'NC-013', name: '芝士奶盖乌龙', category: '奶盖系列', price: 17, unit: '杯', isKey: true },
+    { code: 'NC-014', name: '黑糖鹿丸奶茶', category: '黑糖系列', price: 16, unit: '杯', isKey: true },
+    { code: 'NC-015', name: '黑糖鹿丸鲜奶', category: '黑糖系列', price: 15, unit: '杯', isKey: false },
+    { code: 'NC-016', name: '桂花乌龙拿铁', category: '特调', price: 18, unit: '杯', isKey: false },
+    { code: 'NC-017', name: '生椰拿铁', category: '特调', price: 17, unit: '杯', isKey: true },
+    { code: 'NC-018', name: '茉莉绿茶', category: '纯茶', price: 10, unit: '杯', isKey: false }
+];
+
+var PLATFORMS = {
+    jd: { name: '京东秒送', color: '#e23a3a' },
+    meituan: { name: '美团闪购', color: '#ffa500' },
+    douyin: { name: '抖店', color: '#333' },
+    ele: { name: '饿了么', color: '#009de6' }
+};
+
+var inventoryData = {};
+var accounts = [];
+var logs = [];
+var currentPlatform = 'all';
+var isLoading = false;
+var pendingAction = null;
+
+// === 初始化 ===
+function init() {
+    // 初始化库存数据（模拟）
+    PRODUCTS.forEach(function(p) {
+        inventoryData[p.code] = {};
+        Object.keys(PLATFORMS).forEach(function(plat) {
+            var rand = Math.random();
+            if (rand > 0.2) {
+                inventoryData[p.code][plat] = { quantity: Math.floor(Math.random() * 50) + 10, status: 'online' };
+            } else if (rand > 0.05) {
+                inventoryData[p.code][plat] = { quantity: 0, status: 'offline' };
+            } else {
+                inventoryData[p.code][plat] = { quantity: 0, status: 'error' };
+            }
+        });
+    });
+
+    // 初始化示例账号
+    accounts = [
+        { id: 1, platform: 'jd', username: 'jd_shop_001', remark: '主账号', isActive: true },
+        { id: 2, platform: 'meituan', username: 'mt_shop_001', remark: '', isActive: true }
+    ];
+
+    // 初始化示例日志
+    logs = [
+        { id: 1, action: '批量上架', productId: 'NC-001', quantity: 30, platforms: ['jd', 'meituan'], status: 'success', time: formatTime(new Date(Date.now() - 3600000)) },
+        { id: 2, action: '下架产品', productId: 'NC-006', quantity: 0, platforms: ['douyin'], status: 'success', time: formatTime(new Date(Date.now() - 7200000)) },
+        { id: 3, action: '设置库存', productId: 'NC-014', quantity: 50, platforms: ['ele'], status: 'failed', time: formatTime(new Date(Date.now() - 10800000)) }
+    ];
+
+    renderPlatformFilter();
+    renderProducts();
+    renderAccounts();
+    renderLogs();
+    updateStats();
+}
+
+// === Tab切换 ===
+function switchTab(name) {
+    var tabs = document.querySelectorAll('.tab');
+    var pages = document.querySelectorAll('.page');
+    tabs.forEach(function(t) { t.classList.remove('active'); });
+    pages.forEach(function(p) { p.classList.remove('active'); });
+    
+    var tabNames = ['dashboard', 'accounts', 'logs', 'settings'];
+    var idx = tabNames.indexOf(name);
+    if (idx >= 0) tabs[idx].classList.add('active');
+    document.getElementById('page-' + name).classList.add('active');
+}
+
+// === 平台筛选 ===
+function renderPlatformFilter() {
+    var html = '<span class="platform-tag active" onclick="filterPlatform(\'all\', this)">全部</span>';
+    Object.keys(PLATFORMS).forEach(function(key) {
+        html += '<span class="platform-tag" onclick="filterPlatform(\'' + key + '\', this)" style="border-color:' + PLATFORMS[key].color + '20;color:' + PLATFORMS[key].color + '">' + PLATFORMS[key].name + '</span>';
+    });
+    document.getElementById('platform-filter').innerHTML = html;
+}
+
+function filterPlatform(platform, el) {
+    currentPlatform = platform;
+    document.querySelectorAll('.platform-tag').forEach(function(t) { t.classList.remove('active'); });
+    el.classList.add('active');
+    renderProducts();
+}
+
+// === 产品列表 ===
+function renderProducts() {
+    var html = '';
+    PRODUCTS.forEach(function(p) {
+        var inv = inventoryData[p.code] || {};
+        var platformsToShow = currentPlatform === 'all' ? Object.keys(PLATFORMS) : [currentPlatform];
+
+        var statusHtml = '';
+        platformsToShow.forEach(function(plat) {
+            var info = inv[plat] || { quantity: 0, status: 'offline' };
+            var cls = info.status === 'online' ? 'status-online' : (info.status === 'error' ? 'status-error' : 'status-offline');
+            var label = PLATFORMS[plat].name + ': ' + (info.status === 'online' ? info.quantity + p.unit : (info.status === 'error' ? '异常' : '已下架'));
+            statusHtml += '<span class="status-badge ' + cls + '">' + label + '</span>';
+        });
+
+        var keyBadge = p.isKey ? '<span style="background:#fff7e6;color:#fa8c16;padding:1px 6px;border-radius:4px;font-size:10px;margin-left:4px;">重点</span>' : '';
+
+        html += '<div class="product-card">' +
+            '<div class="name">' + p.name + keyBadge + '</div>' +
+            '<div class="code">' + p.code + ' · ' + p.category + '</div>' +
+            '<div class="price">' + p.price.toFixed(2) + '</div>' +
+            '<div class="status-row">' + statusHtml + '</div>' +
+            '<div class="actions">' +
+                '<button class="btn btn-success btn-sm" onclick="setInventory(\'' + p.code + '\', 999)">上架</button>' +
+                '<button class="btn btn-danger btn-sm" onclick="setInventory(\'' + p.code + '\', 0)">下架</button>' +
+            '</div>' +
+        '</div>';
+    });
+    document.getElementById('product-grid').innerHTML = html;
+}
+
+// === 库存操作 ===
+function setInventory(code, quantity) {
+    var product = PRODUCTS.find(function(p) { return p.code === code; });
+    if (!product) return;
+    
+    var action = quantity > 0 ? '上架' : '下架';
+    var platforms = currentPlatform === 'all' ? '所有平台' : PLATFORMS[currentPlatform].name;
+    
+    showModal('确认' + action, '确定要在' + platforms + '上' + action + '【' + product.name + '】吗？', function() {
+        doSetInventory(code, quantity);
+    });
+}
+
+function doSetInventory(code, quantity) {
+    if (isLoading) return;
+    isLoading = true;
+    showToast(quantity > 0 ? '正在上架...' : '正在下架...');
+    
+    // 模拟操作延迟
+    setTimeout(function() {
+        var platformsToUpdate = currentPlatform === 'all' ? Object.keys(PLATFORMS) : [currentPlatform];
+        platformsToUpdate.forEach(function(plat) {
+            if (quantity > 0) {
+                inventoryData[code][plat] = { quantity: quantity, status: 'online' };
+            } else {
+                inventoryData[code][plat] = { quantity: 0, status: 'offline' };
+            }
+        });
+
+        var product = PRODUCTS.find(function(p) { return p.code === code; });
+        addLog(quantity > 0 ? '上架产品' : '下架产品', code, quantity, platformsToUpdate, 'success');
+        
+        renderProducts();
+        updateStats();
+        isLoading = false;
+        showToast(quantity > 0 ? '上架成功' : '下架成功');
+    }, 800);
+}
+
+function batchOperation(quantity) {
+    var action = quantity > 0 ? '上架' : '下架';
+    var platforms = currentPlatform === 'all' ? '所有平台' : PLATFORMS[currentPlatform].name;
+    
+    showModal('批量' + action, '确定要在' + platforms + '上批量' + action + '所有产品吗？', function() {
+        doBatchOperation(quantity);
+    });
+}
+
+function doBatchOperation(quantity) {
+    if (isLoading) return;
+    isLoading = true;
+    showToast(quantity > 0 ? '正在批量上架...' : '正在批量下架...');
+    
+    var platformsToUpdate = currentPlatform === 'all' ? Object.keys(PLATFORMS) : [currentPlatform];
+    var idx = 0;
+    
+    function processNext() {
+        if (idx >= PRODUCTS.length) {
+            addLog(quantity > 0 ? '批量上架' : '批量下架', 'ALL', quantity, platformsToUpdate, 'success');
+            renderProducts();
+            updateStats();
+            isLoading = false;
+            showToast(quantity > 0 ? '全部上架成功' : '全部下架成功');
+            return;
+        }
+        
+        var p = PRODUCTS[idx];
+        platformsToUpdate.forEach(function(plat) {
+            if (quantity > 0) {
+                inventoryData[p.code][plat] = { quantity: quantity, status: 'online' };
+            } else {
+                inventoryData[p.code][plat] = { quantity: 0, status: 'offline' };
+            }
+        });
+        
+        idx++;
+        setTimeout(processNext, 150);
+    }
+    
+    processNext();
+}
+
+function refreshInventory() {
+    if (isLoading) return;
+    isLoading = true;
+    showToast('正在检查库存...');
+    
+    setTimeout(function() {
+        PRODUCTS.forEach(function(p) {
+            Object.keys(PLATFORMS).forEach(function(plat) {
+                var rand = Math.random();
+                if (rand > 0.2) {
+                    inventoryData[p.code][plat] = { quantity: Math.floor(Math.random() * 50) + 10, status: 'online' };
+                } else if (rand > 0.05) {
+                    inventoryData[p.code][plat] = { quantity: 0, status: 'offline' };
+                } else {
+                    inventoryData[p.code][plat] = { quantity: 0, status: 'error' };
+                }
+            });
+        });
+        renderProducts();
+        updateStats();
+        isLoading = false;
+        showToast('库存已刷新');
+    }, 1000);
+}
+
+// === 统计 ===
+function updateStats() {
+    var online = 0, offline = 0, error = 0;
+    PRODUCTS.forEach(function(p) {
+        var inv = inventoryData[p.code] || {};
+        Object.keys(PLATFORMS).forEach(function(plat) {
+            var info = inv[plat] || {};
+            if (info.status === 'online') online++;
+            else if (info.status === 'error') error++;
+            else offline++;
+        });
+    });
+    document.getElementById('stat-online').textContent = online;
+    document.getElementById('stat-offline').textContent = offline;
+    document.getElementById('stat-error').textContent = error;
+}
+
+// === 账号管理 ===
+function renderAccounts() {
+    if (accounts.length === 0) {
+        document.getElementById('account-list').innerHTML = '<div class="empty"><div class="icon">📋</div>暂无账号，请添加</div>';
+        return;
+    }
+    var html = '';
+    accounts.forEach(function(acc) {
+        var plat = PLATFORMS[acc.platform] || { name: acc.platform, color: '#999' };
+        html += '<div class="account-card">' +
+            '<div class="account-info">' +
+                '<div class="platform-name" style="color:' + plat.color + '">' + plat.name + '</div>' +
+                '<div class="username">' + acc.username + '</div>' +
+                (acc.remark ? '<div class="remark">' + acc.remark + '</div>' : '') +
+            '</div>' +
+            '<div class="account-actions">' +
+                '<button class="btn btn-outline btn-sm" onclick="testAccount(' + acc.id + ')">测试</button>' +
+                '<button class="btn btn-danger btn-sm" onclick="deleteAccount(' + acc.id + ')">删除</button>' +
+            '</div>' +
+        '</div>';
+    });
+    document.getElementById('account-list').innerHTML = html;
+}
+
+function addAccount() {
+    var platform = document.getElementById('acc-platform').value;
+    var username = document.getElementById('acc-username').value.trim();
+    var password = document.getElementById('acc-password').value.trim();
+    var remark = document.getElementById('acc-remark').value.trim();
+    
+    if (!username) { showToast('请输入用户名'); return; }
+    if (!password) { showToast('请输入密码'); return; }
+    
+    var id = accounts.length > 0 ? accounts[accounts.length - 1].id + 1 : 1;
+    accounts.push({ id: id, platform: platform, username: username, remark: remark, isActive: true });
+    
+    document.getElementById('acc-username').value = '';
+    document.getElementById('acc-password').value = '';
+    document.getElementById('acc-remark').value = '';
+    
+    renderAccounts();
+    addLog('添加账号', '', 0, [platform], 'success');
+    showToast('账号添加成功');
+}
+
+function testAccount(id) {
+    var acc = accounts.find(function(a) { return a.id === id; });
+    if (!acc) return;
+    showToast('正在测试 ' + PLATFORMS[acc.platform].name + ' 账号...');
+    setTimeout(function() {
+        showToast('账号测试成功');
+        addLog('测试账号', '', 0, [acc.platform], 'success');
+    }, 1500);
+}
+
+function deleteAccount(id) {
+    var acc = accounts.find(function(a) { return a.id === id; });
+    if (!acc) return;
+    showModal('删除账号', '确定删除 ' + PLATFORMS[acc.platform].name + ' 账号【' + acc.username + '】吗？', function() {
+        accounts = accounts.filter(function(a) { return a.id !== id; });
+        renderAccounts();
+        addLog('删除账号', '', 0, [acc.platform], 'success');
+        showToast('账号已删除');
+    });
+}
+
+// === 操作日志 ===
+function addLog(action, productId, quantity, platforms, status) {
+    logs.unshift({
+        id: logs.length + 1,
+        action: action,
+        productId: productId,
+        quantity: quantity,
+        platforms: platforms || [],
+        status: status,
+        time: formatTime(new Date())
+    });
+    renderLogs();
+}
+
+function renderLogs() {
+    if (logs.length === 0) {
+        document.getElementById('log-list').innerHTML = '<div class="empty"><div class="icon">📝</div>暂无操作日志</div>';
+        return;
+    }
+    var html = '';
+    logs.forEach(function(log) {
+        var statusCls = log.status === 'success' ? 'log-success' : (log.status === 'failed' ? 'log-failed' : 'log-pending');
+        var statusText = log.status === 'success' ? '成功' : (log.status === 'failed' ? '失败' : '进行中');
+        var platNames = (log.platforms || []).map(function(p) { return PLATFORMS[p] ? PLATFORMS[p].name : p; }).join(', ');
+        var productName = '';
+        if (log.productId) {
+            var p = PRODUCTS.find(function(pr) { return pr.code === log.productId; });
+            productName = p ? p.name : log.productId;
+        }
+        
+        html += '<div class="log-item">' +
+            '<div class="log-header">' +
+                '<span class="log-action">' + log.action + (productName ? ' · ' + productName : '') + '</span>' +
+                '<span class="log-status ' + statusCls + '">' + statusText + '</span>' +
+            '</div>' +
+            '<div class="log-detail">' + (platNames ? '平台: ' + platNames : '') + (log.quantity !== undefined && log.quantity !== 0 ? ' | 数量: ' + log.quantity : '') + '</div>' +
+            '<div class="log-time">' + log.time + '</div>' +
+        '</div>';
+    });
+    document.getElementById('log-list').innerHTML = html;
+}
+
+function refreshLogs() {
+    showToast('日志已刷新');
+    renderLogs();
+}
+
+function clearLogs() {
+    showModal('清空日志', '确定清空所有操作日志吗？此操作不可恢复。', function() {
+        logs = [];
+        renderLogs();
+        showToast('日志已清空');
+    });
+}
+
+// === 设置 ===
+function toggleSetting(el) {
+    el.classList.toggle('on');
+    showToast(el.classList.contains('on') ? '已开启' : '已关闭');
+}
+
+// === 工具函数 ===
+function showToast(msg) {
+    var toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 2000);
+}
+
+function showModal(title, msg, callback) {
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-msg').textContent = msg;
+    document.getElementById('confirm-modal').classList.add('show');
+    pendingAction = callback;
+}
+
+function closeModal() {
+    document.getElementById('confirm-modal').classList.remove('show');
+    pendingAction = null;
+}
+
+function confirmAction() {
+    closeModal();
+    if (pendingAction) pendingAction();
+}
+
+function formatTime(date) {
+    var y = date.getFullYear();
+    var m = ('0' + (date.getMonth() + 1)).slice(-2);
+    var d = ('0' + date.getDate()).slice(-2);
+    var h = ('0' + date.getHours()).slice(-2);
+    var min = ('0' + date.getMinutes()).slice(-2);
+    var s = ('0' + date.getSeconds()).slice(-2);
+    return y + '-' + m + '-' + d + ' ' + h + ':' + min + ':' + s;
+}
+
+// 启动
+init();
+</script>
 </body>
 </html>
