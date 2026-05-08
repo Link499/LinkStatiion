@@ -516,7 +516,7 @@ function renderSidebar(){
   CATEGORIES.forEach(function(cat){
     var count=cat.key==='all'?PRODUCTS.length:PRODUCTS.filter(function(p){return p.category===cat.key;}).length;
     if(cat.key!=='all'&&count===0)return;
-    html+='<div class="menu-orb'+(currentCategory===cat.key?' active':'')+'" onclick="filterCategory(\''+cat.key+'\')"><span class="orb-icon">'+cat.icon+'</span><span class="orb-label">'+cat.name+'</span>'+(count>0?'<span class="orb-count">'+count+'</span>':'')+'</div>';
+    html+='<div class="menu-orb'+(currentCategory===cat.key?' active':'')+'" onclick="filterCategory(\''+cat.key+'\')"><span class="orb-label">'+cat.name+'</span>'+(count>0?'<span class="orb-count">'+count+'</span>':'')+'</div>';
   });
   document.getElementById('menu-items').innerHTML=html;
 }
