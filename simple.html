@@ -25,22 +25,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 .skip-btn:active .icon{transform:scale(0.95)}
 
 /* 波浪扩散 */
-.wave{position:absolute;border-radius:50%;background:rgba(255,255,255,0.15);transform:scale(0);opacity:1;pointer-events:none}
+.wave{position:fixed;border-radius:50%;background:rgba(255,255,255,0.15);transform:scale(0);opacity:1;pointer-events:none;z-index:1200}
 .wave.active{animation:waveExpand 0.8s ease-out forwards}
 @keyframes waveExpand{0%{transform:scale(0);opacity:0.6}100%{transform:scale(4);opacity:0}}
 
 /* 红色收缩遮罩 */
-.shrink-mask{position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,#321b35,#090a0f);z-index:9998;transform:scaleX(1);transform-origin:center;pointer-events:none;opacity:0}
+.shrink-mask{position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,#321b35,#090a0f);z-index:1201;transform:scaleX(1);transform-origin:center;pointer-events:none;opacity:0}
 .shrink-mask.active{animation:shrinkIn 0.7s cubic-bezier(0.4,0,0.2,1) forwards}
 @keyframes shrinkIn{0%{transform:scaleX(1);opacity:1}50%{transform:scaleX(0.02);opacity:1}100%{transform:scaleX(0);opacity:0}}
 
 /* 毛玻璃横条展开 */
-.line-expand{position:fixed;top:0;bottom:0;left:50%;right:50%;background:rgba(255,255,255,0.55);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);z-index:9997;pointer-events:none;transition:none}
+.line-expand{position:fixed;top:0;bottom:0;left:50%;right:50%;background:rgba(255,255,255,0.55);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);z-index:1202;pointer-events:none;transition:none}
 .line-expand.active{animation:glassExpand 0.5s cubic-bezier(0.4,0,0.2,1) forwards}
 @keyframes glassExpand{0%{left:50%;right:50%}100%{left:0;right:0}}
 
 /* 上下红色羽化展开 */
-.reveal-top,.reveal-bottom{position:fixed;left:0;right:0;height:50%;z-index:9996;pointer-events:none}
+.reveal-top,.reveal-bottom{position:fixed;left:0;right:0;height:50%;z-index:1200;pointer-events:none}
 .reveal-top{top:0;background:linear-gradient(to bottom,rgba(50,27,53,0.4) 0%,rgba(9,10,15,0.15) 60%,transparent 100%)}
 .reveal-bottom{bottom:0;background:linear-gradient(to top,rgba(50,27,53,0.4) 0%,rgba(9,10,15,0.15) 60%,transparent 100%)}
 .reveal-top{transform:translateY(0)}.reveal-bottom{transform:translateY(0)}
@@ -50,7 +50,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 @keyframes revealDown{0%{transform:translateY(0)}100%{transform:translateY(100%);opacity:0}}
 
 /* ========== 主界面 ========== */
-.login-page{display:none;position:fixed;inset:0;z-index:1100;background:radial-gradient(ellipse at bottom,#321b35 0%,#090a0f 100%);align-items:center;justify-content:center;flex-direction:column}
+.login-page{display:none;position:fixed;inset:0;z-index:10000;background:radial-gradient(ellipse at bottom,#321b35 0%,#090a0f 100%);align-items:center;justify-content:center;flex-direction:column}
 .login-page.show{display:flex}
 .login-card{position:relative;width:min(480px,88vw);aspect-ratio:4/3;border-radius:24px;background:rgba(255,255,255,0.08);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 36px;overflow:hidden}
 .login-glow{position:absolute;inset:-10px;z-index:-2;border-radius:28px;background:radial-gradient(circle at 0 0,hsl(27deg 93% 60%),transparent),radial-gradient(circle at 100% 0,#00a6ff,transparent),radial-gradient(circle at 0 100%,#ff0056,transparent),radial-gradient(circle at 100% 100%,#6500ff,transparent);filter:blur(2vmin);animation:blur-glow 3s ease-in-out alternate infinite}
@@ -320,8 +320,7 @@ body.dark .page{background:transparent!important}
 <!-- 开场页 -->
 <div class="splash" id="splash">
 <div id="stars"></div><div id="stars2"></div><div id="stars3"></div>
-  <div class="splash-title" id="splash-title">O2O</div>
-  <div class="splash-sub">库存助手</div>
+  <div class="splash-title" id="splash-title">Work Effently</div>
   <button class="skip-btn" id="skip-btn" onclick="startAnimation()">Log In<span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></button>
 </div>
 <div class="wave" id="wave1" style="width:200px;height:200px;top:50%;left:50%;margin-top:-100px;margin-left:-100px"></div>
@@ -345,6 +344,7 @@ body.dark .page{background:transparent!important}
         <label>密码</label>
         <input type="password" id="login-pass" placeholder="请输入密码" class="login-input">
       </div>
+      <div id="login-err" style="display:none;color:#e53935;font-size:12px;text-align:center;margin-top:8px">请输入账号和密码</div>
       <button class="login-submit" onclick="doLogin()">登 录</button>
     </div>
   </div>
@@ -522,27 +522,24 @@ var qtyModalCode=null,qtyModalData={},batchModalData={},batchModalQuantity=0;
 
 /* ========== 开场动画 ========== */
 function startAnimation(){
-  // 主页上：标题向上移动，按钮向下移动，登录卡片从中间弹出
+  try{
   var splash=document.getElementById('splash');
   var title=document.getElementById('splash-title');
   var sub=document.querySelector('.splash-sub');
   var btn=document.getElementById('skip-btn');
   
   // 标题向上移
-  title.style.transition='transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';
-  title.style.transform='translateY(-120px)';
-  title.style.opacity='0';
+  if(title){title.style.transition='transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';title.style.transform='translateY(-120px)';title.style.opacity='0';}
   if(sub){sub.style.transition='transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';sub.style.transform='translateY(-120px)';sub.style.opacity='0';}
   // 按钮向下移
-  btn.style.transition='transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';
-  btn.style.transform='translateY(120px)';
-  btn.style.opacity='0';
-  btn.style.pointerEvents='none';
+  if(btn){btn.style.transition='transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';btn.style.transform='translateY(120px)';btn.style.opacity='0';btn.style.pointerEvents='none';}
   
-  // 显示登录卡片（在主页上方弹出）
+  // 显示登录卡片
   setTimeout(function(){
-    document.getElementById('login-page').classList.add('show');
-  },300);
+    var lp=document.getElementById('login-page');
+    if(lp){lp.classList.add('show');}
+  },400);
+  }catch(e){alert('Error:'+e.message);}
 }
 
 function doLogin(){
