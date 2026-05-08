@@ -139,15 +139,20 @@ body.dark .navbar-stat-lbl{color:#777!important}
 body.dark .sidebar{background:rgba(20,20,20,0.85)!important;border-right-color:rgba(255,255,255,0.06)!important}
 body.dark .sidebar-item{color:#aaa!important}
 body.dark .sidebar-item.active{background:rgba(255,255,255,0.1)!important;color:#fff!important}
-body.dark .product-card{background:rgba(30,30,30,0.85)!important;border-color:rgba(255,255,255,0.08)!important;color:#eee!important}
-body.dark .product-card .prod-name{color:#fff!important}
-body.dark .product-card .prod-sku{color:#aaa!important}
-body.dark .product-card .prod-tag{background:rgba(255,255,255,0.1)!important;color:#ccc!important}
-body.dark .product-card .platform-dot{background:rgba(255,255,255,0.15)!important}
+body.dark .product-card-h{background:#353535!important;border-color:transparent!important;border-radius:20px!important;backdrop-filter:blur(10px)!important;color:#eee!important;transition:0.5s ease-in-out!important}
+body.dark .product-card-h:hover{cursor:pointer!important;transform:scale(1.05)!important}
+body.dark .product-card-h .product-img{background:linear-gradient(#d7cfcf,#9198e5)!important;border-radius:10px!important;transition:0.5s ease-in-out!important}
+body.dark .product-card-h:hover .product-img{background:linear-gradient(#9198e5,#712020)!important}
+body.dark .product-card-h .product-name{font-size:16px!important;font-weight:bold!important;color:#fff!important}
+body.dark .product-card-h .product-sku,body.dark .product-card-h .product-sn,body.dark .product-card-h .product-category{font-size:12px!important;font-weight:lighter!important;color:#bbb!important}
+body.dark .product-card-h .cat-tag{font-size:10px!important}
+body.dark .product-card-h::before{display:none!important}
+body.dark .product-card-h::after{display:none!important}
 body.dark .card-actions{background:rgba(255,255,255,0.06)!important}
 body.dark .card-actions button{color:#ccc!important;border-color:rgba(255,255,255,0.15)!important}
 body.dark .card-actions .btn-success{background:rgba(255,255,255,0.1)!important;color:#fff!important;border-color:transparent!important}
 body.dark .card-actions .btn-danger{background:rgba(255,255,255,0.08)!important;color:#ccc!important;border-color:transparent!important}
+body.dark .product-card-h .status-row .status-chip{background:rgba(255,255,255,0.1)!important;color:#ccc!important;font-size:10px!important}
 body.dark .agent-input-wrap{background:rgba(30,30,30,0.65)!important;border-color:rgba(255,255,255,0.1)!important;box-shadow:0 2px 16px rgba(0,0,0,0.3)!important}
 body.dark .agent-input-wrap input{color:#eee!important}
 body.dark .bottom-tab{background:rgba(20,20,20,0.85)!important;border-top-color:rgba(255,255,255,0.06)!important}
