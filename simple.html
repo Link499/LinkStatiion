@@ -102,17 +102,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 .btn{padding:6px 12px;border:none;border-radius:8px;font-size:12px;cursor:pointer;transition:all 0.2s;font-weight:500}
 .btn:active{transform:scale(0.96)}
 .btn-primary{background:#e53935;color:#fff}
-.btn-success,.btn-danger,.btn-outline{line-height:1;text-decoration:none;display:inline-flex;border:none;cursor:pointer;align-items:center;gap:6px;color:#fff;border-radius:10rem;font-weight:600;padding:6px 14px;padding-left:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background-color .3s}
+.btn-success,.btn-danger,.btn-outline{line-height:1;text-decoration:none;display:inline-flex;border:none;cursor:pointer;align-items:center;gap:5px;color:#fff;border-radius:10rem;font-weight:600;padding:4px 10px;padding-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background-color .3s,transform .15s;font-size:10px}
 .btn-success{background-color:#e53935}
 .btn-danger{background-color:#333;color:#fff}
 .btn-outline{background:rgba(255,255,255,0.72);color:#e53935;border:1px solid rgba(229,57,53,0.3)}
 .btn-success:hover,.btn-danger:hover{background-color:#000}
 .btn-sm{padding:4px 10px;font-size:10px;gap:4px;padding-left:10px}
 .btn:disabled{opacity:0.5;cursor:not-allowed}
-.btn-icon-wrap{flex-shrink:0;width:20px;height:20px;background:#fff;border-radius:50%;display:grid;place-items:center;overflow:hidden;color:#e53935;transition:color .3s}
+.btn-icon-wrap{flex-shrink:0;width:18px;height:18px;background:#fff;border-radius:50%;display:grid;place-items:center;overflow:hidden;color:#e53935;position:relative;transition:color .3s}
 .btn-danger .btn-icon-wrap{color:#333}
 .btn-success:hover .btn-icon-wrap{color:#000}
 .btn-danger:hover .btn-icon-wrap{color:#000}
+.btn-icon-svg{transition:transform .3s ease-in-out}
+.btn-icon-svg--copy{position:absolute;transform:translate(-150%,150%)}
+.btn-success:hover .btn-icon-svg:first-child,.btn-danger:hover .btn-icon-svg:first-child{transform:translate(150%,-150%)}
+.btn-success:hover .btn-icon-svg--copy,.btn-danger:hover .btn-icon-svg--copy{transform:translate(0);transition:transform .3s ease-in-out .1s}
 
 .product-list{display:flex;flex-direction:column;gap:10px}
 .product-card-h{display:flex;background:rgba(255,255,255,0.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;border:1px solid rgba(0,0,0,0.04);overflow:hidden;min-height:110px;transition:all .4s;position:relative}
@@ -135,8 +139,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 .status-online{background:rgba(67,160,71,0.08);color:#43a047}
 .status-offline{background:rgba(229,57,53,0.06);color:#e53935}
 .status-error{background:rgba(239,108,0,0.08);color:#ef6c00}
-.card-actions{display:flex;gap:4px;flex-shrink:0;margin-left:4px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.7) 10%,rgba(255,255,255,0.7) 90%,transparent);padding:4px 10px;border-radius:8px;-webkit-mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent)}
-.card-actions .btn{padding:4px 8px;font-size:10px;border-radius:6px}
+.card-actions{display:flex;flex-direction:column;gap:3px;flex-shrink:0;margin-left:4px;background:linear-gradient(180deg,transparent,rgba(255,255,255,0.7) 10%,rgba(255,255,255,0.7) 90%,transparent);padding:3px 6px;border-radius:8px;-webkit-mask-image:linear-gradient(180deg,transparent,black 12%,black 88%,transparent);mask-image:linear-gradient(180deg,transparent,black 12%,black 88%,transparent)}
+.card-actions .btn{padding:3px 8px;font-size:10px;border-radius:6px}
+.card-actions .btn:active{transform:scale(0.92)}
 
 .pagination{display:flex;justify-content:center;align-items:center;gap:10px;position:fixed;bottom:98px;left:68px;right:0;z-index:91;background:rgba(255,255,255,0.45);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:8px 16px;border-top:1px solid rgba(229,57,53,0.05)}
 .page-info{font-size:12px;color:#999}
@@ -171,7 +176,7 @@ body.dark .product-card-h .cat-tag{font-size:10px!important}
 body.dark .product-card-h::before{background:linear-gradient(90deg,transparent,rgba(100,149,237,0.5),rgba(200,210,255,0.7),rgba(100,149,237,0.5),transparent)!important}
 body.dark .product-card-h::after{background:linear-gradient(90deg,transparent,rgba(100,149,237,0.25),rgba(200,210,255,0.35),rgba(100,149,237,0.25),transparent)!important;filter:blur(12px)!important}
 body.dark .product-card-h:hover{transform:scale(0.98)!important}
-body.dark .card-actions{background:rgba(255,255,255,0.06)!important}
+body.dark .card-actions{background:rgba(255,255,255,0.06)!important;flex-direction:column}
 body.dark .card-actions button{color:#ccc!important;border-color:rgba(255,255,255,0.15)!important}
 body.dark .card-actions .btn-success{background:rgba(255,255,255,0.1)!important;color:#fff!important;border-color:transparent!important}
 body.dark .card-actions .btn-danger{background:rgba(255,255,255,0.08)!important;color:#ccc!important;border-color:transparent!important}
@@ -543,7 +548,7 @@ function renderProducts(){
     });
     var catCls='cat-'+(p.category==='耳机'?'earphone':(p.category==='手表'?'watch':p.category));
     var catIcon=p.category==='手机'?'&#128241;':(p.category==='耳机'?'&#127911;':(p.category==='手表'?'&#8986;':'&#9881;'));
-    html+='<div class="product-card-h"><div class="product-img" style="background-image:url(\''+p.img+'\');background-size:cover;background-position:center;border-radius:10px"><span class="cat-tag">'+p.category+'</span></div><div class="product-info"><div><div class="product-name">'+p.name+'</div><div class="product-sku">SKU: '+p.code+'</div><div class="product-sn">69码: '+p.bar69+'</div><div class="product-category">'+p.category+(p.isKey?' · 重点':'')+'</div></div><div class="product-bottom"><div class="status-row">'+statusHtml+'</div><div class="card-actions"><button class="btn btn-success btn-sm" onclick="openQtyModal(\''+p.code+'\')"><span>上架</span><span class="btn-icon-wrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg></span></button><button class="btn btn-danger btn-sm" onclick="setInventory(\''+p.code+'\',0)"><span>下架</span><span class="btn-icon-wrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/></svg></span></button></div></div></div></div>';
+    html+='<div class="product-card-h"><div class="product-img" style="background-image:url(\''+p.img+'\');background-size:cover;background-position:center;border-radius:10px"><span class="cat-tag">'+p.category+'</span></div><div class="product-info"><div><div class="product-name">'+p.name+'</div><div class="product-sku">SKU: '+p.code+'</div><div class="product-sn">69码: '+p.bar69+'</div><div class="product-category">'+p.category+(p.isKey?' · 重点':'')+'</div></div><div class="product-bottom"><div class="status-row">'+statusHtml+'</div><div class="card-actions"><button class="btn btn-success btn-sm" onclick="openQtyModal(\''+p.code+'\')"><span>上架</span><span class="btn-icon-wrap"><svg class="btn-icon-svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg><svg class="btn-icon-svg btn-icon-svg--copy" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg></span></button><button class="btn btn-danger btn-sm" onclick="setInventory(\''+p.code+'\',0)"><span>下架</span><span class="btn-icon-wrap"><svg class="btn-icon-svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/></svg><svg class="btn-icon-svg btn-icon-svg--copy" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/></svg></span></button></div></div></div></div>';
   });
   document.getElementById('product-list').innerHTML=html||'<div class="empty"><div class="icon">&#128230;</div>该分类暂无产品</div>';
   var prevBtn=document.getElementById('btn-prev');var nextBtn=document.getElementById('btn-next');var pageInfo=document.getElementById('page-info');var sizeSelect=document.getElementById('page-size-select');
