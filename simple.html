@@ -227,10 +227,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
       <div class="category-sidebar" id="category-sidebar"></div>
       <div class="product-area">
         <div class="stats-bar">
+          <div class="stat-item"><div class="stat-value stat-blue" id="stat-total">0</div><div class="stat-label">总库存</div></div>
           <div class="stat-item"><div class="stat-value stat-green" id="stat-online">0</div><div class="stat-label">已上架</div></div>
-          <div class="stat-item"><div class="stat-value stat-red" id="stat-offline">0</div><div class="stat-label">已下架</div></div>
-          <div class="stat-item"><div class="stat-value stat-orange" id="stat-error">0</div><div class="stat-label">异常</div></div>
-          <div class="stat-item"><div class="stat-value stat-blue" id="stat-total">29</div><div class="stat-label">总产品</div></div>
+          <div class="stat-item"><div class="stat-value stat-red" id="stat-offline">0</div><div class="stat-label">未上架</div></div>
+          <div class="stat-item"><div class="stat-value stat-orange" id="stat-rate">0%</div><div class="stat-label">库存覆盖率</div></div>
         </div>
         <div class="action-bar">
           <button class="btn btn-primary btn-sm" onclick="refreshInventory()">刷新库存</button>
@@ -550,9 +550,14 @@ function refreshInventory(){
   setTimeout(function(){PRODUCTS.forEach(function(p){Object.keys(PLATFORMS).forEach(function(plat){var rand=Math.random();if(rand>0.2){inventoryData[p.code][plat]={quantity:Math.floor(Math.random()*50)+10,status:'online'};}else if(rand>0.05){inventoryData[p.code][plat]={quantity:0,status:'offline'};}else{inventoryData[p.code][plat]={quantity:0,status:'error'};}});});renderProducts();updateStats();isLoading=false;showToast('库存已刷新');},800);
 }
 function updateStats(){
-  var online=0,offline=0,error=0;var filtered=getFiltered();
-  filtered.forEach(function(p){var inv=inventoryData[p.code]||{};Object.keys(PLATFORMS).forEach(function(plat){var info=inv[plat]||{};if(info.status==='online')online++;else if(info.status==='error')error++;else offline++;});});
-  document.getElementById('stat-online').textContent=online;document.getElementById('stat-offline').textContent=offline;document.getElementById('stat-error').textContent=error;document.getElementById('stat-total').textContent=filtered.length;
+  var online=0,offline=0,totalQty=0;var filtered=getFiltered();
+  filtered.forEach(function(p){var inv=inventoryData[p.code]||{};Object.keys(PLATFORMS).forEach(function(plat){var info=inv[plat]||{};if(info.status==='online'){online++;totalQty+=(info.quantity||0);}else{offline++;}});});
+  var totalSlots=filtered.length*Object.keys(PLATFORMS).length;
+  var rate=totalSlots>0?Math.round(online/totalSlots*100):0;
+  document.getElementById('stat-total').textContent=totalQty;
+  document.getElementById('stat-online').textContent=online;
+  document.getElementById('stat-offline').textContent=offline;
+  document.getElementById('stat-rate').textContent=rate+'%';
 }
 
 /* ========== 账号管理 ========== */
