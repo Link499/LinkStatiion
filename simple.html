@@ -30,7 +30,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 @keyframes waveExpand{0%{transform:scale(0);opacity:0.6}100%{transform:scale(4);opacity:0}}
 
 /* 红色收缩遮罩 */
-.shrink-mask{position:fixed;top:0;left:0;right:0;bottom:0;background:#e53935;z-index:9998;transform:scaleX(1);transform-origin:center;pointer-events:none;opacity:0}
+.shrink-mask{position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,#321b35,#090a0f);z-index:9998;transform:scaleX(1);transform-origin:center;pointer-events:none;opacity:0}
 .shrink-mask.active{animation:shrinkIn 0.7s cubic-bezier(0.4,0,0.2,1) forwards}
 @keyframes shrinkIn{0%{transform:scaleX(1);opacity:1}50%{transform:scaleX(0.02);opacity:1}100%{transform:scaleX(0);opacity:0}}
 
@@ -41,8 +41,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 
 /* 上下红色羽化展开 */
 .reveal-top,.reveal-bottom{position:fixed;left:0;right:0;height:50%;z-index:9996;pointer-events:none}
-.reveal-top{top:0;background:linear-gradient(to bottom,rgba(229,57,53,0.25) 0%,rgba(229,57,53,0.08) 60%,transparent 100%)}
-.reveal-bottom{bottom:0;background:linear-gradient(to top,rgba(229,57,53,0.25) 0%,rgba(229,57,53,0.08) 60%,transparent 100%)}
+.reveal-top{top:0;background:linear-gradient(to bottom,rgba(50,27,53,0.4) 0%,rgba(9,10,15,0.15) 60%,transparent 100%)}
+.reveal-bottom{bottom:0;background:linear-gradient(to top,rgba(50,27,53,0.4) 0%,rgba(9,10,15,0.15) 60%,transparent 100%)}
 .reveal-top{transform:translateY(0)}.reveal-bottom{transform:translateY(0)}
 .reveal-top.active{animation:revealUp 0.6s ease-out forwards}
 .reveal-bottom.active{animation:revealDown 0.6s ease-out forwards}
@@ -522,45 +522,67 @@ var qtyModalCode=null,qtyModalData={},batchModalData={},batchModalQuantity=0;
 
 /* ========== 开场动画 ========== */
 function startAnimation(){
-  var btn=document.getElementById('skip-btn');var rect=btn.getBoundingClientRect();
-  var cx=rect.left+rect.width/2;var cy=rect.top+rect.height/2;
-  // 波浪
-  ['wave1','wave2','wave3'].forEach(function(id,i){
-    var el=document.getElementById(id);
-    el.style.left=cx-100+'px';el.style.top=cy-100+'px';
-    setTimeout(function(){el.classList.add('active');},i*150);
-  });
-  // 0.6s后开始红色收缩
+  // 主页上：标题向上移动，按钮向下移动，登录卡片从中间弹出
+  var splash=document.getElementById('splash');
+  var title=document.getElementById('splash-title');
+  var sub=document.querySelector('.splash-sub');
+  var btn=document.getElementById('skip-btn');
+  
+  // 标题向上移
+  title.style.transition='transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';
+  title.style.transform='translateY(-120px)';
+  title.style.opacity='0';
+  if(sub){sub.style.transition='transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';sub.style.transform='translateY(-120px)';sub.style.opacity='0';}
+  // 按钮向下移
+  btn.style.transition='transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';
+  btn.style.transform='translateY(120px)';
+  btn.style.opacity='0';
+  btn.style.pointerEvents='none';
+  
+  // 显示登录卡片（在主页上方弹出）
   setTimeout(function(){
-    document.getElementById('splash-title').style.color='#e53935';
-    document.getElementById('splash').classList.add('hide');
-    document.getElementById('shrink-mask').classList.add('active');
-  },600);
-  // 1.0s后横线展开
-  setTimeout(function(){
-    document.getElementById('line-expand').classList.add('active');
-  },1100);
-  // 1.4s后显示登录界面
-  setTimeout(function(){
-    document.getElementById('reveal-top').classList.add('active');
-    document.getElementById('reveal-bottom').classList.add('active');
-    document.getElementById('login-screen').classList.add('show');
-  },1500);
-  // 清理splash
-  setTimeout(function(){
-    ['wave1','wave2','wave3','shrink-mask','line-expand','reveal-top','reveal-bottom','splash'].forEach(function(id){
-      var el=document.getElementById(id);if(el)el.style.display='none';
-    });
-  },2500);
+    document.getElementById('login-page').classList.add('show');
+  },300);
 }
 
 function doLogin(){
   var u=document.getElementById('login-user').value;
   var p=document.getElementById('login-pass').value;
   if(!u||!p){document.getElementById('login-err').style.display='block';return;}
-  document.getElementById('login-screen').classList.remove('show');
-  document.getElementById('login-screen').style.display='none';
-  document.getElementById('app').classList.add('show');
+  
+  // 隐藏登录页
+  document.getElementById('login-page').classList.remove('show');
+  
+  // 触发波浪动画 → 毛玻璃横条 → 上下揭幕 → 进入操作界面
+  setTimeout(function(){
+    var cx=window.innerWidth/2;var cy=window.innerHeight/2;
+    ['wave1','wave2','wave3'].forEach(function(id,i){
+      var el=document.getElementById(id);
+      el.style.left=cx-100+'px';el.style.top=cy-100+'px';
+      setTimeout(function(){el.classList.add('active');},i*150);
+    });
+    // 红色收缩遮罩
+    setTimeout(function(){
+      var splash=document.getElementById('splash');if(splash)splash.classList.add('hide');
+      document.getElementById('shrink-mask').classList.add('active');
+    },600);
+    // 毛玻璃横条展开
+    setTimeout(function(){
+      document.getElementById('line-expand').classList.add('active');
+    },1100);
+    // 上下揭幕 → 进入操作界面
+    setTimeout(function(){
+      document.getElementById('reveal-top').classList.add('active');
+      document.getElementById('reveal-bottom').classList.add('active');
+      document.getElementById('app').classList.add('show');
+    },1500);
+    // 清理所有动画元素
+    setTimeout(function(){
+      ['wave1','wave2','wave3','shrink-mask','line-expand','reveal-top','reveal-bottom','splash','login-page'].forEach(function(id){
+        var el=document.getElementById(id);if(el)el.style.display='none';
+      });
+    },2500);
+  },400);
 }
 
 /* ========== Tab切换 ========== */
