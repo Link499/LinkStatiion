@@ -50,6 +50,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 @keyframes revealDown{0%{transform:translateY(0)}100%{transform:translateY(100%);opacity:0}}
 
 /* ========== 主界面 ========== */
+.login-page{display:none;position:fixed;inset:0;z-index:1100;background:radial-gradient(ellipse at bottom,#321b35 0%,#090a0f 100%);align-items:center;justify-content:center;flex-direction:column}
+.login-page.show{display:flex}
+.login-card{position:relative;width:min(480px,88vw);aspect-ratio:4/3;border-radius:24px;background:rgba(255,255,255,0.08);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 36px;overflow:hidden}
+.login-glow{position:absolute;inset:-10px;z-index:-2;border-radius:28px;background:radial-gradient(circle at 0 0,hsl(27deg 93% 60%),transparent),radial-gradient(circle at 100% 0,#00a6ff,transparent),radial-gradient(circle at 0 100%,#ff0056,transparent),radial-gradient(circle at 100% 100%,#6500ff,transparent);filter:blur(2vmin);animation:blur-glow 3s ease-in-out alternate infinite}
+.login-card::after{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:26px;background:radial-gradient(circle at 0 0,hsl(27deg 93% 60%),transparent),radial-gradient(circle at 100% 0,#00a6ff,transparent),radial-gradient(circle at 0 100%,#ff0056,transparent),radial-gradient(circle at 100% 100%,#6500ff,transparent)}
+@keyframes blur-glow{to{filter:blur(3vmin);transform:scale(1.05)}}
+.login-title{color:#fff;font-size:28px;font-weight:700;margin-bottom:28px;letter-spacing:0.05em}
+.login-form{width:100%;max-width:320px}
+.login-field{margin-bottom:18px}
+.login-field label{display:block;color:rgba(255,255,255,0.7);font-size:13px;margin-bottom:6px}
+.login-input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);backdrop-filter:blur(8px);color:#fff;font-size:15px;outline:none;transition:border-color 0.3s}
+.login-input::placeholder{color:rgba(255,255,255,0.3)}
+.login-input:focus{border-color:rgba(255,255,255,0.4)}
+.login-submit{width:100%;padding:14px;border:none;border-radius:12px;background:#e53935;color:#fff;font-size:16px;font-weight:600;cursor:pointer;transition:background 0.3s,transform 0.2s;margin-top:8px}
+.login-submit:hover{background:#c62828;transform:scale(0.98)}
 .app{display:none;min-height:100vh}
 .app.show{display:block;animation:fadeInApp 0.3s ease-out}
 @keyframes fadeInApp{0%{opacity:0}100%{opacity:1}}
@@ -317,6 +332,24 @@ body.dark .page{background:transparent!important}
 <div class="reveal-top" id="reveal-top"></div>
 <div class="reveal-bottom" id="reveal-bottom"></div>
 
+<div class="login-page" id="login-page">
+  <div class="login-card">
+    <div class="login-glow"></div>
+    <h2 class="login-title">Log In</h2>
+    <div class="login-form">
+      <div class="login-field">
+        <label>账号</label>
+        <input type="text" id="login-user" placeholder="请输入账号" class="login-input">
+      </div>
+      <div class="login-field">
+        <label>密码</label>
+        <input type="password" id="login-pass" placeholder="请输入密码" class="login-input">
+      </div>
+      <button class="login-submit" onclick="doLogin()">登 录</button>
+    </div>
+  </div>
+</div>
+
 <div class="app" id="app">
   <div class="navbar">
     <img src="/logo.png" alt="O2O" class="nav-logo">
@@ -507,18 +540,27 @@ function startAnimation(){
   setTimeout(function(){
     document.getElementById('line-expand').classList.add('active');
   },1100);
-  // 1.4s后上下展开
+  // 1.4s后显示登录界面
   setTimeout(function(){
     document.getElementById('reveal-top').classList.add('active');
     document.getElementById('reveal-bottom').classList.add('active');
-    document.getElementById('app').classList.add('show');
+    document.getElementById('login-screen').classList.add('show');
   },1500);
-  // 清理
+  // 清理splash
   setTimeout(function(){
     ['wave1','wave2','wave3','shrink-mask','line-expand','reveal-top','reveal-bottom','splash'].forEach(function(id){
       var el=document.getElementById(id);if(el)el.style.display='none';
     });
   },2500);
+}
+
+function doLogin(){
+  var u=document.getElementById('login-user').value;
+  var p=document.getElementById('login-pass').value;
+  if(!u||!p){document.getElementById('login-err').style.display='block';return;}
+  document.getElementById('login-screen').classList.remove('show');
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').classList.add('show');
 }
 
 /* ========== Tab切换 ========== */
