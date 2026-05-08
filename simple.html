@@ -12,7 +12,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 .splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at bottom,#321b35 0%,#090a0f 100%);overflow:hidden;transition:opacity 0.6s}
 .splash.hide{opacity:0;pointer-events:none;display:none}
 
-#metallic-title{width:720px;max-width:88vw;height:auto;aspect-ratio:5/1;position:absolute;top:18%;left:50%;transform:translateX(-50%);z-index:10;display:block;transition:transform 0.7s cubic-bezier(.4,0,.2,1),opacity 0.5s ease}
+#metallic-title{width:720px;max-width:88vw;aspect-ratio:5/1;position:absolute;top:18%;left:50%;transform:translateX(-50%);z-index:10;display:block;border-radius:12px;filter:drop-shadow(0 0 20px rgba(229, 57, 53, 0.3));transition:transform 0.7s cubic-bezier(.4,0,.2,1),opacity 0.5s ease}
 .splash-sub{color:rgba(255,255,255,0.6);font-size:13px;margin-top:8px;letter-spacing:3px;z-index:2}
 .login-btn{width:130px;height:40px;display:flex;align-items:center;justify-content:center;background-color:#fff;border:1.5px solid rgba(0,0,0,0.15);color:#000;font-weight:700;gap:8px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,0.08);position:relative;overflow:hidden;transition-duration:.3s;border-radius:8px;font-size:15px;z-index:2;margin-top:36px}
 .login-btn .svgIcon{width:16px}
@@ -426,7 +426,7 @@ body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0
 <!-- 开场页 -->
 <div class="splash" id="splash">
 <canvas id="particles-canvas"></canvas>
-  <canvas id="metallic-title" width="800" height="160"></canvas>
+  <canvas id="metallic-title"></canvas>
   <button class="login-btn" id="skip-btn" onclick="startAnimation()">Log In<svg class="svgIcon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg></button>
   <div class="splash-dialog">
     <input type="text" placeholder="输入指令...">
@@ -1568,46 +1568,59 @@ void main(){
 })();
 
 
+/* ========== 液态金属文字纹理 (createTextTexture) ========== */
+var texW = 1024, texH = 256, texData = null;
+
+function createTextTexture() {
+  var offCanvas = document.createElement('canvas');
+  offCanvas.width = texW;
+  offCanvas.height = texH;
+  var ctx = offCanvas.getContext('2d');
+
+  // 背景透明
+  ctx.clearRect(0, 0, texW, texH);
+
+  // 文字样式
+  var fontSize = Math.floor(texH * 0.55);
+  ctx.font = 'bold ' + fontSize + 'px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = 'rgba(229, 57, 53, 0.8)';
+  ctx.shadowBlur = 30;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 0;
+
+  // 画主文字
+  ctx.fillText('Work Effentily', texW / 2, texH / 2 - fontSize * 0.1);
+
+  // 画副标题（小字）
+  ctx.font = 'bold ' + Math.floor(fontSize * 0.28) + 'px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.shadowBlur = 15;
+  ctx.fillText('O2O 库存管理', texW / 2, texH / 2 + fontSize * 0.45);
+
+  // 提取像素数据，构建 shape mask
+  var imgData = ctx.getImageData(0, 0, texW, texH);
+  texData = new Uint8Array(texW * texH * 4);
+  for (var i = 0; i < texW * texH; i++) {
+    var gray = (imgData.data[i * 4] + imgData.data[i * 4 + 1] + imgData.data[i * 4 + 2]) / 3;
+    var isText = gray > 30 ? 1 : 0;
+    texData[i * 4] = gray;
+    texData[i * 4 + 1] = gray;
+    texData[i * 4 + 2] = gray;
+    texData[i * 4 + 3] = isText * 255;
+  }
+
+  // Trigger GL setup if ready
+  if (window._metallicSetupGL) window._metallicSetupGL();
+}
+
 // ===== MetallicPaint for splash title =====
 (function(){
   var canvas=document.getElementById('metallic-title');
   if(!canvas)return;
   var gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:true});
   if(!gl)return;
-
-  // --- Create text texture from Canvas 2D ---
-  var TEXT='Work Effently';
-  var texW=0,texH=0,texData=null;
-
-  function createTextTexture(){
-    var w=1024,h=200;
-    texW=w;texH=h;
-    var c=document.createElement('canvas');
-    c.width=w;c.height=h;
-    var ctx=c.getContext('2d');
-    // Black background
-    ctx.fillStyle='#000';
-    ctx.fillRect(0,0,w,h);
-    // White text
-    ctx.fillStyle='#fff';
-    ctx.font='700 96px system-ui,-apple-system,sans-serif';
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.fillText(TEXT,w/2,h/2);
-    // Extract pixel data
-    var id=ctx.getImageData(0,0,w,h);
-    texData=new Uint8Array(w*h*4);
-    for(var i=0;i<w*h;i++){
-      var r=id.data[i*4],g=id.data[i*4+1],b=id.data[i*4+2],a=id.data[i*4+3];
-      var gray=0.299*r+0.587*g+0.114*b;
-      var isText=gray>30?1:0;
-      texData[i*4]=gray;
-      texData[i*4+1]=gray;
-      texData[i*4+2]=gray;
-      texData[i*4+3]=isText*255;
-    }
-    setupGL();
-  }
 
   var program,uniforms={};
   function setupGL(){
@@ -1755,20 +1768,20 @@ void main(){
     gl.uniform1f(uniforms.u_scale,4);
     gl.uniform1f(uniforms.u_refract,0.01);
     gl.uniform1f(uniforms.u_blur,0.015);
-    gl.uniform1f(uniforms.u_liquid,0.75);
-    gl.uniform1f(uniforms.u_bright,2);
+    gl.uniform1f(uniforms.u_liquid,0.85);
+    gl.uniform1f(uniforms.u_bright,1.8);
     gl.uniform1f(uniforms.u_contrast,0.5);
     gl.uniform1f(uniforms.u_angle,0);
-    gl.uniform1f(uniforms.u_fresnel,1);
+    gl.uniform1f(uniforms.u_fresnel,1.2);
     gl.uniform1f(uniforms.u_sharp,1);
-    gl.uniform1f(uniforms.u_wave,1);
-    gl.uniform1f(uniforms.u_noise,0.5);
+    gl.uniform1f(uniforms.u_wave,1.0);
+    gl.uniform1f(uniforms.u_noise,0.4);
     gl.uniform1f(uniforms.u_chroma,2);
-    gl.uniform1f(uniforms.u_distort,1);
+    gl.uniform1f(uniforms.u_distort,0.8);
     gl.uniform1f(uniforms.u_contour,0.2);
-    gl.uniform3f(uniforms.u_lightColor,1,1,1);
+    gl.uniform3f(uniforms.u_lightColor,1.0,1.0,1.0);
     gl.uniform3f(uniforms.u_darkColor,0.067,0.067,0.067);
-    gl.uniform3f(uniforms.u_tint,1,1,1);
+    gl.uniform3f(uniforms.u_tint,0.9,0.35,0.35);
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
@@ -1793,10 +1806,13 @@ void main(){
     requestAnimationFrame(render);
   }
 
-  createTextTexture();
+  // Expose for external init after createTextTexture() populates texData
+  window._metallicSetupGL = setupGL;
+  if(texData) setupGL();
 })();
 
 
+createTextTexture();
 init();
 </script>
 </body>
