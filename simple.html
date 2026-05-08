@@ -65,6 +65,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 .login-input:focus{border-color:rgba(255,255,255,0.4)}
 .login-submit{width:100%;padding:14px;border:none;border-radius:12px;background:#e53935;color:#fff;font-size:16px;font-weight:600;cursor:pointer;transition:background 0.3s,transform 0.2s;margin-top:8px}
 .login-submit:hover{background:#c62828;transform:scale(0.98)}
+.three-body{--uib-size:35px;--uib-speed:0.8s;--uib-color:#5D3FD3;position:relative;display:inline-block;height:var(--uib-size);width:var(--uib-size);animation:spin78236 calc(var(--uib-speed)*2.5) infinite linear}
+.three-body__dot{position:absolute;height:100%;width:30%}
+.three-body__dot:after{content:'';position:absolute;height:0%;width:100%;padding-bottom:100%;background-color:var(--uib-color);border-radius:50%}
+.three-body__dot:nth-child(1){bottom:5%;left:0;transform:rotate(60deg);transform-origin:50% 85%}
+.three-body__dot:nth-child(1)::after{bottom:0;left:0;animation:wobble1 var(--uib-speed) infinite ease-in-out;animation-delay:calc(var(--uib-speed)*-0.3)}
+.three-body__dot:nth-child(2){bottom:5%;right:0;transform:rotate(-60deg);transform-origin:50% 85%}
+.three-body__dot:nth-child(2)::after{bottom:0;left:0;animation:wobble1 var(--uib-speed) infinite calc(var(--uib-speed)*-0.15) ease-in-out}
+.three-body__dot:nth-child(3){bottom:-5%;left:0;transform:translateX(116.666%)}
+.three-body__dot:nth-child(3)::after{top:0;left:0;animation:wobble2 var(--uib-speed) infinite ease-in-out}
+@keyframes spin78236{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes wobble1{0%,100%{transform:translateY(0%) scale(1);opacity:1}50%{transform:translateY(-66%) scale(0.65);opacity:0.8}}
+@keyframes wobble2{0%,100%{transform:translateY(0%) scale(1);opacity:1}50%{transform:translateY(66%) scale(0.65);opacity:0.8}}
+.loading-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:20000;flex-direction:column;gap:16px}
+.loading-overlay.show{display:flex}
+.loading-text{color:#5D3FD3;font-size:14px;font-weight:500;letter-spacing:0.05em}
+body.dark .loading-overlay{background:rgba(0,0,0,0.4)}
+body.dark .loading-text{color:#a78bfa}
 .app{display:none;min-height:100vh}
 .app.show{display:block;animation:fadeInApp 0.3s ease-out}
 @keyframes fadeInApp{0%{opacity:0}100%{opacity:1}}
@@ -350,6 +367,14 @@ body.dark .page{background:transparent!important}
   </div>
 </div>
 
+<div class="loading-overlay" id="loading-overlay">
+  <div class="three-body">
+    <div class="three-body__dot"></div>
+    <div class="three-body__dot"></div>
+    <div class="three-body__dot"></div>
+  </div>
+  <div class="loading-text">Loading...</div>
+</div>
 <div class="app" id="app">
   <div class="navbar">
     <img src="/logo.png" alt="O2O" class="nav-logo">
@@ -547,6 +572,10 @@ function doLogin(){
   var p=document.getElementById('login-pass').value;
   if(!u||!p){document.getElementById('login-err').style.display='block';return;}
   
+  // 显示加载动画
+  var lo=document.getElementById('loading-overlay');
+  if(lo){lo.classList.add('show');}
+  
   // 隐藏登录页
   document.getElementById('login-page').classList.remove('show');
   
@@ -558,23 +587,21 @@ function doLogin(){
       el.style.left=cx-100+'px';el.style.top=cy-100+'px';
       setTimeout(function(){el.classList.add('active');},i*150);
     });
-    // 红色收缩遮罩
     setTimeout(function(){
       var splash=document.getElementById('splash');if(splash)splash.classList.add('hide');
       document.getElementById('shrink-mask').classList.add('active');
     },600);
-    // 毛玻璃横条展开
     setTimeout(function(){
       document.getElementById('line-expand').classList.add('active');
     },1100);
-    // 上下揭幕 → 进入操作界面
     setTimeout(function(){
       document.getElementById('reveal-top').classList.add('active');
       document.getElementById('reveal-bottom').classList.add('active');
       document.getElementById('app').classList.add('show');
     },1500);
-    // 清理所有动画元素
+    // 清理所有动画元素+隐藏加载
     setTimeout(function(){
+      if(lo)lo.classList.remove('show');
       ['wave1','wave2','wave3','shrink-mask','line-expand','reveal-top','reveal-bottom','splash','login-page'].forEach(function(id){
         var el=document.getElementById(id);if(el)el.style.display='none';
       });
