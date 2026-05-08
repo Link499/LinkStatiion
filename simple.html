@@ -51,6 +51,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 @keyframes fadeInApp{0%{opacity:0}100%{opacity:1}}
 
 .navbar{background:rgba(255,255,255,0.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(229,57,53,0.08);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;position:fixed;top:0;left:0;right:0;z-index:100;height:48px}
+.nav-logo{height:32px;width:auto;object-fit:contain;border-radius:6px}
 .navbar h1{font-size:17px;font-weight:700;color:#e53935;letter-spacing:1px}
 .navbar .status{background:rgba(229,57,53,0.08);color:#e53935;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:500}
 .navbar-stats{display:flex;gap:14px;align-items:center}
@@ -160,6 +161,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 body.dark{background:#111!important;color:#eee!important}
 body.dark .navbar{background:rgba(20,20,20,0.82)!important;border-bottom-color:rgba(255,255,255,0.08)!important}
 body.dark .navbar h1{color:#fff!important}
+body.dark .nav-logo{filter:brightness(1.2)}
 body.dark .navbar .status{background:rgba(255,255,255,0.1)!important;color:#ccc!important}
 body.dark .navbar-stat-lbl{color:#777!important}
 body.dark .menu-ball{background:linear-gradient(135deg,#555,#333)!important;border:none!important;box-shadow:0 4px 16px rgba(0,0,0,0.3)!important}
@@ -308,7 +310,7 @@ body.dark .page{background:transparent!important}
 
 <div class="app" id="app">
   <div class="navbar">
-    <h1>O2O库存助手</h1>
+    <img src="/logo.png" alt="O2O" class="nav-logo">
     <div class="navbar-stats">
       <div class="navbar-stat"><span class="navbar-stat-val stat-blue" id="top-stat-total">0</span><span class="navbar-stat-lbl">总库存</span></div>
       <div class="navbar-stat"><span class="navbar-stat-val stat-green" id="top-stat-online">0</span><span class="navbar-stat-lbl">已上架</span></div>
