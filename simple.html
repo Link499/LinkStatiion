@@ -102,11 +102,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 .btn{padding:6px 12px;border:none;border-radius:8px;font-size:12px;cursor:pointer;transition:all 0.2s;font-weight:500}
 .btn:active{transform:scale(0.96)}
 .btn-primary{background:#e53935;color:#fff}
-.btn-success{background:#43a047;color:#fff}
-.btn-danger{background:#e53935;color:#fff}
+.btn-success,.btn-danger,.btn-outline{line-height:1;text-decoration:none;display:inline-flex;border:none;cursor:pointer;align-items:center;gap:6px;color:#fff;border-radius:10rem;font-weight:600;padding:6px 14px;padding-left:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background-color .3s}
+.btn-success{background-color:#e53935}
+.btn-danger{background-color:#333;color:#fff}
 .btn-outline{background:rgba(255,255,255,0.72);color:#e53935;border:1px solid rgba(229,57,53,0.3)}
-.btn-sm{padding:4px 8px;font-size:11px}
+.btn-success:hover,.btn-danger:hover{background-color:#000}
+.btn-sm{padding:4px 10px;font-size:10px;gap:4px;padding-left:10px}
 .btn:disabled{opacity:0.5;cursor:not-allowed}
+.btn-icon-wrap{flex-shrink:0;width:20px;height:20px;background:#fff;border-radius:50%;display:grid;place-items:center;overflow:hidden;color:#e53935;transition:color .3s}
+.btn-danger .btn-icon-wrap{color:#333}
+.btn-success:hover .btn-icon-wrap{color:#000}
+.btn-danger:hover .btn-icon-wrap{color:#000}
 
 .product-list{display:flex;flex-direction:column;gap:10px}
 .product-card-h{display:flex;background:rgba(255,255,255,0.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;border:1px solid rgba(0,0,0,0.04);overflow:hidden;min-height:110px;transition:all .4s;position:relative}
@@ -537,7 +543,7 @@ function renderProducts(){
     });
     var catCls='cat-'+(p.category==='耳机'?'earphone':(p.category==='手表'?'watch':p.category));
     var catIcon=p.category==='手机'?'&#128241;':(p.category==='耳机'?'&#127911;':(p.category==='手表'?'&#8986;':'&#9881;'));
-    html+='<div class="product-card-h"><div class="product-img" style="background-image:url(\''+p.img+'\');background-size:cover;background-position:center;border-radius:10px"><span class="cat-tag">'+p.category+'</span></div><div class="product-info"><div><div class="product-name">'+p.name+'</div><div class="product-sku">SKU: '+p.code+'</div><div class="product-sn">69码: '+p.bar69+'</div><div class="product-category">'+p.category+(p.isKey?' · 重点':'')+'</div></div><div class="product-bottom"><div class="status-row">'+statusHtml+'</div><div class="card-actions"><button class="btn btn-success btn-sm" onclick="openQtyModal(\''+p.code+'\')">上架</button><button class="btn btn-danger btn-sm" onclick="setInventory(\''+p.code+'\',0)">下架</button></div></div></div></div>';
+    html+='<div class="product-card-h"><div class="product-img" style="background-image:url(\''+p.img+'\');background-size:cover;background-position:center;border-radius:10px"><span class="cat-tag">'+p.category+'</span></div><div class="product-info"><div><div class="product-name">'+p.name+'</div><div class="product-sku">SKU: '+p.code+'</div><div class="product-sn">69码: '+p.bar69+'</div><div class="product-category">'+p.category+(p.isKey?' · 重点':'')+'</div></div><div class="product-bottom"><div class="status-row">'+statusHtml+'</div><div class="card-actions"><button class="btn btn-success btn-sm" onclick="openQtyModal(\''+p.code+'\')"><span>上架</span><span class="btn-icon-wrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg></span></button><button class="btn btn-danger btn-sm" onclick="setInventory(\''+p.code+'\',0)"><span>下架</span><span class="btn-icon-wrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/></svg></span></button></div></div></div></div>';
   });
   document.getElementById('product-list').innerHTML=html||'<div class="empty"><div class="icon">&#128230;</div>该分类暂无产品</div>';
   var prevBtn=document.getElementById('btn-prev');var nextBtn=document.getElementById('btn-next');var pageInfo=document.getElementById('page-info');var sizeSelect=document.getElementById('page-size-select');
