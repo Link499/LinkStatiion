@@ -183,7 +183,7 @@ body.dark .loading-text{color:#a78bfa}
 .card-hover-actions .btn:active{transform:scale(0.92)}
 .product-card-h:hover .card-hover-actions{opacity:1;pointer-events:auto;transform:translateY(-50%) translateX(0)}
 
-.pagination{display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 16px;position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:50;background:rgba(255,255,255,0.55);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:20px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 2px 12px rgba(0,0,0,0.08);transition:left 0.35s cubic-bezier(0.4,0,0.2,1),right 0.35s cubic-bezier(0.4,0,0.2,1),transform 0.35s cubic-bezier(0.4,0,0.2,1)}
+.pagination{display:flex;justify-content:center;align-items:center;gap:8px;padding:4px 12px;margin-left:auto;background:rgba(255,255,255,0.55);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:16px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 2px 8px rgba(0,0,0,0.05);z-index:2;flex-shrink:0}
 .page-info{font-size:12px;color:#999}
 
 /* Switch toggle - from Uiverse.io by TimTrayler */
@@ -204,6 +204,15 @@ body.dark .loading-text{color:#a78bfa}
 #aurora-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 0.8s ease;overflow:hidden}
 #aurora-canvas.visible{opacity:1}
 #aurora-canvas canvas{display:block;width:100%!important;height:100%!important;pointer-events:none}
+
+/* Light mode cursor glow */
+#cursor-glow{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 0.6s ease;overflow:hidden}
+#cursor-glow.visible{opacity:1}
+#cursor-glow canvas{display:block;width:100%!important;height:100%!important;pointer-events:none}
+
+/* Frosted glass mask for light mode */
+#glass-mask{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity 0.6s ease;background:rgba(245,247,250,0.55);backdrop-filter:blur(60px) saturate(1.2);-webkit-backdrop-filter:blur(60px) saturate(1.2)}
+#glass-mask.visible{opacity:1}
 
 /* Dark mode */
 body.dark{background:#0a0a12!important;color:#eee!important}
@@ -235,7 +244,7 @@ body.dark .agent-input-wrap{background:rgba(30,30,30,0.65)!important;border-colo
 body.dark .agent-input-wrap:focus-within{box-shadow:0 6px 32px rgba(229,57,53,0.15)!important}
 body.dark .agent-input-wrap input{color:#eee!important}
 
-body.dark .pagination{background:rgba(255,255,255,0.1)!important;border:1px solid rgba(255,255,255,0.12)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;box-shadow:0 2px 16px rgba(0,0,0,0.4)!important}
+body.dark .pagination{background:rgba(255,255,255,0.08)!important;border:1px solid rgba(255,255,255,0.1)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;box-shadow:0 2px 12px rgba(0,0,0,0.3)!important}
 body.dark .pagination button{background:rgba(255,255,255,0.1)!important;color:#ddd!important;border:1px solid rgba(255,255,255,0.08)!important}
 body.dark .pagination select{background:rgba(255,255,255,0.1)!important;color:#ddd!important;border:1px solid rgba(255,255,255,0.1)!important}
 body.dark .pagination .page-info{color:rgba(255,255,255,0.6)!important}
@@ -360,7 +369,6 @@ body.dark .nick-edit-card{background:rgba(30,30,35,0.6)!important;border-color:r
 body.dark .nick-edit-card h3{color:#fff!important}
 body.dark .nick-edit-card input{background:rgba(255,255,255,0.06)!important;color:#eee!important;border-color:rgba(255,255,255,0.12)!important}
 body.panel-open .agent-bar{left:calc(min(320px,80vw) + 12px)}
-body.panel-open .pagination{left:calc(min(320px,80vw)/2 + 50%);transform:translateX(-50%)}
 
 .modal-mask{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.3);z-index:200;display:none;align-items:center;justify-content:center}
 .modal-mask.show{display:flex}
@@ -474,6 +482,8 @@ body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0
   <div class="loading-text">Loading...</div>
 </div>
 <div id="aurora-canvas"></div>
+<div id="cursor-glow"></div>
+<div id="glass-mask"></div>
 <div class="app" id="app">
   <div class="navbar">
     <div class="nav-brand" id="navBrand" onclick="toggleUserPanel()">
@@ -516,9 +526,9 @@ body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0
           <button class="btn btn-primary btn-sm" onclick="refreshInventory()">刷新库存</button>
           <button class="btn btn-success btn-sm" onclick="openBatchModal(999)">一键上架</button>
           <button class="btn btn-danger btn-sm" onclick="openBatchModal(0)">一键下架</button>
+          <div class="pagination" id="pagination"><button class="btn btn-outline btn-sm" id="btn-prev" onclick="goPage(currentPage-1)">上一页</button><select id="page-size-select" onchange="changePageSize(this.value)" style="border:1px solid rgba(229,57,53,0.2);border-radius:6px;padding:2px 6px;font-size:12px;background:rgba(255,255,255,0.6);outline:none;cursor:pointer"><option value="10">10条</option><option value="20" selected>20条</option><option value="30">30条</option><option value="50">50条</option></select><span class="page-info" id="page-info">1/1</span><button class="btn btn-outline btn-sm" id="btn-next" onclick="goPage(currentPage+1)">下一页</button></div>
         </div>
         <div class="product-list" id="product-list"></div>
-        <div class="pagination" id="pagination"><button class="btn btn-outline btn-sm" id="btn-prev" onclick="goPage(currentPage-1)">上一页</button><select id="page-size-select" onchange="changePageSize(this.value)" style="border:1px solid rgba(229,57,53,0.2);border-radius:6px;padding:2px 6px;font-size:12px;background:rgba(255,255,255,0.6);outline:none;cursor:pointer"><option value="10">10条</option><option value="20" selected>20条</option><option value="30">30条</option><option value="50">50条</option></select><span class="page-info" id="page-info">1/1</span><button class="btn btn-outline btn-sm" id="btn-next" onclick="goPage(currentPage+1)">下一页</button></div>
       </div>
     </div>
   </div>
@@ -788,9 +798,12 @@ function doLogin(){
 }
 
 /* ========== Tab切换 ========== */
-function toggleDarkMode(){document.body.classList.toggle('dark');var isDark=document.body.classList.contains('dark');var el=document.getElementById('modeToggle');if(el)el.checked=isDark;updateAvatarTheme();try{localStorage.setItem('o2o-dark',isDark?'1':'0')}catch(e){}}
+function toggleDarkMode(){document.body.classList.toggle('dark');var isDark=document.body.classList.contains('dark');var el=document.getElementById('modeToggle');if(el)el.checked=isDark;updateAvatarTheme();try{localStorage.setItem('o2o-dark',isDark?'1':'0')}catch(e){}
+var glow=document.getElementById('cursor-glow');var mask=document.getElementById('glass-mask');
+if(isDark){if(glow)glow.classList.remove('visible');if(mask)mask.classList.remove('visible');var aurora=document.getElementById('aurora-canvas');if(aurora)aurora.classList.add('visible')}
+else{if(glow)glow.classList.add('visible');if(mask)mask.classList.add('visible');var aurora=document.getElementById('aurora-canvas');if(aurora)aurora.classList.remove('visible')}}
 function updateAvatarTheme(){var isDark=document.body.classList.contains('dark');var avatars=document.querySelectorAll('.nav-avatar,.user-panel-avatar');avatars.forEach(function(a){if(!currentUser.avatar){a.style.background=isDark?'linear-gradient(135deg,#7c4dff,#b388ff)':'linear-gradient(135deg,#e53935,#ff6f61)';}})}
-(function(){try{var pref=localStorage.getItem('o2o-dark');if(pref==='0'){var el=document.getElementById('modeToggle');if(el)el.checked=false;}else{document.body.classList.add('dark');var el=document.getElementById('modeToggle');if(el)el.checked=true;}}catch(e){document.body.classList.add('dark');}})();
+(function(){try{var pref=localStorage.getItem('o2o-dark');if(pref==='0'){var el=document.getElementById('modeToggle');if(el)el.checked=false;var glow=document.getElementById('cursor-glow');if(glow)glow.classList.add('visible');var mask=document.getElementById('glass-mask');if(mask)mask.classList.add('visible');}else{document.body.classList.add('dark');var el=document.getElementById('modeToggle');if(el)el.checked=true;var aurora=document.getElementById('aurora-canvas');if(aurora)aurora.classList.add('visible');}}catch(e){document.body.classList.add('dark');}})();
 
 function switchTab(name){
   var pages=document.querySelectorAll('.page');
@@ -1085,6 +1098,11 @@ function logoutUser(){
     // Hide aurora background
     var aurora=document.getElementById('aurora-canvas');
     if(aurora)aurora.classList.remove('visible');
+    // Hide cursor glow and glass mask
+    var glow=document.getElementById('cursor-glow');
+    if(glow)glow.classList.remove('visible');
+    var mask=document.getElementById('glass-mask');
+    if(mask)mask.classList.remove('visible');
     
     // Reset and show splash page
     var splash=document.getElementById('splash');
@@ -1514,6 +1532,156 @@ function init(){
     if(typeof updateAvatarTheme==='function')updateAvatarTheme();
     animate();
   },100);
+})();
+
+/* ========== Cursor Glow Background (WebGL2) - Light Mode ========== */
+(function(){
+  var container=document.getElementById('cursor-glow');
+  if(!container)return;
+
+  var canvas=document.createElement('canvas');
+  canvas.style.cssText='display:block;width:100%!important;height:100%!important;pointer-events:none';
+  container.appendChild(canvas);
+
+  var gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:false});
+  if(!gl){console.log('CursorGlow: WebGL2 not supported');return;}
+
+  // Shaders
+  var vsSource=`#version 300 es
+  in vec2 aPosition;
+  void main(){gl_Position=vec4(aPosition,0.0,1.0);}`;
+
+  var fsSource=`#version 300 es
+  precision highp float;
+  uniform vec2 uResolution;
+  uniform float uTime;
+  uniform vec2 uMouse;
+  uniform float uMouseVel;
+  out vec4 fragColor;
+
+  // Simplex noise
+  vec3 permute(vec3 x){return mod(((x*34.0)+1.0)*x,289.0);}
+  float snoise(vec2 v){
+    const vec4 C=vec4(0.211324865405187,0.366025403784439,-0.577350269189626,0.024390243902439);
+    vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);
+    vec2 i1=(x0.x>x0.y)?vec2(1.0,0.0):vec2(0.0,1.0);
+    vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod(i,289.0);
+    vec3 p=permute(permute(i.y+vec3(0.0,i1.y,1.0))+i.x+vec3(0.0,i1.x,1.0));
+    vec3 m=max(0.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.0);
+    m=m*m;m=m*m;
+    vec3 x_=2.0*fract(p*C.www)-1.0;vec3 h=abs(x_)-0.5;vec3 ox=floor(x_+0.5);vec3 a0=x_-ox;
+    m*=1.79284291400159-0.85373472095314*(a0*a0+h*h);
+    vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;
+    return 130.0*dot(m,g);
+  }
+
+  void main(){
+    vec2 uv=gl_FragCoord.xy/uResolution;
+    vec2 mouseUV=uMouse/uResolution;
+    mouseUV.y=1.0-mouseUV.y;
+
+    // Distance from mouse
+    float dist=distance(uv,mouseUV);
+
+    // Multi-layered smoke around cursor
+    float n1=snoise(uv*3.0+uTime*0.08)*0.5+0.5;
+    float n2=snoise(uv*6.0-uTime*0.12)*0.5+0.5;
+    float n3=snoise(uv*1.5+vec2(uTime*0.05,uTime*0.03))*0.5+0.5;
+
+    // Blue-white glow
+    float glow=exp(-dist*dist*8.0)*0.6;
+    float smoke=n1*0.3+n2*0.15+n3*0.15;
+    float combined=glow+smoke*exp(-dist*3.0)*0.4;
+
+    // Color: blue-white with subtle variation
+    vec3 blueColor=vec3(0.55,0.75,1.0);
+    vec3 whiteColor=vec3(0.92,0.95,1.0);
+    vec3 col=mix(blueColor,whiteColor,n1*0.6+0.2);
+
+    // Velocity affects intensity
+    float velBoost=1.0+uMouseVel*0.5;
+
+    // Soft edges
+    float alpha=combined*velBoost*0.35;
+    alpha=smoothstep(0.0,0.5,alpha);
+
+    fragColor=vec4(col*alpha,alpha);
+  }`;
+
+  function createShader(type,source){
+    var s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(s));gl.deleteShader(s);return null;}
+    return s;
+  }
+  var vs=createShader(gl.VERTEX_SHADER,vsSource);
+  var fs=createShader(gl.FRAGMENT_SHADER,fsSource);
+  if(!vs||!fs)return;
+  var prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(prog));return;}
+
+  // Fullscreen quad
+  var vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var aPos=gl.getAttribLocation(prog,'aPosition');
+  gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,0,0);
+  gl.bindVertexArray(null);
+
+  // Uniforms
+  var uRes=gl.getUniformLocation(prog,'uResolution');
+  var uTime=gl.getUniformLocation(prog,'uTime');
+  var uMouse=gl.getUniformLocation(prog,'uMouse');
+  var uMouseVel=gl.getUniformLocation(prog,'uMouseVel');
+
+  // Mouse tracking
+  var mouseX=0,mouseY=0,prevMX=0,prevMY=0,mouseVel=0;
+
+  document.addEventListener('mousemove',function(e){
+    mouseX=e.clientX;mouseY=e.clientY;
+  },{passive:true});
+
+  document.addEventListener('touchmove',function(e){
+    if(e.touches.length>0){mouseX=e.touches[0].clientX;mouseY=e.touches[0].clientY;}
+  },{passive:true});
+
+  // Resize
+  function resize(){
+    var w=container.clientWidth||window.innerWidth;
+    var h=container.clientHeight||window.innerHeight;
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    canvas.style.width=w+'px';canvas.style.height=h+'px';
+    gl.viewport(0,0,canvas.width,canvas.height);
+  }
+  window.addEventListener('resize',resize);resize();
+
+  // Render loop
+  var rafId=0;
+  var startTime=performance.now();
+  function render(){
+    rafId=requestAnimationFrame(render);
+    if(!container.classList.contains('visible'))return;
+
+    var now=performance.now();
+    var time=(now-startTime)*0.001;
+    var dx=mouseX-prevMX;var dy=mouseY-prevMY;
+    mouseVel=mouseVel*0.9+Math.sqrt(dx*dx+dy*dy)*0.1;
+    prevMX=mouseX;prevMY=mouseY;
+
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+
+    gl.useProgram(prog);
+    gl.uniform2f(uRes,canvas.width,canvas.height);
+    gl.uniform1f(uTime,time);
+    gl.uniform2f(uMouse,mouseX*(canvas.width/(container.clientWidth||1)),mouseY*(canvas.height/(container.clientHeight||1)));
+    gl.uniform1f(uMouseVel,Math.min(mouseVel,20));
+
+    gl.bindVertexArray(vao);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    gl.bindVertexArray(null);
+  }
+  render();
 })();
 
 /* ========== Particles Splash Background (WebGL2) ========== */
