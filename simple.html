@@ -1310,11 +1310,11 @@ function init(){
   var mouseCur=[0,0];
   var lastTime=0;
 
-  canvas.addEventListener('mousemove',function(e){
-    var rect=canvas.getBoundingClientRect();
+  document.addEventListener('mousemove',function(e){
     var dpr=Math.min(window.devicePixelRatio||1,2);
-    mouseTarget[0]=(e.clientX-rect.left)*dpr;
-    mouseTarget[1]=(rect.height-(e.clientY-rect.top))*dpr;
+    var w=canvas.clientWidth;var h=canvas.clientHeight;
+    mouseTarget[0]=e.clientX*dpr;
+    mouseTarget[1]=(h-(e.clientY))*dpr;
   });
 
   function resize(){
