@@ -329,7 +329,31 @@ body.dark .page{background:transparent!important}
 .batch-plat-qty .qty-btn{width:24px;height:24px;font-size:12px}
 .batch-plat-qty .qty-value{width:28px;font-size:12px}
 .batch-plat-label{font-size:11px;font-weight:500;display:flex;align-items:center;gap:3px}
-.batch-summary{background:rgba(229,57,53,0.04);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:11px;color:#999;border:1px solid rgba(229,57,53,0.06)}
+/* Morphing Loader - from Uiverse.io by andrew-manzyk */
+.morph-loader{position:relative;border-radius:50%;width:100px;height:100px;box-shadow:0 0 25px 0 rgba(255,191,71,0.5),0 20px 50px 0 rgba(191,74,29,0.5);animation:ml-colorize 6s ease-in-out infinite;flex-shrink:0}
+.morph-loader::before{content:"";position:absolute;top:0;left:0;width:100px;height:100px;border-radius:50%;border-top:solid 1px #ffbf48;border-bottom:solid 1px #be4a1d;background:linear-gradient(180deg,rgba(255,191,71,0.25),rgba(191,74,29,0.5));box-shadow:inset 0 10px 10px 0 rgba(255,191,71,0.5),inset 0 -10px 10px 0 rgba(191,74,29,0.5)}
+.morph-blob{width:100px;height:100px;border-radius:50%;background:linear-gradient(180deg,#ffbf48 30%,#be4a1d 70%)}
+#clip-splash,#clip-agent{filter:contrast(15);animation:ml-roundness 1s linear infinite}
+#clip-splash polygon,#clip-agent polygon{filter:blur(7px);fill:white}
+#clip-splash polygon:nth-child(1),#clip-agent polygon:nth-child(1){transform-origin:75% 25%;transform:rotate(90deg)}
+#clip-splash polygon:nth-child(2),#clip-agent polygon:nth-child(2){transform-origin:50% 50%;animation:ml-rotation 2s linear infinite reverse}
+#clip-splash polygon:nth-child(3),#clip-agent polygon:nth-child(3){transform-origin:50% 60%;animation:ml-rotation 2s linear infinite;animation-delay:-0.67s}
+#clip-splash polygon:nth-child(4),#clip-agent polygon:nth-child(4){transform-origin:40% 40%;animation:ml-rotation 2s linear infinite reverse}
+#clip-splash polygon:nth-child(5),#clip-agent polygon:nth-child(5){transform-origin:40% 40%;animation:ml-rotation 2s linear infinite reverse;animation-delay:-1s}
+#clip-splash polygon:nth-child(6),#clip-agent polygon:nth-child(6){transform-origin:60% 40%;animation:ml-rotation 2s linear infinite}
+#clip-splash polygon:nth-child(7),#clip-agent polygon:nth-child(7){transform-origin:60% 40%;animation:ml-rotation 2s linear infinite;animation-delay:-1.33s}
+@keyframes ml-rotation{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes ml-roundness{0%{filter:contrast(15)}20%{filter:contrast(3)}40%{filter:contrast(3)}60%{filter:contrast(15)}100%{filter:contrast(15)}}
+@keyframes ml-colorize{0%{filter:hue-rotate(0deg)}20%{filter:hue-rotate(-30deg)}40%{filter:hue-rotate(-60deg)}60%{filter:hue-rotate(-90deg)}80%{filter:hue-rotate(-45deg)}100%{filter:hue-rotate(0deg)}}
+.splash-dialog{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:4px 6px 4px 10px;border:1px solid rgba(255,255,255,0.15);width:min(360px,80vw);position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:3}
+.splash-dialog input{flex:1;border:none;outline:none;font-size:14px;background:transparent;color:rgba(255,255,255,0.8)}
+.splash-dialog input::placeholder{color:rgba(255,255,255,0.3)}
+.splash-send-btn{width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);font-size:14px;cursor:pointer;flex-shrink:0;transition:all 0.2s}
+.splash-send-btn:hover{background:rgba(255,255,255,0.2)}
+.splash-send-btn:active{transform:scale(0.9)}
+.agent-loader-wrap{width:26px;height:26px;flex-shrink:0;position:relative;cursor:pointer}
+.splash-loader-wrap{width:30px;height:30px;flex-shrink:0;position:relative}
+body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0 rgba(191,74,29,0.3)}
 </style>
 </head>
 <body>
@@ -339,6 +363,16 @@ body.dark .page{background:transparent!important}
 <div id="stars"></div><div id="stars2"></div><div id="stars3"></div>
   <div class="splash-title" id="splash-title">Work Effently</div>
   <button class="skip-btn" id="skip-btn" onclick="startAnimation()">Log In<span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></button>
+  <div class="splash-dialog">
+    <div class="splash-loader-wrap">
+      <div class="morph-loader" style="transform:scale(0.3);transform-origin:top left">
+        <div class="morph-blob" style="mask:url(#clip-splash);-webkit-mask:url(#clip-splash)"></div>
+        <svg style="position:absolute;top:0;left:0;width:100px;height:100px;pointer-events:none;overflow:visible"><g id="clip-splash"><polygon points="25,35 50,15 75,35 75,65 50,85 25,65"/><polygon points="50,10 85,40 75,75 25,75 15,40"/><polygon points="30,20 70,20 85,50 70,80 30,80 15,50"/><polygon points="35,15 80,35 70,75 40,85 15,50"/><polygon points="20,40 55,10 85,35 75,70 40,85 10,55"/><polygon points="45,15 80,30 85,60 60,85 25,65"/><polygon points="30,25 70,20 85,50 65,80 35,80 15,50"/></g></svg>
+      </div>
+    </div>
+    <input type="text" placeholder="输入指令...">
+    <button class="splash-send-btn">&#10148;</button>
+  </div>
 </div>
 <div class="wave" id="wave1" style="width:200px;height:200px;top:50%;left:50%;margin-top:-100px;margin-left:-100px"></div>
 <div class="wave" id="wave2" style="width:200px;height:200px;top:50%;left:50%;margin-top:-100px;margin-left:-100px"></div>
@@ -490,7 +524,12 @@ body.dark .page{background:transparent!important}
   <!-- Agent对话框 -->
   <div class="agent-bar" id="agent-bar">
     <div class="agent-input-wrap">
-      <button class="agent-btn agent-btn-plus" onclick="showToast('上传附件')">+</button>
+      <div class="agent-loader-wrap" onclick="showToast('上传附件')">
+        <div class="morph-loader" style="transform:scale(0.26);transform-origin:top left">
+          <div class="morph-blob" style="mask:url(#clip-agent);-webkit-mask:url(#clip-agent)"></div>
+          <svg style="position:absolute;top:0;left:0;width:100px;height:100px;pointer-events:none;overflow:visible"><g id="clip-agent"><polygon points="25,35 50,15 75,35 75,65 50,85 25,65"/><polygon points="50,10 85,40 75,75 25,75 15,40"/><polygon points="30,20 70,20 85,50 70,80 30,80 15,50"/><polygon points="35,15 80,35 70,75 40,85 15,50"/><polygon points="20,40 55,10 85,35 75,70 40,85 10,55"/><polygon points="45,15 80,30 85,60 60,85 25,65"/><polygon points="30,25 70,20 85,50 65,80 35,80 15,50"/></g></svg>
+        </div>
+      </div>
       <input type="text" id="agent-input" placeholder="输入指令，如：上架所有手机" onkeydown="if(event.key==='Enter')sendAgentMsg()">
       <button class="agent-btn agent-btn-voice" onclick="showToast('语音输入')">&#127908;</button>
       <button class="agent-btn agent-btn-send" onclick="sendAgentMsg()">&#10148;</button>
