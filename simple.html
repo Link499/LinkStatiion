@@ -116,6 +116,55 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 .pagination{display:flex;justify-content:center;align-items:center;gap:10px;position:fixed;bottom:98px;left:68px;right:0;z-index:91;background:rgba(255,255,255,0.45);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:8px 16px;border-top:1px solid rgba(229,57,53,0.05)}
 .page-info{font-size:12px;color:#999}
 
+/* Switch toggle - from Uiverse.io by TimTrayler */
+.switch{--secondary-container:#3a4b39;--primary:#84da89;font-size:17px;position:relative;display:inline-block;width:3.7em;height:1.8em}
+.switch input{display:none;opacity:0;width:0;height:0}
+.switch .slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:#313033;transition:.2s;border-radius:30px}
+.switch .slider:before{position:absolute;content:"";height:1.4em;width:1.4em;border-radius:20px;left:0.2em;bottom:0.2em;background-color:#aeaaae;transition:.4s}
+.switch input:checked+.slider::before{background-color:var(--primary)}
+.switch input:checked+.slider{background-color:var(--secondary-container)}
+.switch input:focus+.slider{box-shadow:0 0 1px var(--secondary-container)}
+.switch input:checked+.slider:before{transform:translateX(1.9em)}
+
+/* Dark mode */
+body.dark{background:#111!important;color:#eee!important}
+body.dark .navbar{background:rgba(20,20,20,0.82)!important;border-bottom-color:rgba(255,255,255,0.08)!important}
+body.dark .navbar h1{color:#fff!important}
+body.dark .navbar .status{background:rgba(255,255,255,0.1)!important;color:#ccc!important}
+body.dark .navbar-stat-lbl{color:#777!important}
+body.dark .sidebar{background:rgba(20,20,20,0.85)!important;border-right-color:rgba(255,255,255,0.06)!important}
+body.dark .sidebar-item{color:#aaa!important}
+body.dark .sidebar-item.active{background:rgba(255,255,255,0.1)!important;color:#fff!important}
+body.dark .product-card{background:rgba(30,30,30,0.85)!important;border-color:rgba(255,255,255,0.08)!important;color:#eee!important}
+body.dark .product-card .prod-name{color:#fff!important}
+body.dark .product-card .prod-sku{color:#aaa!important}
+body.dark .product-card .prod-tag{background:rgba(255,255,255,0.1)!important;color:#ccc!important}
+body.dark .product-card .platform-dot{background:rgba(255,255,255,0.15)!important}
+body.dark .card-actions{background:rgba(255,255,255,0.06)!important}
+body.dark .card-actions button{color:#ccc!important;border-color:rgba(255,255,255,0.15)!important}
+body.dark .card-actions .btn-success{background:rgba(255,255,255,0.1)!important;color:#fff!important;border-color:transparent!important}
+body.dark .card-actions .btn-danger{background:rgba(255,255,255,0.08)!important;color:#ccc!important;border-color:transparent!important}
+body.dark .agent-input-wrap{background:rgba(30,30,30,0.65)!important;border-color:rgba(255,255,255,0.1)!important;box-shadow:0 2px 16px rgba(0,0,0,0.3)!important}
+body.dark .agent-input-wrap input{color:#eee!important}
+body.dark .bottom-tab{background:rgba(20,20,20,0.85)!important;border-top-color:rgba(255,255,255,0.06)!important}
+body.dark .bottom-tab .tab{color:#888!important}
+body.dark .bottom-tab .tab.active{color:#fff!important}
+body.dark .stats-bar{background:rgba(20,20,20,0.82)!important;border-top-color:rgba(255,255,255,0.06)!important}
+body.dark .stats-bar .stat-item{color:#aaa!important}
+body.dark .pagination{background:rgba(20,20,20,0.82)!important;border-top-color:rgba(255,255,255,0.06)!important}
+body.dark .pagination button{background:rgba(255,255,255,0.1)!important;color:#ccc!important}
+body.dark .pagination select{background:rgba(30,30,30,0.9)!important;color:#ccc!important;border-color:rgba(255,255,255,0.1)!important}
+body.dark .modal-content{background:rgba(30,30,30,0.95)!important;color:#eee!important;border-color:rgba(255,255,255,0.1)!important}
+body.dark .modal-content h3{color:#fff!important}
+body.dark .modal-content label{color:#bbb!important}
+body.dark .modal-content input[type="number"]{background:rgba(255,255,255,0.08)!important;color:#eee!important;border-color:rgba(255,255,255,0.15)!important}
+body.dark .modal-overlay{background:rgba(0,0,0,0.6)!important}
+body.dark .chat-panel{background:rgba(20,20,20,0.92)!important;border-color:rgba(255,255,255,0.08)!important}
+body.dark .chat-panel .chat-msg{color:#ddd!important}
+body.dark .chat-panel .chat-msg.bot{background:rgba(255,255,255,0.08)!important}
+body.dark .toast{background:rgba(30,30,30,0.95)!important;color:#eee!important}
+body.dark .page{background:transparent!important}
+
 /* Agent */
 .agent-bar{position:fixed;bottom:56px;left:12px;right:12px;z-index:90;padding-bottom:env(safe-area-inset-bottom,4px)}
 .agent-input-wrap{display:flex;align-items:center;background:rgba(255,255,255,0.45);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:24px;box-shadow:0 2px 16px rgba(229,57,53,0.08);padding:4px 6px 4px 14px;height:44px;border:1px solid rgba(229,57,53,0.1)}
@@ -229,7 +278,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
       <div class="navbar-stat"><span class="navbar-stat-val stat-red" id="top-stat-offline">0</span><span class="navbar-stat-lbl">未上架</span></div>
       <div class="navbar-stat"><span class="navbar-stat-val stat-orange" id="top-stat-rate">0%</span><span class="navbar-stat-lbl">覆盖率</span></div>
     </div>
-    <span class="status">Web预览</span>
+    <div style="display:flex;align-items:center;gap:12px">
+      <label class="switch">
+        <input type="checkbox" id="modeToggle" onchange="toggleDarkMode()">
+        <span class="slider"></span>
+      </label>
+      <span class="status">Web预览</span>
+    </div>
   </div>
   <div id="toast" class="toast"></div>
 
@@ -408,6 +463,9 @@ function startAnimation(){
 }
 
 /* ========== Tab切换 ========== */
+function toggleDarkMode(){document.body.classList.toggle('dark');var isDark=document.body.classList.contains('dark');var el=document.getElementById('modeToggle');if(el)el.checked=isDark;try{localStorage.setItem('o2o-dark',isDark?'1':'0')}catch(e){}}
+(function(){try{if(localStorage.getItem('o2o-dark')==='1'){document.body.classList.add('dark');var el=document.getElementById('modeToggle');if(el)el.checked=true}}catch(e){}})();
+
 function switchTab(name){
   var tabs=document.querySelectorAll('.tab');var pages=document.querySelectorAll('.page');
   var tabNames=['dashboard','accounts','logs','settings'];var idx=tabNames.indexOf(name);
