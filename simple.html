@@ -234,7 +234,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
           <button class="btn btn-danger btn-sm" onclick="openBatchModal(0)">一键下架</button>
         </div>
         <div class="product-list" id="product-list"></div>
-        <div class="pagination" id="pagination"></div>
+        <div class="pagination" id="pagination"><button class="btn btn-outline btn-sm" id="btn-prev" onclick="goPage(currentPage-1)">上一页</button><select id="page-size-select" onchange="changePageSize(this.value)" style="border:1px solid rgba(229,57,53,0.2);border-radius:6px;padding:2px 6px;font-size:12px;background:rgba(255,255,255,0.6);outline:none;cursor:pointer"><option value="10">10条</option><option value="20" selected>20条</option><option value="30">30条</option><option value="50">50条</option></select><span class="page-info" id="page-info">1/1</span><button class="btn btn-outline btn-sm" id="btn-next" onclick="goPage(currentPage+1)">下一页</button></div>
       </div>
     </div>
   </div>
@@ -435,14 +435,15 @@ function renderProducts(){
     html+='<div class="product-card-h"><div class="product-img '+catCls+'">'+catIcon+'<span class="cat-tag">'+p.category+'</span></div><div class="product-info"><div><div class="product-name">'+p.name+'</div><div class="product-sku">SKU: '+p.code+'</div><div class="product-sn">69码: '+p.bar69+'</div><div class="product-category">'+p.category+(p.isKey?' · 重点':'')+'</div></div><div class="product-bottom"><div class="status-row">'+statusHtml+'</div><div class="card-actions"><button class="btn btn-success btn-sm" onclick="openQtyModal(\''+p.code+'\')">上架</button><button class="btn btn-danger btn-sm" onclick="setInventory(\''+p.code+'\',0)">下架</button></div></div></div></div>';
   });
   document.getElementById('product-list').innerHTML=html||'<div class="empty"><div class="icon">&#128230;</div>该分类暂无产品</div>';
-  var pagHtml='';
-  if(totalPages>1){
-    pagHtml+='<button class="btn btn-outline btn-sm" onclick="goPage('+(currentPage-1)+')"'+(currentPage<=1?' disabled':'')+'>上一页</button><select onchange="changePageSize(this.value)" style="border:1px solid rgba(229,57,53,0.2);border-radius:6px;padding:2px 6px;font-size:12px;background:rgba(255,255,255,0.6);outline:none;cursor:pointer"><option value="10"'+(PAGE_SIZE===10?' selected':'')+'>10条</option><option value="20"'+(PAGE_SIZE===20?' selected':'')+'>20条</option><option value="30"'+(PAGE_SIZE===30?' selected':'')+'>30条</option><option value="50"'+(PAGE_SIZE===50?' selected':'')+'>50条</option></select><span class="page-info">'+currentPage+'/'+totalPages+'</span><button class="btn btn-outline btn-sm" onclick="goPage('+(currentPage+1)+')"'+(currentPage>=totalPages?' disabled':'')+'>下一页</button>';
-  }
-  document.getElementById('pagination').innerHTML=pagHtml;
+  var prevBtn=document.getElementById('btn-prev');var nextBtn=document.getElementById('btn-next');var pageInfo=document.getElementById('page-info');var sizeSelect=document.getElementById('page-size-select');
+  if(prevBtn)prevBtn.disabled=currentPage<=1;
+  if(nextBtn)nextBtn.disabled=currentPage>=totalPages;
+  if(pageInfo)pageInfo.textContent=currentPage+'/'+totalPages;
+  if(sizeSelect)sizeSelect.value=String(PAGE_SIZE);
 }
 function goPage(p){var t=Math.ceil(getFiltered().length/PAGE_SIZE);if(p<1||p>t)return;currentPage=p;renderProducts();window.scrollTo(0,0);}
-function changePageSize(v){PAGE_SIZE=parseInt(v);currentPage=1;renderProducts();}
+function changePageSize(v){PAGE_SIZE=parseInt(v);currentPage=1;renderProducts(false);}
+function preservePagination(){var sel=document.querySelector('#pagination select');if(sel){sel.value=String(PAGE_SIZE);}}
 
 /* ========== 单品上架弹窗 ========== */
 function openQtyModal(code){
