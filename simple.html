@@ -107,7 +107,7 @@ body.dark .loading-text{color:#a78bfa}
 .page{display:none;background:#f7f7f7}.page.active{display:block}
 
 .dashboard-layout{display:flex;min-height:calc(100vh - 56px - 120px)}
-.category-sidebar{position:fixed;top:48px;left:0;bottom:12px;width:68px;z-index:60;display:flex;flex-direction:column;align-items:center;padding-top:12px;padding-bottom:56px}
+.category-sidebar{position:fixed;top:48px;left:0;bottom:12px;width:68px;z-index:60;display:flex;flex-direction:column;align-items:center;padding-top:12px;padding-bottom:56px;background:rgba(255,255,255,0.35);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-right:1px solid rgba(0,0,0,0.04)}
 .menu-card{display:flex;flex-direction:column;align-items:center;position:relative}
 .menu-ball{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#e53935,#ff6f61);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700;box-shadow:0 4px 20px rgba(229,57,53,0.3);transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);flex-shrink:0;z-index:2;position:relative;cursor:pointer;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:none}
 .menu-ball:hover{transform:scale(0.92);box-shadow:0 2px 10px rgba(229,57,53,0.2)}
@@ -180,7 +180,7 @@ body.dark .loading-text{color:#a78bfa}
 .card-actions .btn{padding:3px 8px;font-size:10px;border-radius:6px}
 .card-actions .btn:active{transform:scale(0.92)}
 
-.pagination{display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 16px;position:fixed;bottom:68px;left:50%;transform:translateX(-50%);z-index:50;background:rgba(255,255,255,0.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:20px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 2px 12px rgba(0,0,0,0.08);transition:left 0.35s cubic-bezier(0.4,0,0.2,1),right 0.35s cubic-bezier(0.4,0,0.2,1),transform 0.35s cubic-bezier(0.4,0,0.2,1)}
+.pagination{display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 16px;position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:50;background:rgba(255,255,255,0.55);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:20px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 2px 12px rgba(0,0,0,0.08);transition:left 0.35s cubic-bezier(0.4,0,0.2,1),right 0.35s cubic-bezier(0.4,0,0.2,1),transform 0.35s cubic-bezier(0.4,0,0.2,1)}
 .page-info{font-size:12px;color:#999}
 
 /* Switch toggle - from Uiverse.io by TimTrayler */
@@ -213,28 +213,29 @@ body.dark .menu-ball{background:linear-gradient(135deg,#555,#333)!important;bord
 body.dark .menu-orb{background:rgba(60,60,60,0.6)!important;border:none!important;color:#ccc!important}
 body.dark .menu-orb:hover{background:rgba(255,255,255,0.08)!important;border:none!important}
 body.dark .menu-orb.active{background:rgba(229,57,53,0.15)!important;border:none!important;color:#e53935!important}
-body.dark .product-card-h{background:#353535!important;border-color:transparent!important;border-radius:20px!important;backdrop-filter:blur(10px)!important;color:#eee!important;transition:0.5s ease-in-out!important}
-body.dark .product-card-h:hover{cursor:pointer!important}
-body.dark .product-card-h .product-img{border-radius:10px!important}
+body.dark .category-sidebar{background:rgba(255,255,255,0.04)!important;border-right-color:rgba(255,255,255,0.06)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important}
+body.dark .product-card-h{background:rgba(255,255,255,0.06)!important;border:1px solid rgba(255,255,255,0.08)!important;border-radius:20px!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;color:#eee!important;transition:all 0.4s ease-in-out!important}
+body.dark .product-card-h:hover{background:rgba(255,255,255,0.1)!important;border-color:rgba(255,255,255,0.14)!important;box-shadow:0 8px 32px rgba(0,0,0,0.3)!important}
+body.dark .product-card-h .product-img{background:rgba(255,255,255,0.04)!important;border-radius:10px!important}
 body.dark .product-card-h:hover .product-img{filter:brightness(1.1)!important}
 body.dark .product-card-h .product-name{font-size:16px!important;font-weight:bold!important;color:#fff!important}
-body.dark .product-card-h .product-sku,body.dark .product-card-h .product-sn,body.dark .product-card-h .product-category{font-size:12px!important;font-weight:lighter!important;color:#bbb!important}
+body.dark .product-card-h .product-sku,body.dark .product-card-h .product-sn,body.dark .product-card-h .product-category{font-size:12px!important;font-weight:lighter!important;color:rgba(255,255,255,0.5)!important}
 body.dark .product-card-h .cat-tag{font-size:10px!important}
-body.dark .product-card-h::before{background:linear-gradient(90deg,transparent,rgba(100,149,237,0.5),rgba(200,210,255,0.7),rgba(100,149,237,0.5),transparent)!important}
-body.dark .product-card-h::after{background:linear-gradient(90deg,transparent,rgba(100,149,237,0.25),rgba(200,210,255,0.35),rgba(100,149,237,0.25),transparent)!important;filter:blur(12px)!important}
+body.dark .product-card-h::before{background:linear-gradient(90deg,transparent,rgba(160,140,255,0.3),rgba(200,180,255,0.5),rgba(160,140,255,0.3),transparent)!important}
+body.dark .product-card-h::after{background:linear-gradient(90deg,transparent,rgba(160,140,255,0.15),rgba(200,180,255,0.25),rgba(160,140,255,0.15),transparent)!important;filter:blur(12px)!important}
 body.dark .product-card-h:hover{transform:scale(0.98)!important}
-body.dark .card-actions{background:rgba(255,255,255,0.06)!important;flex-direction:column}
+body.dark .card-actions{background:rgba(255,255,255,0.04)!important;flex-direction:column}
 body.dark .card-actions button{color:#ccc!important;border-color:rgba(255,255,255,0.15)!important}
-body.dark .card-actions .btn-success{background:rgba(255,255,255,0.1)!important;color:#fff!important;border-color:transparent!important}
-body.dark .card-actions .btn-danger{background:rgba(255,255,255,0.08)!important;color:#ccc!important;border-color:transparent!important}
-body.dark .product-card-h .status-row .status-chip{background:rgba(255,255,255,0.1)!important;color:#ccc!important;font-size:10px!important}
+body.dark .card-actions .btn-success{background:rgba(255,255,255,0.08)!important;color:#fff!important;border-color:transparent!important}
+body.dark .card-actions .btn-danger{background:rgba(255,255,255,0.06)!important;color:#ccc!important;border-color:transparent!important}
+body.dark .product-card-h .status-row .status-chip{background:rgba(255,255,255,0.08)!important;color:#ccc!important;font-size:10px!important}
 body.dark .agent-input-wrap{background:rgba(30,30,30,0.65)!important;border-color:rgba(255,255,255,0.1)!important;box-shadow:0 4px 24px rgba(0,0,0,0.4)!important}
 body.dark .agent-input-wrap:focus-within{box-shadow:0 6px 32px rgba(229,57,53,0.15)!important}
 body.dark .agent-input-wrap input{color:#eee!important}
 
-body.dark .pagination{background:rgba(30,30,30,0.75)!important;border-color:rgba(255,255,255,0.08)!important;box-shadow:0 2px 12px rgba(0,0,0,0.3)!important}
-body.dark .pagination button{background:rgba(255,255,255,0.1)!important;color:#ccc!important}
-body.dark .pagination select{background:rgba(30,30,30,0.9)!important;color:#ccc!important;border-color:rgba(255,255,255,0.1)!important}
+body.dark .pagination{background:rgba(255,255,255,0.06)!important;border:1px solid rgba(255,255,255,0.08)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;box-shadow:0 2px 16px rgba(0,0,0,0.3)!important}
+body.dark .pagination button{background:rgba(255,255,255,0.06)!important;color:#ccc!important;border:none!important}
+body.dark .pagination select{background:rgba(255,255,255,0.06)!important;color:#ccc!important;border:1px solid rgba(255,255,255,0.08)!important}
 body.dark .modal-content{background:rgba(30,30,30,0.95)!important;color:#eee!important;border-color:rgba(255,255,255,0.1)!important}
 body.dark .modal-content h3{color:#fff!important}
 body.dark .modal-content label{color:#bbb!important}
@@ -304,38 +305,35 @@ body.dark .page{background:transparent!important}
 .empty .icon{font-size:36px;margin-bottom:6px}
 
 /* User Settings Panel */
-.user-panel-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.35);z-index:9998;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.user-panel-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.2);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:9998;opacity:0;pointer-events:none;transition:opacity 0.3s}
 .user-panel-overlay.show{opacity:1;pointer-events:auto}
-.user-panel{position:fixed;top:0;left:0;bottom:0;width:min(320px,80vw);background:rgba(255,255,255,0.95);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);z-index:9999;transform:translateX(-100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;overflow:hidden;border-right:1px solid rgba(229,57,53,0.08)}
+.user-panel{position:fixed;top:0;left:0;bottom:0;width:min(320px,80vw);background:rgba(255,255,255,0.35);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);z-index:9999;transform:translateX(-100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;overflow:hidden;border-right:1px solid rgba(255,255,255,0.15)}
 .user-panel.show{transform:translateX(0)}
-.user-panel-header{padding:20px 20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;border-bottom:1px solid rgba(229,57,53,0.06);position:relative}
-.user-panel-close{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(229,57,53,0.06);color:#999;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
-.user-panel-close:hover{background:rgba(229,57,53,0.12);color:#e53935}
+.user-panel-header{padding:20px 20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.12);position:relative}
+.user-panel-close{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(255,255,255,0.15);color:#666;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.user-panel-close:hover{background:rgba(255,255,255,0.3);color:#e53935}
 .user-panel-avatar{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;background:linear-gradient(135deg,#e53935,#ff6f61);position:relative;overflow:hidden;cursor:pointer;box-shadow:0 4px 16px rgba(229,57,53,0.25)}
 .user-panel-avatar:hover::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.3);border-radius:50%}
 .user-panel-avatar:hover .avatar-edit-hint{opacity:1}
 .avatar-edit-hint{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:9px;color:#fff;opacity:0;transition:opacity 0.2s;padding:2px 0;background:rgba(0,0,0,0.3)}
 .user-panel-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;position:absolute;top:0;left:0}
 .user-panel-nick{font-size:16px;font-weight:600;color:#333;display:flex;align-items:center;gap:6px}
-.user-panel-nick .nick-edit{width:20px;height:20px;border-radius:50%;border:none;background:rgba(229,57,53,0.06);color:#e53935;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
-.user-panel-nick .nick-edit:hover{background:rgba(229,57,53,0.12)}
-.user-panel-id{font-size:12px;color:#bbb}
+.user-panel-nick .nick-edit{width:20px;height:20px;border-radius:50%;border:none;background:rgba(0,0,0,0.05);color:#e53935;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.user-panel-nick .nick-edit:hover{background:rgba(0,0,0,0.1)}
+.user-panel-id{font-size:12px;color:rgba(0,0,0,0.4)}
 .user-panel-menu{flex:1;overflow-y:auto;padding:8px 0}
 .user-panel-section{padding:4px 16px;font-size:11px;color:#bbb;font-weight:500;letter-spacing:0.5px;margin-top:8px}
-.user-panel-item{display:flex;align-items:center;gap:12px;padding:12px 20px;cursor:pointer;transition:background 0.2s;color:#333;font-size:14px}
+.user-panel-item{display:flex;align-items:center;gap:8px;padding:12px 20px;cursor:pointer;transition:background 0.2s;color:#333;font-size:14px}
 .user-panel-item:hover{background:rgba(229,57,53,0.04)}
 .user-panel-item:active{background:rgba(229,57,53,0.08)}
-.user-panel-item .item-icon{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.user-panel-item .item-icon.red{background:rgba(229,57,53,0.08);color:#e53935}
-.user-panel-item .item-icon.orange{background:rgba(239,108,0,0.08);color:#ef6c00}
-.user-panel-item .item-icon.green{background:rgba(67,160,71,0.08);color:#43a047}
-.user-panel-item .item-icon.blue{background:rgba(0,157,230,0.08);color:#009de6}
-.user-panel-item .item-icon.gray{background:rgba(100,100,100,0.08);color:#666}
 .user-panel-item .item-text{flex:1}
-.user-panel-item .item-arrow{color:#ccc;font-size:12px}
+.user-panel-item .item-arrow{color:rgba(0,0,0,0.2);font-size:12px}
 .user-panel-item.danger{color:#e53935}
-.user-panel-item.danger .item-icon{background:rgba(229,57,53,0.08);color:#e53935}
-.user-panel-divider{height:1px;background:rgba(229,57,53,0.06);margin:4px 16px}
+.user-panel-divider{height:1px;background:rgba(255,255,255,0.12);margin:4px 16px}
+.user-panel-section{color:rgba(0,0,0,0.35);font-size:11px;font-weight:500;letter-spacing:0.5px;margin-top:8px;padding:4px 16px}
+.user-panel-item{display:flex;align-items:center;gap:8px;padding:12px 20px;cursor:pointer;transition:background 0.2s;color:#333;font-size:14px}
+.user-panel-item:hover{background:rgba(255,255,255,0.15)}
+.user-panel-item:active{background:rgba(255,255,255,0.25)}
 .nick-edit-modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:10000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.4)}
 .nick-edit-modal.show{display:flex}
 .nick-edit-card{background:rgba(255,255,255,0.96);backdrop-filter:blur(20px);border-radius:16px;padding:20px;width:min(340px,85vw);border:1px solid rgba(229,57,53,0.08)}
@@ -343,18 +341,19 @@ body.dark .page{background:transparent!important}
 .nick-edit-card input{width:100%;padding:10px 12px;border:1px solid rgba(229,57,53,0.15);border-radius:10px;font-size:14px;outline:none;transition:border 0.2s;background:rgba(255,255,255,0.6);color:#333}
 .nick-edit-card input:focus{border-color:#e53935}
 .nick-edit-card .btn-row{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}
-body.dark .user-panel{background:rgba(25,25,30,0.96)!important;border-right-color:rgba(255,255,255,0.06)!important}
-body.dark .user-panel-header{border-bottom-color:rgba(255,255,255,0.06)!important}
+body.dark .user-panel{background:rgba(30,30,35,0.35)!important;border-right-color:rgba(255,255,255,0.08)!important;backdrop-filter:blur(32px)!important;-webkit-backdrop-filter:blur(32px)!important}
+body.dark .user-panel-header{border-bottom-color:rgba(255,255,255,0.08)!important}
 body.dark .user-panel-close{background:rgba(255,255,255,0.08)!important;color:#888!important}
 body.dark .user-panel-close:hover{background:rgba(255,255,255,0.15)!important;color:#e53935!important}
 body.dark .user-panel-nick{color:#eee!important}
 body.dark .user-panel-id{color:#666!important}
 body.dark .user-panel-item{color:#ddd!important}
-body.dark .user-panel-item:hover{background:rgba(255,255,255,0.04)!important}
+body.dark .user-panel-item:hover{background:rgba(255,255,255,0.06)!important}
+body.dark .user-panel-item:active{background:rgba(255,255,255,0.1)!important}
 body.dark .user-panel-item .item-arrow{color:#555!important}
 body.dark .user-panel-divider{background:rgba(255,255,255,0.06)!important}
-body.dark .user-panel-section{color:#666!important}
-body.dark .nick-edit-card{background:rgba(30,30,35,0.96)!important;border-color:rgba(255,255,255,0.08)!important}
+body.dark .user-panel-section{color:rgba(255,255,255,0.3)!important}
+body.dark .nick-edit-card{background:rgba(30,30,35,0.6)!important;border-color:rgba(255,255,255,0.08)!important;backdrop-filter:blur(28px)!important;-webkit-backdrop-filter:blur(28px)!important}
 body.dark .nick-edit-card h3{color:#fff!important}
 body.dark .nick-edit-card input{background:rgba(255,255,255,0.06)!important;color:#eee!important;border-color:rgba(255,255,255,0.12)!important}
 body.panel-open .agent-bar{left:calc(min(320px,80vw) + 12px)}
@@ -614,29 +613,24 @@ body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0
     <div class="user-panel-menu">
       <div class="user-panel-section">功能</div>
       <div class="user-panel-item" onclick="panelNav('accounts')">
-        <span class="item-icon red">&#128100;</span>
         <span class="item-text">账号管理</span>
         <span class="item-arrow">&#8250;</span>
       </div>
       <div class="user-panel-item" onclick="panelNav('logs')">
-        <span class="item-icon orange">&#128196;</span>
         <span class="item-text">操作日志</span>
         <span class="item-arrow">&#8250;</span>
       </div>
       <div class="user-panel-item" onclick="panelNav('settings')">
-        <span class="item-icon gray">&#9881;</span>
         <span class="item-text">设置</span>
         <span class="item-arrow">&#8250;</span>
       </div>
       <div class="user-panel-divider"></div>
       <div class="user-panel-section">账号</div>
       <div class="user-panel-item" onclick="switchAccount()">
-        <span class="item-icon blue">&#128260;</span>
         <span class="item-text">切换账号</span>
         <span class="item-arrow">&#8250;</span>
       </div>
       <div class="user-panel-item danger" onclick="logoutUser()">
-        <span class="item-icon red">&#9211;</span>
         <span class="item-text">退出登录</span>
         <span class="item-arrow">&#8250;</span>
       </div>
