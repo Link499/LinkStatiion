@@ -62,6 +62,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 .login-input:focus{border-color:rgba(255,255,255,0.4)}
 .login-submit{width:100%;padding:14px;border:none;border-radius:12px;background:#e53935;color:#fff;font-size:16px;font-weight:600;cursor:pointer;transition:background 0.3s,transform 0.2s;margin-top:8px}
 .login-submit:hover{background:#c62828;transform:scale(0.98)}
+.switch-login-page{display:none;position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:center;justify-content:center;flex-direction:column}
+.switch-login-page.show{display:flex}
+.switch-login-card{position:relative;width:min(420px,88vw);aspect-ratio:4/3;border-radius:24px;background:rgba(255,255,255,0.1);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 36px;overflow:hidden}
+.switch-login-close{position:absolute;top:12px;right:16px;background:none;border:none;color:rgba(255,255,255,0.6);font-size:24px;cursor:pointer;z-index:2;transition:color 0.2s}
+.switch-login-close:hover{color:#fff}
 .three-body{--uib-size:35px;--uib-speed:0.8s;--uib-color:#5D3FD3;position:relative;display:inline-block;height:var(--uib-size);width:var(--uib-size);animation:spin78236 calc(var(--uib-speed)*2.5) infinite linear}
 .three-body__dot{position:absolute;height:100%;width:30%}
 .three-body__dot:after{content:'';position:absolute;height:0%;width:100%;padding-bottom:100%;background-color:var(--uib-color);border-radius:50%}
@@ -644,6 +649,27 @@ body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0
     </div>
   </div>
 
+  <!-- 切换账号登录卡片 -->
+  <div class="switch-login-page" id="switch-login-page">
+    <div class="switch-login-card">
+      <div class="login-glow"></div>
+      <button class="switch-login-close" onclick="document.getElementById('switch-login-page').classList.remove('show')">&times;</button>
+      <h2 class="login-title">切换账号</h2>
+      <div class="login-form">
+        <div class="login-field">
+          <label>账号</label>
+          <input type="text" id="switch-login-user" placeholder="请输入新账号" class="login-input">
+        </div>
+        <div class="login-field">
+          <label>密码</label>
+          <input type="password" id="switch-login-pass" placeholder="请输入密码" class="login-input">
+        </div>
+        <div id="switch-login-err" style="display:none;color:#e53935;font-size:12px;text-align:center;margin-top:8px">请输入账号和密码</div>
+        <button class="login-submit" onclick="doSwitchLogin()">登 录</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 昵称修改弹窗 -->
   <div class="nick-edit-modal" id="nickEditModal">
     <div class="nick-edit-card">
@@ -986,19 +1012,124 @@ function panelNav(name){
 }
 function switchAccount(){
   closeUserPanel();
-  showToast('切换账号功能开发中...');
+  // Show the login card directly on top of the operation interface
+  var switchLogin=document.getElementById('switch-login-page');
+  if(!switchLogin)return;
+  // Reset form fields
+  var su=document.getElementById('switch-login-user');if(su)su.value='';
+  var sp=document.getElementById('switch-login-pass');if(sp)sp.value='';
+  var se=document.getElementById('switch-login-err');if(se)se.style.display='none';
+  switchLogin.classList.add('show');
+}
+function doSwitchLogin(){
+  var u=document.getElementById('switch-login-user').value;
+  var p=document.getElementById('switch-login-pass').value;
+  if(!u||!p){document.getElementById('switch-login-err').style.display='block';return;}
+  
+  // Update current user
+  currentUser.id=u;
+  currentUser.nick=u;
+  currentUser.avatar='';
+  
+  // Hide switch login card
+  document.getElementById('switch-login-page').classList.remove('show');
+  
+  // Hide app first
+  var app=document.getElementById('app');
+  if(app)app.classList.remove('show');
+  
+  // Reset animation elements to initial visible state
+  ['wave1','wave2','wave3','shrink-mask','line-expand','reveal-top','reveal-bottom'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.style.display='';el.classList.remove('active');}
+  });
+  
+  // Show loading overlay
+  var lo=document.getElementById('loading-overlay');
+  if(lo)lo.classList.add('show');
+  
+  // Replay the full entry animation
+  setTimeout(function(){
+    var cx=window.innerWidth/2;var cy=window.innerHeight/2;
+    ['wave1','wave2','wave3'].forEach(function(id,i){
+      var el=document.getElementById(id);
+      el.style.left=cx-100+'px';el.style.top=cy-100+'px';
+      setTimeout(function(){el.classList.add('active');},i*150);
+    });
+    setTimeout(function(){
+      document.getElementById('shrink-mask').classList.add('active');
+    },600);
+    setTimeout(function(){
+      document.getElementById('line-expand').classList.add('active');
+    },1100);
+    setTimeout(function(){
+      document.getElementById('reveal-top').classList.add('active');
+      document.getElementById('reveal-bottom').classList.add('active');
+      document.getElementById('app').classList.add('show');
+    },1500);
+    setTimeout(function(){
+      if(lo)lo.classList.remove('show');
+      ['wave1','wave2','wave3','shrink-mask','line-expand','reveal-top','reveal-bottom'].forEach(function(id){
+        var el=document.getElementById(id);if(el){el.classList.remove('active');el.style.display='none';}
+      });
+      updateAvatarDisplay();
+    },2500);
+  },300);
+}
+function resetAnimationElements(){
+  // Reset all animation elements to initial state
+  ['wave1','wave2','wave3'].forEach(function(id){
+    var el=document.getElementById(id);if(el){el.classList.remove('active');el.style.display='';}
+  });
+  ['shrink-mask','line-expand','reveal-top','reveal-bottom'].forEach(function(id){
+    var el=document.getElementById(id);if(el){el.classList.remove('active');el.style.display='';}
+  });
 }
 function logoutUser(){
   closeUserPanel();
   showModal('退出登录','确定要退出当前账号吗？',function(){
+    // Hide app
     var app=document.getElementById('app');
     if(app)app.classList.remove('show');
+    
+    // Reset and show splash page
     var splash=document.getElementById('splash');
-    var loginPage=document.getElementById('login-page');
-    if(splash){splash.style.display='';splash.classList.remove('hide');}
-    if(loginPage){loginPage.style.display='';loginPage.classList.add('show');}
+    var title=document.getElementById('splash-title');
+    var btn=document.getElementById('skip-btn');
+    var dialog=document.querySelector('.splash-dialog');
+    
+    if(splash){
+      splash.style.display='';
+      splash.classList.remove('hide');
+      splash.style.opacity='';
+    }
+    // Reset title position
+    if(title){title.style.transition='none';title.style.transform='';title.style.opacity='';}
+    // Reset button position
+    if(btn){btn.style.transition='none';btn.style.transform='';btn.style.opacity='';btn.style.pointerEvents='';}
+    // Reset dialog
+    if(dialog){dialog.style.transition='none';dialog.style.transform='';dialog.style.opacity='';}
+    
+    // Force reflow then clear transition:none so startAnimation can set transitions later
+    if(splash)splash.offsetHeight;
+    if(title)title.style.transition='';
+    if(btn)btn.style.transition='';
+    if(dialog)dialog.style.transition='';
+    
+    // Reset current user
     currentUser={id:'user_001',nick:'用户',avatar:''};
     updateAvatarDisplay();
+    
+    // Hide login page if visible
+    var loginPage=document.getElementById('login-page');
+    if(loginPage)loginPage.classList.remove('show');
+    // Clear login form fields
+    var lu=document.getElementById('login-user');if(lu)lu.value='';
+    var lp=document.getElementById('login-pass');if(lp)lp.value='';
+    var le=document.getElementById('login-err');if(le)le.style.display='none';
+    
+    // Reset animation elements
+    resetAnimationElements();
   });
 }
 function updateAvatarDisplay(){
@@ -1351,5 +1482,7 @@ function init(){
 
 init();
 </script>
+</body>
+</html>
 </body>
 </html>
