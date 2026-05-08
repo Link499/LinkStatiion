@@ -249,14 +249,19 @@ body.dark .toast{background:rgba(30,30,30,0.95)!important;color:#eee!important}
 body.dark .page{background:transparent!important}
 
 /* Agent */
-.agent-bar{position:fixed;bottom:56px;left:12px;right:12px;z-index:90;padding-bottom:env(safe-area-inset-bottom,4px)}
+.agent-bar{position:fixed;bottom:56px;left:12px;right:12px;z-index:999999;padding-bottom:env(safe-area-inset-bottom,4px)}
+.agent-greeting{font-size:13px;color:rgba(255,255,255,0.85);text-align:center;margin-bottom:6px;animation:greetFade 0.6s ease;pointer-events:none}
+.agent-greeting span{background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:4px 14px;border-radius:12px;display:inline-block}
+@keyframes greetFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+body:not(.dark) .agent-greeting{color:rgba(0,0,0,0.6)}
+body:not(.dark) .agent-greeting span{background:rgba(229,57,53,0.08)}
 .agent-input-wrap{display:flex;align-items:center;background:rgba(255,255,255,0.45);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:24px;box-shadow:0 2px 16px rgba(229,57,53,0.08);padding:4px 6px 4px 14px;height:44px;border:1px solid rgba(229,57,53,0.1)}
 .agent-input-wrap input{flex:1;border:none;outline:none;font-size:14px;background:transparent;color:#333}
 .agent-input-wrap input::placeholder{color:rgba(153,153,153,0.6)}
 .agent-btn{width:32px;height:32px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;flex-shrink:0;margin-left:4px;transition:all 0.2s}
 .agent-btn:active{transform:scale(0.9)}
 .agent-btn-plus{background:rgba(229,57,53,0.06);color:#e53935;font-size:20px}
-.agent-btn-voice{background:rgba(229,57,53,0.06);color:#e53935}
+.agent-btn-upload{background:rgba(229,57,53,0.06);color:#e53935;font-size:18px;font-weight:300;line-height:1}
 .agent-btn-send{background:#e53935;color:#fff}
 .agent-panel{position:fixed;bottom:110px;left:12px;right:12px;background:rgba(255,255,255,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:16px 16px 24px 24px;box-shadow:0 4px 20px rgba(229,57,53,0.1);z-index:95;max-height:50vh;display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(229,57,53,0.06)}
 .agent-panel.show{display:flex}
@@ -349,7 +354,7 @@ body.dark .page{background:transparent!important}
 @keyframes ml-rotation{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 @keyframes ml-roundness{0%{filter:contrast(15)}20%{filter:contrast(3)}40%{filter:contrast(3)}60%{filter:contrast(15)}100%{filter:contrast(15)}}
 @keyframes ml-colorize{0%{filter:hue-rotate(0deg)}20%{filter:hue-rotate(-30deg)}40%{filter:hue-rotate(-60deg)}60%{filter:hue-rotate(-90deg)}80%{filter:hue-rotate(-45deg)}100%{filter:hue-rotate(0deg)}}
-.splash-dialog{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:4px 6px 4px 10px;border:1px solid rgba(255,255,255,0.15);width:min(360px,80vw);position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:3}
+.splash-dialog{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:4px 6px 4px 10px;border:1px solid rgba(255,255,255,0.15);width:min(360px,80vw);position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:3}
 .splash-dialog input{flex:1;border:none;outline:none;font-size:14px;background:transparent;color:rgba(255,255,255,0.8)}
 .splash-dialog input::placeholder{color:rgba(255,255,255,0.3)}
 .splash-send-btn{width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);font-size:14px;cursor:pointer;flex-shrink:0;transition:all 0.2s}
@@ -369,15 +374,11 @@ body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0
 <div id="stars"></div><div id="stars2"></div><div id="stars3"></div>
   <div class="splash-title" id="splash-title">Work Effently</div>
   <button class="skip-btn" id="skip-btn" onclick="startAnimation()">Log In<span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></button>
+  <div class="agent-greeting"><span>Hi, I am Eve</span></div>
   <div class="splash-dialog">
-    <div class="splash-loader-wrap">
-      <div class="morph-loader" style="transform:scale(0.3);transform-origin:top left">
-        <div class="morph-blob" style="mask:url(#clip-splash);-webkit-mask:url(#clip-splash)"></div>
-        <svg style="position:absolute;top:0;left:0;width:100px;height:100px;pointer-events:none;overflow:visible"><g id="clip-splash"><polygon points="25,35 50,15 75,35 75,65 50,85 25,65"/><polygon points="50,10 85,40 75,75 25,75 15,40"/><polygon points="30,20 70,20 85,50 70,80 30,80 15,50"/><polygon points="35,15 80,35 70,75 40,85 15,50"/><polygon points="20,40 55,10 85,35 75,70 40,85 10,55"/><polygon points="45,15 80,30 85,60 60,85 25,65"/><polygon points="30,25 70,20 85,50 65,80 35,80 15,50"/></g></svg>
-      </div>
-    </div>
     <input type="text" placeholder="输入指令...">
-    <button class="splash-send-btn">&#10148;</button>
+    <button class="agent-btn agent-btn-upload" onclick="document.getElementById('splash-file-input').click()">+</button>
+    <input type="file" id="splash-file-input" style="display:none">
   </div>
 </div>
 <div class="wave" id="wave1" style="width:200px;height:200px;top:50%;left:50%;margin-top:-100px;margin-left:-100px"></div>
@@ -530,15 +531,11 @@ body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0
 
   <!-- Agent对话框 -->
   <div class="agent-bar" id="agent-bar">
+    <div class="agent-greeting" id="agent-greeting"></div>
     <div class="agent-input-wrap">
-      <div class="agent-loader-wrap" onclick="showToast('上传附件')">
-        <div class="morph-loader" style="transform:scale(0.26);transform-origin:top left">
-          <div class="morph-blob" style="mask:url(#clip-agent);-webkit-mask:url(#clip-agent)"></div>
-          <svg style="position:absolute;top:0;left:0;width:100px;height:100px;pointer-events:none;overflow:visible"><g id="clip-agent"><polygon points="25,35 50,15 75,35 75,65 50,85 25,65"/><polygon points="50,10 85,40 75,75 25,75 15,40"/><polygon points="30,20 70,20 85,50 70,80 30,80 15,50"/><polygon points="35,15 80,35 70,75 40,85 15,50"/><polygon points="20,40 55,10 85,35 75,70 40,85 10,55"/><polygon points="45,15 80,30 85,60 60,85 25,65"/><polygon points="30,25 70,20 85,50 65,80 35,80 15,50"/></g></svg>
-        </div>
-      </div>
-      <input type="text" id="agent-input" placeholder="输入指令，如：上架所有手机" onkeydown="if(event.key==='Enter')sendAgentMsg()">
-      <button class="agent-btn agent-btn-voice" onclick="showToast('语音输入')">&#127908;</button>
+      <input type="text" id="agent-input" placeholder="输入指令..." onkeydown="if(event.key==='Enter')sendAgentMsg()">
+      <button class="agent-btn agent-btn-upload" onclick="document.getElementById('agent-file-input').click()" title="上传附件">+</button>
+      <input type="file" id="agent-file-input" style="display:none">
       <button class="agent-btn agent-btn-send" onclick="sendAgentMsg()">&#10148;</button>
     </div>
   </div>
@@ -888,6 +885,7 @@ function init(){
   accounts=[{id:1,platform:'jd',username:'jd_shop_001',remark:'主账号',isActive:true},{id:2,platform:'meituan',username:'mt_shop_001',remark:'',isActive:true}];
   logs=[{id:1,action:'批量上架',productId:'51098QCK',quantity:30,platforms:['jd','meituan'],status:'success',time:fmtTime(new Date(Date.now()-3600000))},{id:2,action:'下架产品',productId:'51098UJQ',quantity:0,platforms:['douyin'],status:'success',time:fmtTime(new Date(Date.now()-7200000))}];
   renderSidebar();renderProducts();renderAccounts();renderLogs();updateStats();
+  var greetEl=document.getElementById('agent-greeting');if(greetEl)greetEl.innerHTML='<span>你好，我是Eve</span>';
 }
 /* ========== Aurora Background (WebGL2) ========== */
 (function(){
