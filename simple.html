@@ -355,9 +355,13 @@ body:not(.dark) .agent-greeting span{background:rgba(229,57,53,0.08)}
 @keyframes ml-rotation{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 @keyframes ml-roundness{0%{filter:contrast(15)}20%{filter:contrast(3)}40%{filter:contrast(3)}60%{filter:contrast(15)}100%{filter:contrast(15)}}
 @keyframes ml-colorize{0%{filter:hue-rotate(0deg)}20%{filter:hue-rotate(-30deg)}40%{filter:hue-rotate(-60deg)}60%{filter:hue-rotate(-90deg)}80%{filter:hue-rotate(-45deg)}100%{filter:hue-rotate(0deg)}}
-.splash-dialog{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:4px 6px 4px 10px;border:1px solid rgba(255,255,255,0.15);width:min(360px,80vw);position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:3}
-.splash-dialog input{flex:1;border:none;outline:none;font-size:14px;background:transparent;color:rgba(255,255,255,0.8)}
-.splash-dialog input::placeholder{color:rgba(255,255,255,0.3)}
+.splash-dialog{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.18);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:28px;padding:5px 5px 5px 16px;border:1px solid rgba(255,255,255,0.35);width:min(340px,78vw);margin-top:24px;z-index:3}
+.splash-dialog input{flex:1;border:none;outline:none;font-size:14px;background:transparent;color:rgba(255,255,255,0.9);min-width:0}
+.splash-dialog input::placeholder{color:rgba(255,255,255,0.4)}
+.splash-enter-btn{width:36px;height:36px;border-radius:50%;border:none;background:#e53935;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s;box-shadow:0 2px 8px rgba(229,57,53,0.4)}
+.splash-enter-btn:hover{transform:scale(1.08);box-shadow:0 4px 14px rgba(229,57,53,0.5)}
+.splash-enter-btn:active{transform:scale(0.95)}
+.splash-enter-btn svg{margin-left:-1px;margin-top:1px}
 .splash-send-btn{width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);font-size:14px;cursor:pointer;flex-shrink:0;transition:all 0.2s}
 .splash-send-btn:hover{background:rgba(255,255,255,0.2)}
 .splash-send-btn:active{transform:scale(0.9)}
@@ -374,10 +378,11 @@ body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0
 <canvas id="particles-canvas"></canvas>
   <div class="splash-title" id="splash-title">Work Effently</div>
   <button class="skip-btn" id="skip-btn" onclick="startAnimation()">Log In<span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></button>
-  <div class="agent-greeting"><span>Hi, I am Eve</span></div>
   <div class="splash-dialog">
     <input type="text" placeholder="输入指令...">
-    <button class="agent-btn agent-btn-upload" onclick="document.getElementById('splash-file-input').click()">+</button>
+    <button class="splash-enter-btn" onclick="document.getElementById('splash-file-input').click()">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22L11 13L2 9L22 2Z"></path></svg>
+    </button>
     <input type="file" id="splash-file-input" style="display:none">
   </div>
 </div>
