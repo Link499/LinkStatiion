@@ -773,6 +773,8 @@ function doLogin(){
       document.getElementById('reveal-top').classList.add('active');
       document.getElementById('reveal-bottom').classList.add('active');
       document.getElementById('app').classList.add('show');
+      // Show blinds background
+      var bc=document.getElementById('blinds-canvas');if(bc)bc.classList.add('visible');
     },1500);
     // 清理所有动画元素+隐藏加载
     setTimeout(function(){
@@ -1055,6 +1057,8 @@ function doSwitchLogin(){
       document.getElementById('reveal-top').classList.add('active');
       document.getElementById('reveal-bottom').classList.add('active');
       document.getElementById('app').classList.add('show');
+      var bc=document.getElementById('blinds-canvas');
+      if(bc&&document.body.classList.contains('dark'))bc.classList.add('visible');
     },1500);
     setTimeout(function(){
       if(lo)lo.classList.remove('show');
