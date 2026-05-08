@@ -1575,62 +1575,38 @@ void main(){
   var gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:true});
   if(!gl)return;
 
-  // --- Create text texture from SVG ---
+  // --- Create text texture from Canvas 2D ---
   var TEXT='Work Effently';
   var texW=0,texH=0,texData=null;
 
   function createTextTexture(){
-    var svgNS='http://www.w3.org/2000/svg';
-    var tmpSvg=document.createElementNS(svgNS,'svg');
-    tmpSvg.setAttribute('xmlns',svgNS);
-    tmpSvg.setAttribute('width','1024');
-    tmpSvg.setAttribute('height','200');
-    tmpSvg.style.position='absolute';
-    tmpSvg.style.left='-9999px';
-    var rect=document.createElementNS(svgNS,'rect');
-    rect.setAttribute('width','1024');
-    rect.setAttribute('height','200');
-    rect.setAttribute('fill','black');
-    tmpSvg.appendChild(rect);
-    var txt=document.createElementNS(svgNS,'text');
-    txt.setAttribute('x','512');
-    txt.setAttribute('y','128');
-    txt.setAttribute('text-anchor','middle');
-    txt.setAttribute('font-size','96');
-    txt.setAttribute('font-weight','700');
-    txt.setAttribute('font-family','system-ui,-apple-system,sans-serif');
-    txt.setAttribute('fill','white');
-    txt.textContent=TEXT;
-    tmpSvg.appendChild(txt);
-    document.body.appendChild(tmpSvg);
-
-    var svgData=new XMLSerializer().serializeToString(tmpSvg);
-    document.body.removeChild(tmpSvg);
-    var svgBlob=new Blob([svgData],{type:'image/svg+xml;charset=utf-8'});
-    var url=URL.createObjectURL(svgBlob);
-    var img=new Image();
-    img.onload=function(){
-      var w=img.width,h=img.height;
-      texW=w;texH=h;
-      var c=document.createElement('canvas');
-      c.width=w;c.height=h;
-      var ctx=c.getContext('2d');
-      ctx.drawImage(img,0,0);
-      var id=ctx.getImageData(0,0,w,h);
-      texData=new Uint8Array(w*h*4);
-      for(var i=0;i<w*h;i++){
-        var r=id.data[i*4],g=id.data[i*4+1],b=id.data[i*4+2],a=id.data[i*4+3];
-        var gray=0.299*r+0.587*g+0.114*b;
-        var alpha=a/255;
-        texData[i*4]=gray;
-        texData[i*4+1]=gray;
-        texData[i*4+2]=gray;
-        texData[i*4+3]=Math.round(a);
-      }
-      URL.revokeObjectURL(url);
-      setupGL();
-    };
-    img.src=url;
+    var w=1024,h=200;
+    texW=w;texH=h;
+    var c=document.createElement('canvas');
+    c.width=w;c.height=h;
+    var ctx=c.getContext('2d');
+    // Black background
+    ctx.fillStyle='#000';
+    ctx.fillRect(0,0,w,h);
+    // White text
+    ctx.fillStyle='#fff';
+    ctx.font='700 96px system-ui,-apple-system,sans-serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(TEXT,w/2,h/2);
+    // Extract pixel data
+    var id=ctx.getImageData(0,0,w,h);
+    texData=new Uint8Array(w*h*4);
+    for(var i=0;i<w*h;i++){
+      var r=id.data[i*4],g=id.data[i*4+1],b=id.data[i*4+2],a=id.data[i*4+3];
+      var gray=0.299*r+0.587*g+0.114*b;
+      var isText=gray>30?1:0;
+      texData[i*4]=gray;
+      texData[i*4+1]=gray;
+      texData[i*4+2]=gray;
+      texData[i*4+3]=isText*255;
+    }
+    setupGL();
   }
 
   var program,uniforms={};
