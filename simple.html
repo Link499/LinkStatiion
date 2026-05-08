@@ -14,10 +14,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 
 .splash-title{font-size:72px;font-weight:900;color:#fff;letter-spacing:8px;font-family:'PingFang SC','Microsoft YaHei',sans-serif;position:relative;z-index:2}
 .splash-sub{color:rgba(255,255,255,0.6);font-size:13px;margin-top:8px;letter-spacing:3px;z-index:2}
-.login-btn{width:130px;height:40px;display:flex;align-items:center;justify-content:center;background-color:#a370f0;border:none;color:white;font-weight:600;gap:8px;cursor:pointer;box-shadow:5px 5px 10px rgba(0,0,0,0.103);position:relative;overflow:hidden;transition-duration:.3s;border-radius:8px;font-size:15px;z-index:2;margin-top:36px}
+.login-btn{width:130px;height:40px;display:flex;align-items:center;justify-content:center;background-color:#fff;border:1.5px solid rgba(0,0,0,0.15);color:#000;font-weight:700;gap:8px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,0.08);position:relative;overflow:hidden;transition-duration:.3s;border-radius:8px;font-size:15px;z-index:2;margin-top:36px}
 .login-btn .svgIcon{width:16px}
-.login-btn .svgIcon path{fill:white}
-.login-btn::before{width:130px;height:130px;position:absolute;content:"";background-color:white;border-radius:50%;left:-100%;top:0;transition-duration:.3s;mix-blend-mode:difference}
+.login-btn .svgIcon path{fill:#000}
+.login-btn::before{width:130px;height:130px;position:absolute;content:"";background-color:#000;border-radius:50%;left:-100%;top:0;transition-duration:.3s;mix-blend-mode:difference}
 .login-btn:hover::before{transition-duration:.3s;transform:translate(100%,-50%);border-radius:0}
 .login-btn:active{transform:translate(5px,5px);transition-duration:.3s}
 
@@ -427,7 +427,7 @@ body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0
 <div class="splash" id="splash">
 <canvas id="particles-canvas"></canvas>
   <div class="splash-title" id="splash-title">Work Effently</div>
-  <button class="login-btn" id="skip-btn" onclick="startAnimation()">Log In<svg class="svgIcon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="login-btn" id="skip-btn" onclick="startAnimation()">Log In<svg class="svgIcon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg></button>
   <div class="splash-dialog">
     <input type="text" placeholder="输入指令...">
     <button class="splash-enter-btn" onclick="document.getElementById('splash-file-input').click()">
