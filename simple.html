@@ -26,18 +26,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 .shrink-mask.active{animation:shrinkIn 0.7s cubic-bezier(0.4,0,0.2,1) forwards}
 @keyframes shrinkIn{0%{transform:scaleX(1);opacity:1}50%{transform:scaleX(0.02);opacity:1}100%{transform:scaleX(0);opacity:0}}
 
-/* 横线展开 */
-.line-expand{position:fixed;top:50%;left:0;right:0;height:2px;background:#e53935;z-index:9997;transform:scaleX(0);pointer-events:none}
-.line-expand.active{animation:lineGrow 0.4s ease-out forwards}
-@keyframes lineGrow{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+/* 毛玻璃横条展开 */
+.line-expand{position:fixed;top:0;bottom:0;left:50%;right:50%;background:rgba(255,255,255,0.55);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);z-index:9997;pointer-events:none;transition:none}
+.line-expand.active{animation:glassExpand 0.5s cubic-bezier(0.4,0,0.2,1) forwards}
+@keyframes glassExpand{0%{left:50%;right:50%}100%{left:0;right:0}}
 
-/* 上下展开遮罩 */
-.reveal-top,.reveal-bottom{position:fixed;left:0;right:0;height:50%;background:#fff;z-index:9996;pointer-events:none}
-.reveal-top{top:0;transform:translateY(0)}.reveal-bottom{bottom:0;transform:translateY(0)}
-.reveal-top.active{animation:revealUp 0.5s ease-out forwards}
-.reveal-bottom.active{animation:revealDown 0.5s ease-out forwards}
-@keyframes revealUp{0%{transform:translateY(0)}100%{transform:translateY(-100%)}}
-@keyframes revealDown{0%{transform:translateY(0)}100%{transform:translateY(100%)}}
+/* 上下红色羽化展开 */
+.reveal-top,.reveal-bottom{position:fixed;left:0;right:0;height:50%;z-index:9996;pointer-events:none}
+.reveal-top{top:0;background:linear-gradient(to bottom,rgba(229,57,53,0.25) 0%,rgba(229,57,53,0.08) 60%,transparent 100%)}
+.reveal-bottom{bottom:0;background:linear-gradient(to top,rgba(229,57,53,0.25) 0%,rgba(229,57,53,0.08) 60%,transparent 100%)}
+.reveal-top{transform:translateY(0)}.reveal-bottom{transform:translateY(0)}
+.reveal-top.active{animation:revealUp 0.6s ease-out forwards}
+.reveal-bottom.active{animation:revealDown 0.6s ease-out forwards}
+@keyframes revealUp{0%{transform:translateY(0)}100%{transform:translateY(-100%);opacity:0}}
+@keyframes revealDown{0%{transform:translateY(0)}100%{transform:translateY(100%);opacity:0}}
 
 /* ========== 主界面 ========== */
 .app{display:none;min-height:100vh}
