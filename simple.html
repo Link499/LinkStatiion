@@ -15,6 +15,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 #stars2{width:2px;height:2px;background:transparent;box-shadow:201px 411px #fff,850px 324px #fff,593px 780px #fff,469px 178px #fff,404px 641px #fff,660px 181px #fff,341px 962px #fff,130px 667px #fff,1630px 107px #fff,367px 734px #fff,343px 56px #fff,283px 1142px #fff,1062px 378px #fff,395px 467px #fff,1017px 891px #fff,137px 114px #fff,767px 403px #fff,543px 11px #fff,78px 181px #fff,189px 574px #fff,697px 551px #fff,439px 472px #fff,991px 677px #fff,364px 599px #fff,234px 382px #fff,221px 584px #fff,266px 499px #fff,69px 907px #fff,219px 125px #fff,659px 18px #fff;animation:animStar 100s linear infinite}
 #stars3{width:3px;height:3px;background:transparent;box-shadow:301px 611px #fff,950px 524px #fff,793px 1280px #fff,569px 678px #fff,504px 1141px #fff,760px 681px #fff,441px 1462px #fff,230px 1167px #fff,730px 607px #fff,467px 1234px #fff,443px 356px #fff,383px 842px #fff,1162px 678px #fff,495px 767px #fff,1117px 291px #fff,237px 514px #fff,867px 803px #fff,643px 411px #fff,278px 581px #fff,389px 974px #fff;animation:animStar 150s linear infinite}
 @keyframes animStar{from{transform:translateY(0)}to{transform:translateY(-2000px)}}
+.splash-logo{width:48px;height:48px;opacity:0.7;margin-bottom:8px;position:relative;z-index:2;filter:brightness(1.2)}
 .splash-title{font-size:72px;font-weight:900;color:#fff;letter-spacing:8px;font-family:'PingFang SC','Microsoft YaHei',sans-serif;position:relative;z-index:2}
 .splash-sub{color:rgba(255,255,255,0.6);font-size:13px;margin-top:8px;letter-spacing:3px;z-index:2}
 .skip-btn{background:#a370f0;color:white;font-family:inherit;padding:0.35em;padding-left:1.2em;font-size:17px;font-weight:500;border-radius:0.9em;border:none;letter-spacing:0.05em;display:flex;align-items:center;box-shadow:inset 0 0 1.6em -0.6em #714da6;overflow:hidden;position:relative;height:2.8em;padding-right:3.3em;cursor:pointer;z-index:2;margin-top:48px}
@@ -305,6 +306,7 @@ body.dark .page{background:transparent!important}
 <!-- 开场页 -->
 <div class="splash" id="splash">
 <div id="stars"></div><div id="stars2"></div><div id="stars3"></div>
+  <img src="/purple-logo.png" class="splash-logo" alt="O2O">
   <div class="splash-title" id="splash-title">O2O</div>
   <div class="splash-sub">库存助手</div>
   <button class="skip-btn" id="skip-btn" onclick="startAnimation()">Get Started<span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></button>
