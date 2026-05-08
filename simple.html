@@ -713,28 +713,53 @@ var qtyModalCode=null,qtyModalData={},batchModalData={},batchModalQuantity=0;
 var currentUser={id:'user_001',nick:'用户',avatar:''};
 
 /* ========== 开场动画 ========== */
+/* ========== 开场动画（修复版：保留 canvas 不隐藏） ========== */
 function startAnimation(){
   try{
-  var splash=document.getElementById('splash');
-  var title=document.getElementById('metallic-title');
-  var sub=document.querySelector('.splash-sub');
-  var btn=document.getElementById('skip-btn');
-  var dialog=document.querySelector('.splash-dialog');
-  
-  // 标题向上移
-  if(title){title.style.transition='transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';title.style.transform='translateX(-50%) translateY(-120px)';title.style.opacity='0';}
-  if(sub){sub.style.transition='transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';sub.style.transform='translateY(-120px)';sub.style.opacity='0';}
-  // 按钮向下移
-  if(btn){btn.style.transition='transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';btn.style.transform='translateY(120px)';btn.style.opacity='0';btn.style.pointerEvents='none';}
-  // 输入框跟随向下消失
-  if(dialog){dialog.style.transition='transform 0.5s cubic-bezier(0.4,0,0.2,1), opacity 0.4s';dialog.style.transform='translateY(80px) scale(0.95)';dialog.style.opacity='0';}
-  
-  // 显示登录卡片
-  setTimeout(function(){
-    var lp=document.getElementById('login-page');
-    if(lp){lp.classList.add('show');}
-  },400);
-  }catch(e){alert('Error:'+e.message);}
+    var splash = document.getElementById('splash');
+    var title = document.getElementById('metallic-title');
+    var sub = document.querySelector('.splash-sub');
+    var btn = document.getElementById('skip-btn');
+    var dialog = document.querySelector('.splash-dialog');
+
+    // 标题向上移出视野（不用 opacity=0，改为 transform）
+    if(title){
+      title.style.transition = 'transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';
+      title.style.transform = 'translateX(-50%) translateY(-200%)';
+      // 不设 opacity=0，canvas 继续渲染直到完全移出
+    }
+
+    // 副标题向上消失
+    if(sub){
+      sub.style.transition = 'transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';
+      sub.style.transform = 'translateY(-120px)';
+      sub.style.opacity = '0';
+    }
+
+    // 按钮向下消失
+    if(btn){
+      btn.style.transition = 'transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s';
+      btn.style.transform = 'translateY(120px)';
+      btn.style.opacity = '0';
+      btn.style.pointerEvents = 'none';
+    }
+
+    // 输入框跟随消失
+    if(dialog){
+      dialog.style.transition = 'transform 0.5s cubic-bezier(0.4,0,0.2,1), opacity 0.4s';
+      dialog.style.transform = 'translateY(80px) scale(0.95)';
+      dialog.style.opacity = '0';
+    }
+
+    // 400ms 后显示登录卡片
+    setTimeout(function(){
+      var lp = document.getElementById('login-page');
+      if(lp) lp.classList.add('show');
+    }, 400);
+
+  }catch(e){
+    alert('Error:' + e.message);
+  }
 }
 
 function doLogin(){
@@ -1393,25 +1418,26 @@ function init(){
   window.addEventListener('resize',function(){resize();});
 })();
 
-/* ========== 合并：液态金属标题 + 粒子背景 (统一 WebGL2) ========== */
+/* ========== 液态金属标题 WebGL（完整修复版） ========== */
 (function(){
-  // --- 1. 创建金属标题 Canvas ---
+  // 1. 找 metallic-title canvas
   var titleCanvas = document.getElementById('metallic-title');
   if (!titleCanvas) {
+    console.warn('metallic-title canvas not found, creating dynamically');
     titleCanvas = document.createElement('canvas');
     titleCanvas.id = 'metallic-title';
-    document.querySelector('.splash').appendChild(titleCanvas);
+    var splash = document.getElementById('splash');
+    if (splash) splash.appendChild(titleCanvas);
   }
 
-  var titleGL = titleCanvas.getContext('webgl2', { alpha: true, antialias: true });
-  if (!titleGL) {
-    console.warn('WebGL2 not supported for metallic title');
+  var gl = titleCanvas.getContext('webgl2', { alpha: true, antialias: true });
+  if (!gl) {
+    console.error('WebGL2 not supported');
     return;
   }
 
-  // --- 2. 文字纹理 (Canvas 2D) ---
+  // 2. Canvas 2D 画文字 → 生成纹理
   var texW = 1024, texH = 256;
-  var texData = null;
 
   function createTextTexture() {
     var offCanvas = document.createElement('canvas');
@@ -1421,48 +1447,59 @@ function init(){
     ctx.clearRect(0, 0, texW, texH);
 
     // 主标题
-    var fontSize = Math.floor(texH * 0.5);
+    var fontSize = Math.floor(texH * 0.48);
     ctx.font = 'bold ' + fontSize + 'px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffffff';
-    ctx.shadowColor = 'rgba(229, 57, 53, 0.8)';
-    ctx.shadowBlur = 25;
-    ctx.fillText('Work Effentily', texW / 2, texH / 2 - 20);
+    ctx.shadowColor = 'rgba(229, 57, 53, 0.9)';
+    ctx.shadowBlur = 30;
+    ctx.fillText('Work Effentily', texW / 2, texH / 2 - fontSize * 0.15);
 
     // 副标题
-    ctx.font = 'bold ' + Math.floor(fontSize * 0.3) + 'px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
-    ctx.shadowBlur = 12;
+    ctx.font = 'bold ' + Math.floor(fontSize * 0.28) + 'px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.shadowBlur = 15;
     ctx.fillText('O2O 库存管理', texW / 2, texH / 2 + fontSize * 0.5);
 
-    // 提取像素
+    // 提取 RGBA 数据
     var imgData = ctx.getImageData(0, 0, texW, texH);
-    texData = new Uint8Array(texW * texH * 4);
+    var texData = new Uint8Array(texW * texH * 4);
     for (var i = 0; i < texW * texH; i++) {
-      var gray = (imgData.data[i * 4] + imgData.data[i * 4 + 1] + imgData.data[i * 4 + 2]) / 3;
-      texData[i * 4] = gray;
-      texData[i * 4 + 1] = gray;
-      texData[i * 4 + 2] = gray;
-      texData[i * 4 + 3] = gray > 30 ? 255 : 0;
+      var gray = (imgData.data[i*4] + imgData.data[i*4+1] + imgData.data[i*4+2]) / 3;
+      var isText = gray > 30 ? 255 : 0;
+      texData[i*4]   = gray;
+      texData[i*4+1] = gray;
+      texData[i*4+2] = gray;
+      texData[i*4+3] = isText;
     }
+    return texData;
   }
 
-  // --- 3. WebGL Shader & Setup ---
-  var gl = titleGL;
-  gl.clearColor(0, 0, 0, 0);
+  // 3. 初始化纹理
+  var texData = createTextTexture();
 
+  var tex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, texW, texH, 0, gl.RGBA, gl.UNSIGNED_BYTE, texData);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+  // 4. Shader
   var vs = `#version 300 es
 in vec2 a_position;
 out vec2 vP;
-void main(){ vP = a_position * .5 + .5; gl_Position = vec4(a_position, 0., 1.); }`;
+void main(){ vP=a_position*.5+.5; gl_Position=vec4(a_position,0.,1.); }`;
 
   var fs = `#version 300 es
 precision highp float;
 in vec2 vP;
 out vec4 oC;
 uniform sampler2D u_tex;
-uniform float u_time, u_ratio, u_imgRatio, u_seed, u_scale, u_refract, u_blur, u_liquid;
-uniform float u_bright, u_contrast, u_angle, u_fresnel, u_sharp, u_wave, u_noise, u_chroma;
+uniform float u_time, u_ratio, u_imgRatio, u_seed, u_scale, u_liquid;
+uniform float u_bright, u_angle, u_fresnel, u_sharp, u_noise;
 uniform float u_distort, u_contour;
 uniform vec3 u_lightColor, u_darkColor, u_tint;
 vec3 sC, sM;
@@ -1470,52 +1507,43 @@ vec3 pW(vec3 v){vec3 i=floor(v),f=fract(v),s=sign(fract(v*.5)-.5),h=fract(sM*i+i
 vec3 aF(vec3 b,vec3 c){return pW(b+c.zxy-pW(b.zxy+c.yzx)+pW(b.yzx+c.xyz));}
 vec3 lM(vec3 s,vec3 p){return(p+aF(s,p))*.5;}
 vec2 rot(vec2 p,float r){float c=cos(r),s=sin(r);return vec2(p.x*c+p.y*s,p.y*c-p.x*s);}
-float bM(vec2 c,float t){vec2 l=smoothstep(vec2(0.),vec2(t),c),u=smoothstep(vec2(0.),vec2(t),1.-c);return l.x*l.y*u.x*u.y;}
 float mG(float hi,float lo,float t,float sh,float cv){
-  sh *= (2. - u_sharp);
-  float ci = smoothstep(.15,.85,cv), r = lo;
-  r = mix(r, hi, smoothstep(0., sh*1.5, t));
-  r = mix(r, lo, smoothstep(.08/u_scale-sh, .08/u_scale+sh, t));
-  r = mix(r, hi, smoothstep(.13/u_scale-sh, .13/u_scale+sh, t));
-  r = mix(r, lo, smoothstep(.18/u_scale-sh, .18/u_scale+sh, t));
-  r = mix(r, hi, smoothstep(.26/u_scale-sh, .26/u_scale+sh, t));
-  float rm = 1. - .26/u_scale, gT = clamp((t-.26/u_scale)/rm, 0., 1.);
-  r = mix(r, mix(hi, lo, smoothstep(0., 1., gT)), smoothstep(.26/u_scale-sh*.5, .26/u_scale+sh*.5, t));
+  sh*=(2.-u_sharp);
+  float ci=smoothstep(.15,.85,cv),r=lo;
+  r=mix(r,hi,smoothstep(0.,sh*1.5,t));
+  r=mix(r,lo,smoothstep(.08/u_scale-sh,.08/u_scale+sh,t));
+  r=mix(r,hi,smoothstep(.13/u_scale-sh,.13/u_scale+sh,t));
+  r=mix(r,lo,smoothstep(.18/u_scale-sh,.18/u_scale+sh,t));
+  r=mix(r,hi,smoothstep(.26/u_scale-sh,.26/u_scale+sh,t));
+  float rm=1.-.26/u_scale,gT=clamp((t-.26/u_scale)/rm,0.,1.);
+  r=mix(r,mix(hi,lo,smoothstep(0.,1.,gT)),smoothstep(.26/u_scale-sh*.5,.26/u_scale+sh*.5,t));
   return r;
 }
 void main(){
-  sC = fract(vec3(.7548,.5698,.4154)*(u_seed+17.31)) + .5;
-  sM = fract(sC.zxy - sC.yzx * 1.618);
-  vec2 sc = vec2(vP.x * u_ratio, 1. - vP.y);
-  sc = rot(sc - .5, u_angle * 3.14159 / 180.) + .5;
-  sc = clamp(sc, 0., 1.);
-  float sl = sc.x - sc.y, an = u_time * .001;
-  vec4 texSample = texture(u_tex, sc);
-  float dp = texSample.r;
-  vec3 hi = u_lightColor * u_bright;
-  vec3 lo = u_darkColor * (2. - u_bright);
-  lo.b += smoothstep(.6, 1.4, sc.x + sc.y) * .08;
-  float nd = lM(sC*4.+vec3(an*.1,0.,an*.13), vec3(sc*2., an*.1+u_seed)).x * .5;
-  float stp = fract(nd * u_scale + sl * .5);
-  if (u_liquid > 0.) {
-    stp += sin(nd * 6.2832 * 2. + an * 2.) * u_liquid * .08;
-    stp = fract(stp);
-  }
-  float cv = texSample.g;
-  if (u_contour > 0. && texSample.a > 0.) {
-    cv = mix(cv, 1. - smoothstep(.3, .7, dp), u_contour);
-  }
-  float mr = mG(1., 0., stp, 1., cv);
-  vec3 mC = mix(lo, hi, mr);
-  vec2 fC = sc - .5;
-  float fl = pow(1. - abs(dot(normalize(vec3(fC, 1.)), vec3(0., 0., 1.))), u_fresnel * 2.);
-  mC += hi * fl * .4;
-  if (u_noise > 0.) {
-    vec3 n = lM(sC*8., vec3(sc*4., an)) * .5 + .5;
-    mC += (n - .5) * u_noise * .12;
-  }
-  float alpha = smoothstep(.05, .3, texSample.a / 255.);
-  oC = vec4(mC, alpha);
+  sC=fract(vec3(.7548,.5698,.4154)*(u_seed+17.31))+.5;
+  sM=fract(sC.zxy-sC.yzx*1.618);
+  vec2 sc=vec2(vP.x*u_ratio,1.-vP.y);
+  sc=rot(sc-.5,u_angle*3.14159/180.)+.5;
+  sc=clamp(sc,0.,1.);
+  float sl=sc.x-sc.y,an=u_time*.001;
+  vec4 texSample=texture(u_tex,sc);
+  float dp=texSample.r;
+  vec3 hi=u_lightColor*u_bright;
+  vec3 lo=u_darkColor*(2.-u_bright);
+  lo.b+=smoothstep(.6,1.4,sc.x+sc.y)*.08;
+  float nd=lM(sC*4.+vec3(an*.1,0.,an*.13),vec3(sc*2.,an*.1+u_seed)).x*.5;
+  float stp=fract(nd*u_scale+sl*.5);
+  if(u_liquid>0.){stp+=sin(nd*6.2832*2.+an*2.)*u_liquid*.08;stp=fract(stp);}
+  float cv=texSample.g;
+  if(u_contour>0.&&texSample.a>0.){cv=mix(cv,1.-smoothstep(.3,.7,dp),u_contour);}
+  float mr=mG(1.,0.,stp,1.,cv);
+  vec3 mC=mix(lo,hi,mr);
+  vec2 fC=sc-.5;
+  float fl=pow(1.-abs(dot(normalize(vec3(fC,1.)),vec3(0.,0.,1.))),u_fresnel*2.);
+  mC+=hi*fl*.4;
+  if(u_noise>0.){vec3 n=lM(sC*8.,vec3(sc*4.,an))*.5+.5;mC+=(n-.5)*u_noise*.1;}
+  float alpha=smoothstep(.05,.3,texSample.a/255.);
+  oC=vec4(mC,alpha);
 }`;
 
   function mkShader(type, src) {
@@ -1523,8 +1551,7 @@ void main(){
     gl.shaderSource(s, src);
     gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      console.error('Shader error:', gl.getShaderInfoLog(s));
-      gl.deleteShader(s);
+      console.error('Shader compile error:', gl.getShaderInfoLog(s));
       return null;
     }
     return s;
@@ -1545,7 +1572,7 @@ void main(){
   gl.useProgram(program);
 
   // Quad
-  var quad = new Float32Array([-1,-1, 1,-1, -1,1, 1,1]);
+  var quad = new Float32Array([-1,-1,1,-1,-1,1,1,1]);
   var vbo = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
   gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
@@ -1554,91 +1581,62 @@ void main(){
   gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
   // Uniforms
-  var u = function(n) { return gl.getUniformLocation(program, n); };
   var U = {};
-  ['u_tex','u_time','u_ratio','u_imgRatio','u_seed','u_scale','u_refract','u_blur','u_liquid',
-   'u_bright','u_contrast','u_angle','u_fresnel','u_sharp','u_wave','u_noise','u_chroma',
-   'u_distort','u_contour','u_lightColor','u_darkColor','u_tint'].forEach(function(n){ U[n] = u(n); });
+  ['u_tex','u_time','u_ratio','u_imgRatio','u_seed','u_scale','u_liquid',
+   'u_bright','u_angle','u_fresnel','u_sharp','u_noise','u_distort','u_contour',
+   'u_lightColor','u_darkColor','u_tint'].forEach(function(n){
+    U[n] = gl.getUniformLocation(program, n);
+  });
 
   gl.uniform1i(U.u_tex, 0);
-
-  // 创建纹理
-  var tex = gl.createTexture();
-  gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, texW, texH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-
-  // 初始化参数
   gl.uniform1f(U.u_imgRatio, texW / texH);
   gl.uniform1f(U.u_seed, 42);
   gl.uniform1f(U.u_scale, 4);
-  gl.uniform1f(U.u_refract, 0.008);
-  gl.uniform1f(U.u_blur, 0.01);
   gl.uniform1f(U.u_liquid, 0.9);
   gl.uniform1f(U.u_bright, 2.0);
-  gl.uniform1f(U.u_contrast, 0.5);
   gl.uniform1f(U.u_angle, 0);
   gl.uniform1f(U.u_fresnel, 1.5);
   gl.uniform1f(U.u_sharp, 1.2);
-  gl.uniform1f(U.u_wave, 0.8);
   gl.uniform1f(U.u_noise, 0.5);
-  gl.uniform1f(U.u_chroma, 1.5);
   gl.uniform1f(U.u_distort, 0.6);
   gl.uniform1f(U.u_contour, 0.15);
   gl.uniform3f(U.u_lightColor, 1.0, 1.0, 1.0);
   gl.uniform3f(U.u_darkColor, 0.067, 0.067, 0.067);
   gl.uniform3f(U.u_tint, 0.92, 0.28, 0.28);
 
-  // --- 4. 渲染循环 ---
-  createTextTexture();
-  // 更新纹理数据
-  if (texData) {
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, texW, texH, 0, gl.RGBA, gl.UNSIGNED_BYTE, texData);
-  }
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-  function resizeCanvas() {
-    var parent = titleCanvas.parentElement;
-    if (!parent) return;
-    var w = parent.clientWidth;
+  // 5. 尺寸适配
+  function resize() {
+    var w = 720;
     var h = Math.round(w / 5);
-    titleCanvas.style.width = '720px';
+    titleCanvas.style.width = w + 'px';
     titleCanvas.style.maxWidth = '88vw';
     titleCanvas.style.height = h + 'px';
-    titleCanvas.width = Math.round(720 * window.devicePixelRatio);
+    titleCanvas.width = Math.round(w * window.devicePixelRatio);
     titleCanvas.height = Math.round(h * window.devicePixelRatio);
   }
+  window.addEventListener('resize', resize);
+  resize();
 
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-
+  // 6. 渲染循环
   var startTime = performance.now();
   function render(t) {
-    if (titleCanvas.offsetParent === null) {
-      requestAnimationFrame(render);
-      return;
-    }
+    requestAnimationFrame(render);
+    if (titleCanvas.offsetParent === null) return;
     var w = titleCanvas.width, h = titleCanvas.height;
     gl.viewport(0, 0, w, h);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.useProgram(program);
-    var ratio = w / h;
     gl.uniform1f(U.u_time, t - startTime);
-    gl.uniform1f(U.u_ratio, ratio);
+    gl.uniform1f(U.u_ratio, w / h);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    requestAnimationFrame(render);
   }
-  requestAnimationFrame(render);
+  render(performance.now());
 
-  // 调用 init()
+  // 7. 启动 app init
   if (typeof init === 'function') init();
 })();
 </script>
