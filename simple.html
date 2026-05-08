@@ -47,6 +47,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 .navbar{background:rgba(255,255,255,0.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(229,57,53,0.08);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;position:fixed;top:0;left:0;right:0;z-index:100;height:48px}
 .navbar h1{font-size:17px;font-weight:700;color:#e53935;letter-spacing:1px}
 .navbar .status{background:rgba(229,57,53,0.08);color:#e53935;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:500}
+.navbar-stats{display:flex;gap:14px;align-items:center}
+.navbar-stat{display:flex;align-items:baseline;gap:3px}
+.navbar-stat-val{font-size:14px;font-weight:700}
+.navbar-stat-lbl{font-size:10px;color:#999;font-weight:400}
 
 .tabs{display:flex;background:rgba(255,255,255,0.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(229,57,53,0.08);position:fixed;bottom:0;left:0;right:0;z-index:100;padding:4px 0 env(safe-area-inset-bottom,6px)}
 .tab{flex:1;text-align:center;padding:6px 4px 2px;font-size:10px;color:#999;cursor:pointer;transition:all 0.2s;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -217,6 +221,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 <div class="app" id="app">
   <div class="navbar">
     <h1>O2O库存助手</h1>
+    <div class="navbar-stats">
+      <div class="navbar-stat"><span class="navbar-stat-val stat-blue" id="top-stat-total">0</span><span class="navbar-stat-lbl">总库存</span></div>
+      <div class="navbar-stat"><span class="navbar-stat-val stat-green" id="top-stat-online">0</span><span class="navbar-stat-lbl">已上架</span></div>
+      <div class="navbar-stat"><span class="navbar-stat-val stat-red" id="top-stat-offline">0</span><span class="navbar-stat-lbl">未上架</span></div>
+      <div class="navbar-stat"><span class="navbar-stat-val stat-orange" id="top-stat-rate">0%</span><span class="navbar-stat-lbl">覆盖率</span></div>
+    </div>
     <span class="status">Web预览</span>
   </div>
   <div id="toast" class="toast"></div>
@@ -558,6 +568,8 @@ function updateStats(){
   document.getElementById('stat-online').textContent=online;
   document.getElementById('stat-offline').textContent=offline;
   document.getElementById('stat-rate').textContent=rate+'%';
+  var topTotal=document.getElementById('top-stat-total');
+  if(topTotal){topTotal.textContent=totalQty;document.getElementById('top-stat-online').textContent=online;document.getElementById('top-stat-offline').textContent=offline;document.getElementById('top-stat-rate').textContent=rate+'%';}
 }
 
 /* ========== 账号管理 ========== */
