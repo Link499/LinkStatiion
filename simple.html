@@ -13,8 +13,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 .splash.hide{opacity:0;pointer-events:none}
 .splash-title{font-size:72px;font-weight:900;color:#fff;letter-spacing:8px;font-family:'PingFang SC','Microsoft YaHei',sans-serif;position:relative;z-index:2}
 .splash-sub{color:rgba(255,255,255,0.6);font-size:13px;margin-top:8px;letter-spacing:3px;z-index:2}
-.skip-btn{margin-top:48px;padding:12px 48px;border:2px solid rgba(255,255,255,0.8);border-radius:32px;background:transparent;color:#fff;font-size:15px;font-weight:500;cursor:pointer;letter-spacing:2px;position:relative;z-index:2;transition:all 0.3s}
-.skip-btn:active{background:rgba(255,255,255,0.15);transform:scale(0.96)}
+.skip-btn{background:#a370f0;color:white;font-family:inherit;padding:0.35em;padding-left:1.2em;font-size:17px;font-weight:500;border-radius:0.9em;border:none;letter-spacing:0.05em;display:flex;align-items:center;box-shadow:inset 0 0 1.6em -0.6em #714da6;overflow:hidden;position:relative;height:2.8em;padding-right:3.3em;cursor:pointer;z-index:2;margin-top:48px}
+.skip-btn .icon{background:white;margin-left:1em;position:absolute;display:flex;align-items:center;justify-content:center;height:2.2em;width:2.2em;border-radius:0.7em;box-shadow:0.1em 0.1em 0.6em 0.2em #7b52b9;right:0.3em;transition:all 0.3s}
+.skip-btn:hover .icon{width:calc(100% - 0.6em)}
+.skip-btn .icon svg{width:1.1em;transition:transform 0.3s;color:#7b52b9}
+.skip-btn:hover .icon svg{transform:translateX(0.1em)}
+.skip-btn:active .icon{transform:scale(0.95)}
 
 /* 波浪扩散 */
 .wave{position:absolute;border-radius:50%;background:rgba(255,255,255,0.15);transform:scale(0);opacity:1;pointer-events:none}
@@ -259,7 +263,7 @@ body.dark .page{background:transparent!important}
 <div class="splash" id="splash">
   <div class="splash-title" id="splash-title">O2O</div>
   <div class="splash-sub">库存助手</div>
-  <button class="skip-btn" id="skip-btn" onclick="startAnimation()">SKIP</button>
+  <button class="skip-btn" id="skip-btn" onclick="startAnimation()">Get Started<span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></button>
 </div>
 <div class="wave" id="wave1" style="width:200px;height:200px;top:50%;left:50%;margin-top:-100px;margin-left:-100px"></div>
 <div class="wave" id="wave2" style="width:200px;height:200px;top:50%;left:50%;margin-top:-100px;margin-left:-100px"></div>
