@@ -71,12 +71,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei
 .menu-card{display:flex;flex-direction:column;align-items:center;position:relative}
 .menu-ball{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#e53935,#ff6f61);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700;box-shadow:0 4px 20px rgba(229,57,53,0.3);transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);flex-shrink:0;z-index:2;position:relative;cursor:pointer;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:none}
 .menu-ball:hover{transform:scale(0.92);box-shadow:0 2px 10px rgba(229,57,53,0.2)}
-.menu-items{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:0;opacity:0;max-height:0;overflow:hidden;transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1)}
-.menu-card:hover .menu-items{opacity:1;max-height:600px;padding-top:10px}
 .menu-items{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:8px;opacity:0;max-height:0;overflow:hidden;transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1)}
-.menu-card:hover .menu-items{opacity:1;max-height:600px;padding-top:12px}
+.menu-card:hover .menu-items,.menu-card.pinned .menu-items{opacity:1;max-height:600px;padding-top:12px}
+.menu-card:hover .menu-orb,.menu-card.pinned .menu-orb{opacity:1;transform:scale(1) translateY(0)}
 .menu-orb{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);opacity:0;transform:scale(0) translateY(-10px);font-size:10px;color:#666;gap:1px}
-.menu-card:hover .menu-orb{opacity:1;transform:scale(1) translateY(0)}
 .menu-orb:nth-child(1){transition-delay:0.04s}
 .menu-orb:nth-child(2){transition-delay:0.08s}
 .menu-orb:nth-child(3){transition-delay:0.12s}
@@ -520,7 +518,7 @@ function renderSidebar(){
   });
   document.getElementById('menu-items').innerHTML=html;
 }
-function filterCategory(cat){currentCategory=cat;currentPage=1;renderSidebar();renderProducts();}
+function filterCategory(cat){currentCategory=cat;currentPage=1;document.getElementById('menu-card').classList.add('pinned');renderSidebar();renderProducts();}
 function getFiltered(){if(currentCategory==='all')return PRODUCTS;return PRODUCTS.filter(function(p){return p.category===currentCategory;});}
 
 /* ========== 产品列表 ========== */
