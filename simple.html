@@ -157,8 +157,8 @@ body.dark .menu-orb:hover{background:rgba(255,255,255,0.08)!important;border:non
 body.dark .menu-orb.active{background:rgba(229,57,53,0.15)!important;border:none!important;color:#e53935!important}
 body.dark .product-card-h{background:#353535!important;border-color:transparent!important;border-radius:20px!important;backdrop-filter:blur(10px)!important;color:#eee!important;transition:0.5s ease-in-out!important}
 body.dark .product-card-h:hover{cursor:pointer!important}
-body.dark .product-card-h .product-img{background:linear-gradient(#d7cfcf,#9198e5)!important;border-radius:10px!important;transition:0.5s ease-in-out!important}
-body.dark .product-card-h:hover .product-img{background:linear-gradient(#9198e5,#712020)!important}
+body.dark .product-card-h .product-img{border-radius:10px!important}
+body.dark .product-card-h:hover .product-img{filter:brightness(1.1)!important}
 body.dark .product-card-h .product-name{font-size:16px!important;font-weight:bold!important;color:#fff!important}
 body.dark .product-card-h .product-sku,body.dark .product-card-h .product-sn,body.dark .product-card-h .product-category{font-size:12px!important;font-weight:lighter!important;color:#bbb!important}
 body.dark .product-card-h .cat-tag{font-size:10px!important}
@@ -422,35 +422,35 @@ body.dark .page{background:transparent!important}
 
 <script>
 var PRODUCTS=[
-{code:'55038462',name:'HUAWEI FreeBuds 7i 有线充 贝母白',category:'耳机',bar69:'6942103164743',isKey:true},
-{code:'51098NTN',name:'HUAWEI Mate 70 Air 12GB+512GB 曜金黑',category:'手机',bar69:'6942103174391',isKey:true},
-{code:'51098EJD',name:'HUAWEI Mate 70 Pro 12GB+512GB 云杉绿',category:'手机',bar69:'6942103153136',isKey:true},
-{code:'51098AXW',name:'HUAWEI Mate 70 Pro 12GB+512GB 云杉绿',category:'手机',bar69:'6942103142512',isKey:true},
-{code:'51098AXT',name:'HUAWEI Mate 70 Pro 12GB+256GB 曜石黑',category:'手机',bar69:'6942103142574',isKey:true},
-{code:'51098AXY',name:'HUAWEI Mate 70 Pro 12GB+512GB 曜石黑',category:'手机',bar69:'6942103142499',isKey:true},
-{code:'51098EJE',name:'HUAWEI Mate 70 Pro 12GB+512GB 曜石黑',category:'手机',bar69:'6942103152719',isKey:true},
-{code:'51098QCK',name:'HUAWEI Mate 80 16GB+512GB 曜石黑',category:'手机',bar69:'6942103177354',isKey:true},
-{code:'51098QCL',name:'HUAWEI Mate 80 16GB+512GB 雪域白',category:'手机',bar69:'6942103177361',isKey:true},
-{code:'51098PDH',name:'nova 15 Ultra 12GB+512GB 零度白',category:'手机',bar69:'6942103183126',isKey:true},
-{code:'51098KMT',name:'HUAWEI Pura 80 12GB+512GB 丝绒黑',category:'手机',bar69:'6942103166242',isKey:true},
-{code:'51098KNK',name:'HUAWEI Pura 80 12GB+512GB 丝绒绿',category:'手机',bar69:'6942103166266',isKey:true},
-{code:'51098KNG',name:'HUAWEI Pura 80 12GB+512GB 丝绒白',category:'手机',bar69:'6942103166259',isKey:true},
-{code:'51098HMY',name:'HUAWEI Pura 80 Pro 12GB+512GB 釉黑',category:'手机',bar69:'6942103162459',isKey:true},
-{code:'51098HQV',name:'HUAWEI Pura 80 Pro+ 16GB+512GB 釉黑',category:'手机',bar69:'6942103162510',isKey:true},
-{code:'51098UJQ',name:'HUAWEI Pura 90 Pro 16GB+512GB 椰青白',category:'手机',bar69:'6942103194160',isKey:true},
-{code:'51098UJX',name:'HUAWEI Pura 90 Pro 12GB+512GB 椰青白',category:'手机',bar69:'6942103194122',isKey:true},
-{code:'51098UJT',name:'HUAWEI Pura 90 Pro 16GB+512GB 桑果黑',category:'手机',bar69:'6942103194153',isKey:true},
-{code:'51098ULR',name:'HUAWEI Pura 90 Pro Max 16GB+512GB 晨曦金',category:'手机',bar69:'6942103194245',isKey:true},
-{code:'51098TPP',name:'华为畅享 90 Plus 8GB+256GB 星空黑',category:'手机',bar69:'6942103189159',isKey:true},
-{code:'51098TPN',name:'华为畅享 90 Plus 8GB+256GB 星海蓝',category:'手机',bar69:'6942103189166',isKey:true},
-{code:'55020ESU',name:'HUAWEI WATCH 5 46mm 深锖色',category:'手表',bar69:'6942103153921',isKey:true},
-{code:'55020HVD',name:'HUAWEI WATCH FIT 5 悦动白',category:'手表',bar69:'6942103192388',isKey:true},
-{code:'55020FVC',name:'HUAWEI WATCH GT 6 46mm 雅丹黑',category:'手表',bar69:'6942103167553',isKey:true},
-{code:'55020FVH',name:'HUAWEI WATCH GT 6 41mm 流光紫',category:'手表',bar69:'6942103167713',isKey:true},
-{code:'55020EJX',name:'华为手环 10 标准款 羽砂黑',category:'配件',bar69:'6942103149931',isKey:true},
-{code:'55020HCY',name:'华为手环 11 悦动白',category:'配件',bar69:'6942103184086',isKey:true},
-{code:'55020HDA',name:'华为手环 11 羽砂黑',category:'配件',bar69:'6942103184079',isKey:true},
-{code:'51098VDH',name:'HUAWEI Pura 90 Pro Max 12GB+512GB 晨曦金',category:'手机',bar69:'6942103198281',isKey:true}
+{code:'55038462',name:'HUAWEI FreeBuds 7i 有线充 贝母白',category:'耳机',bar69:'6942103164743',isKey:true,img:'products/HUAWEI FreeBuds 7i 有线充 贝母白.png'},
+{code:'51098NTN',name:'HUAWEI Mate 70 Air 12GB+512GB 曜金黑',category:'手机',bar69:'6942103174391',isKey:true,img:'products/HUAWEI Mate 70 Air 12GB+512GB 曜金黑 双卡 全网通版.png'},
+{code:'51098EJD',name:'HUAWEI Mate 70 Pro 12GB+512GB 云杉绿',category:'手机',bar69:'6942103153136',isKey:true,img:'products/HUAWEI Mate 70 Pro 12GB+512GB 云杉绿 双卡 全网通版.png'},
+{code:'51098AXW',name:'HUAWEI Mate 70 Pro 12GB+512GB 云杉绿',category:'手机',bar69:'6942103142512',isKey:true,img:'products/HUAWEI Mate 70 Pro 12GB+512GB 云杉绿 双卡 全网通版.png'},
+{code:'51098AXT',name:'HUAWEI Mate 70 Pro 12GB+256GB 曜石黑',category:'手机',bar69:'6942103142574',isKey:true,img:'products/HUAWEI Mate 70 Pro 12GB+256GB 曜石黑 双卡 全网通版.png'},
+{code:'51098AXY',name:'HUAWEI Mate 70 Pro 12GB+512GB 曜石黑',category:'手机',bar69:'6942103142499',isKey:true,img:'products/HUAWEI Mate 70 Pro 12GB+512GB 曜石黑 双卡 全网通版.png'},
+{code:'51098EJE',name:'HUAWEI Mate 70 Pro 12GB+512GB 曜石黑',category:'手机',bar69:'6942103152719',isKey:true,img:'products/HUAWEI Mate 70 Pro 12GB+512GB 曜石黑 双卡 全网通版.png'},
+{code:'51098QCK',name:'HUAWEI Mate 80 16GB+512GB 曜石黑',category:'手机',bar69:'6942103177354',isKey:true,img:'products/HUAWEI Mate 80 16GB+512GB 曜石黑 双卡 全网通版.png'},
+{code:'51098QCL',name:'HUAWEI Mate 80 16GB+512GB 雪域白',category:'手机',bar69:'6942103177361',isKey:true,img:'products/HUAWEI Mate 80 16GB+512GB 雪域白 双卡 全网通版.png'},
+{code:'51098PDH',name:'nova 15 Ultra 12GB+512GB 零度白',category:'手机',bar69:'6942103183126',isKey:true,img:'products/nova 15 Ultra 12GB+512GB 零度白 双卡 全网通版.png'},
+{code:'51098KMT',name:'HUAWEI Pura 80 12GB+512GB 丝绒黑',category:'手机',bar69:'6942103166242',isKey:true,img:'products/HUAWEI Pura 80 12GB+512GB 丝绒黑 双卡 全网通版.png'},
+{code:'51098KNK',name:'HUAWEI Pura 80 12GB+512GB 丝绒绿',category:'手机',bar69:'6942103166266',isKey:true,img:'products/HUAWEI Pura 80 12GB+512GB 丝绒黑 双卡 全网通版.png'},
+{code:'51098KNG',name:'HUAWEI Pura 80 12GB+512GB 丝绒白',category:'手机',bar69:'6942103166259',isKey:true,img:'products/HUAWEI Pura 80 12GB+512GB 丝绒白 双卡 全网通版.png'},
+{code:'51098HMY',name:'HUAWEI Pura 80 Pro 12GB+512GB 釉黑',category:'手机',bar69:'6942103162459',isKey:true,img:'products/HUAWEI Pura 80 Pro 12GB+512GB 釉黑 双卡 全网通版.png'},
+{code:'51098HQV',name:'HUAWEI Pura 80 Pro+ 16GB+512GB 釉黑',category:'手机',bar69:'6942103162510',isKey:true,img:'products/HUAWEI Pura 80 Pro+ 16GB+512GB 釉黑 双卡 全网通版.png'},
+{code:'51098UJQ',name:'HUAWEI Pura 90 Pro 16GB+512GB 椰青白',category:'手机',bar69:'6942103194160',isKey:true,img:'products/HUAWEI Pura 90 Pro 16GB+512GB 椰青白 双卡 全网通版.png'},
+{code:'51098UJX',name:'HUAWEI Pura 90 Pro 12GB+512GB 椰青白',category:'手机',bar69:'6942103194122',isKey:true,img:'products/HUAWEI Pura 90 Pro 12GB+512GB 椰青白 双卡 全网通版.png'},
+{code:'51098UJT',name:'HUAWEI Pura 90 Pro 16GB+512GB 桑果黑',category:'手机',bar69:'6942103194153',isKey:true,img:'products/HUAWEI Pura 90 Pro 16GB+512GB 桑果黑 双卡 全网通版.png'},
+{code:'51098ULR',name:'HUAWEI Pura 90 Pro Max 16GB+512GB 晨曦金',category:'手机',bar69:'6942103194245',isKey:true,img:'products/HUAWEI Pura 90 Pro Max 16GB+512GB 晨曦金 双卡 全网通版.png'},
+{code:'51098TPP',name:'华为畅享 90 Plus 8GB+256GB 星空黑',category:'手机',bar69:'6942103189159',isKey:true,img:'products/华为畅享 90 Plus 8GB+256GB 星空黑 双卡 全网通版.png'},
+{code:'51098TPN',name:'华为畅享 90 Plus 8GB+256GB 星海蓝',category:'手机',bar69:'6942103189166',isKey:true,img:'products/华为畅享 90 Plus 8GB+256GB 星海蓝 双卡 全网通版.png'},
+{code:'55020ESU',name:'HUAWEI WATCH 5 46mm 深锖色',category:'手表',bar69:'6942103153921',isKey:true,img:'products/HUAWEI WATCH 5 46mm 深锖色不锈钢表壳 黑色氟橡胶表带.png'},
+{code:'55020HVD',name:'HUAWEI WATCH FIT 5 悦动白',category:'手表',bar69:'6942103192388',isKey:true,img:'products/HUAWEI WATCH FIT 5 悦动白 银色铝合金表壳 白色氟橡胶表带.png'},
+{code:'55020FVC',name:'HUAWEI WATCH GT 6 46mm 雅丹黑',category:'手表',bar69:'6942103167553',isKey:true,img:'products/HUAWEI WATCH GT 6 46mm 雅丹黑 锖色不锈钢表壳 黑色氟橡胶表带.png'},
+{code:'55020FVH',name:'HUAWEI WATCH GT 6 41mm 流光紫',category:'手表',bar69:'6942103167713',isKey:true,img:'products/HUAWEI WATCH GT 6 41mm 流光紫 钢色不锈钢表壳 紫色氟橡胶表带.png'},
+{code:'55020EJX',name:'华为手环 10 标准款 羽砂黑',category:'配件',bar69:'6942103149931',isKey:true,img:'products/华为手环 10 标准款 羽砂黑 羽砂黑氟橡胶表带.png'},
+{code:'55020HCY',name:'华为手环 11 悦动白',category:'配件',bar69:'6942103184086',isKey:true,img:'products/华为手环 11 悦动白 银色铝合金表壳 白色氟橡胶表带.png'},
+{code:'55020HDA',name:'华为手环 11 羽砂黑',category:'配件',bar69:'6942103184079',isKey:true,img:'products/华为手环 11 羽砂黑 锖色铝合金表壳 黑色氟橡胶表带.png'},
+{code:'51098VDH',name:'HUAWEI Pura 90 Pro Max 12GB+512GB 晨曦金',category:'手机',bar69:'6942103198281',isKey:true,img:'products/HUAWEI Pura 90 Pro Max 12GB+512GB 晨曦金 双卡 全网通版.png'}
 ];
 
 var CATEGORIES=[{key:'all',name:'全部',icon:'&#128230;'},{key:'手机',name:'手机',icon:'&#128241;'},{key:'耳机',name:'耳机',icon:'&#127911;'},{key:'手表',name:'手表',icon:'&#8986;'},{key:'平板',name:'平板',icon:'&#128187;'},{key:'电脑',name:'电脑',icon:'&#128421;'},{key:'配件',name:'配件',icon:'&#9881;'}];
@@ -537,7 +537,7 @@ function renderProducts(){
     });
     var catCls='cat-'+(p.category==='耳机'?'earphone':(p.category==='手表'?'watch':p.category));
     var catIcon=p.category==='手机'?'&#128241;':(p.category==='耳机'?'&#127911;':(p.category==='手表'?'&#8986;':'&#9881;'));
-    html+='<div class="product-card-h"><div class="product-img '+catCls+'">'+catIcon+'<span class="cat-tag">'+p.category+'</span></div><div class="product-info"><div><div class="product-name">'+p.name+'</div><div class="product-sku">SKU: '+p.code+'</div><div class="product-sn">69码: '+p.bar69+'</div><div class="product-category">'+p.category+(p.isKey?' · 重点':'')+'</div></div><div class="product-bottom"><div class="status-row">'+statusHtml+'</div><div class="card-actions"><button class="btn btn-success btn-sm" onclick="openQtyModal(\''+p.code+'\')">上架</button><button class="btn btn-danger btn-sm" onclick="setInventory(\''+p.code+'\',0)">下架</button></div></div></div></div>';
+    html+='<div class="product-card-h"><div class="product-img" style="background-image:url(\''+p.img+'\');background-size:cover;background-position:center;border-radius:10px"><span class="cat-tag">'+p.category+'</span></div><div class="product-info"><div><div class="product-name">'+p.name+'</div><div class="product-sku">SKU: '+p.code+'</div><div class="product-sn">69码: '+p.bar69+'</div><div class="product-category">'+p.category+(p.isKey?' · 重点':'')+'</div></div><div class="product-bottom"><div class="status-row">'+statusHtml+'</div><div class="card-actions"><button class="btn btn-success btn-sm" onclick="openQtyModal(\''+p.code+'\')">上架</button><button class="btn btn-danger btn-sm" onclick="setInventory(\''+p.code+'\',0)">下架</button></div></div></div></div>';
   });
   document.getElementById('product-list').innerHTML=html||'<div class="empty"><div class="icon">&#128230;</div>该分类暂无产品</div>';
   var prevBtn=document.getElementById('btn-prev');var nextBtn=document.getElementById('btn-next');var pageInfo=document.getElementById('page-info');var sizeSelect=document.getElementById('page-size-select');
