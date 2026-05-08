@@ -251,11 +251,6 @@ body.dark .page{background:transparent!important}
 
 /* Agent */
 .agent-bar{position:fixed;bottom:56px;left:12px;right:12px;z-index:999999;padding-bottom:env(safe-area-inset-bottom,4px)}
-.agent-greeting{font-size:13px;color:rgba(255,255,255,0.85);text-align:center;margin-bottom:6px;animation:greetFade 0.6s ease;pointer-events:none}
-.agent-greeting span{background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:4px 14px;border-radius:12px;display:inline-block}
-@keyframes greetFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-body:not(.dark) .agent-greeting{color:rgba(0,0,0,0.6)}
-body:not(.dark) .agent-greeting span{background:rgba(229,57,53,0.08)}
 .agent-input-wrap{display:flex;align-items:center;background:rgba(255,255,255,0.45);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:24px;box-shadow:0 2px 16px rgba(229,57,53,0.08);padding:4px 6px 4px 14px;height:44px;border:1px solid rgba(229,57,53,0.1)}
 .agent-input-wrap input{flex:1;border:none;outline:none;font-size:14px;background:transparent;color:#333}
 .agent-input-wrap input::placeholder{color:rgba(153,153,153,0.6)}
@@ -536,7 +531,6 @@ body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0
 
   <!-- Agent对话框 -->
   <div class="agent-bar" id="agent-bar">
-    <div class="agent-greeting" id="agent-greeting"></div>
     <div class="agent-input-wrap">
       <input type="text" id="agent-input" placeholder="输入指令..." onkeydown="if(event.key==='Enter')sendAgentMsg()">
       <button class="agent-btn agent-btn-upload" onclick="document.getElementById('agent-file-input').click()" title="上传附件">+</button>
@@ -890,7 +884,7 @@ function init(){
   accounts=[{id:1,platform:'jd',username:'jd_shop_001',remark:'主账号',isActive:true},{id:2,platform:'meituan',username:'mt_shop_001',remark:'',isActive:true}];
   logs=[{id:1,action:'批量上架',productId:'51098QCK',quantity:30,platforms:['jd','meituan'],status:'success',time:fmtTime(new Date(Date.now()-3600000))},{id:2,action:'下架产品',productId:'51098UJQ',quantity:0,platforms:['douyin'],status:'success',time:fmtTime(new Date(Date.now()-7200000))}];
   renderSidebar();renderProducts();renderAccounts();renderLogs();updateStats();
-  var greetEl=document.getElementById('agent-greeting');if(greetEl)greetEl.innerHTML='<span>你好，我是Eve</span>';
+
 }
 /* ========== Aurora Background (WebGL2) ========== */
 (function(){
