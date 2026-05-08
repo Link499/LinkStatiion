@@ -9,10 +9,10 @@
 body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:#fff;color:#333;overflow-x:hidden}
 
 /* ========== 开场页 ========== */
-.splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at bottom,#321b35 0%,#090a0f 100%);overflow:hidden;transition:opacity 0.6s}
+.splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;overflow:hidden;transition:opacity 0.6s}
 .splash.hide{opacity:0;pointer-events:none;display:none}
 
-.splash-title{font-size:72px;font-weight:900;color:#fff;letter-spacing:8px;font-family:'PingFang SC','Microsoft YaHei',sans-serif;position:relative;z-index:2}
+.splash-title{font-size:72px;font-weight:900;color:#000;letter-spacing:8px;font-family:'PingFang SC','Microsoft YaHei',sans-serif;position:relative;z-index:2}
 .splash-sub{color:rgba(255,255,255,0.6);font-size:13px;margin-top:8px;letter-spacing:3px;z-index:2}
 .login-btn{width:130px;height:40px;display:flex;align-items:center;justify-content:center;background-color:#a370f0;border:none;color:white;font-weight:600;gap:8px;cursor:pointer;box-shadow:5px 5px 10px rgba(0,0,0,0.103);position:relative;overflow:hidden;transition-duration:.3s;border-radius:8px;font-size:15px;z-index:2;margin-top:36px}
 .login-btn .svgIcon{width:16px}
@@ -405,17 +405,17 @@ body.panel-open .pagination{left:calc(min(320px,80vw)/2 + 50%);transform:transla
 @keyframes ml-rotation{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 @keyframes ml-roundness{0%{filter:contrast(15)}20%{filter:contrast(3)}40%{filter:contrast(3)}60%{filter:contrast(15)}100%{filter:contrast(15)}}
 @keyframes ml-colorize{0%{filter:hue-rotate(0deg)}20%{filter:hue-rotate(-30deg)}40%{filter:hue-rotate(-60deg)}60%{filter:hue-rotate(-90deg)}80%{filter:hue-rotate(-45deg)}100%{filter:hue-rotate(0deg)}}
-.splash-dialog{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.18);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:28px;padding:5px 5px 5px 16px;border:1px solid rgba(255,255,255,0.35);width:min(340px,78vw);margin-top:32px;z-index:3}
-.splash-dialog input{flex:1;border:none;outline:none;font-size:14px;background:transparent;color:rgba(255,255,255,0.9);min-width:0}
-.splash-dialog input::placeholder{color:rgba(255,255,255,0.4)}
-.splash-enter-btn{width:36px;height:36px;border-radius:50%;border:none;background:#e53935;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s;box-shadow:0 2px 8px rgba(229,57,53,0.4)}
-.splash-enter-btn:hover{transform:scale(1.08);box-shadow:0 4px 14px rgba(229,57,53,0.5)}
+.splash-dialog{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,0.06);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:28px;padding:5px 5px 5px 16px;border:1px solid rgba(0,0,0,0.1);width:min(340px,78vw);margin-top:32px;z-index:3}
+.splash-dialog input{flex:1;border:none;outline:none;font-size:14px;background:transparent;color:#000;min-width:0}
+.splash-dialog input::placeholder{color:rgba(0,0,0,0.35)}
+.splash-enter-btn{width:36px;height:36px;border-radius:50%;border:none;background:#000;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.splash-enter-btn:hover{transform:scale(1.08);box-shadow:0 4px 14px rgba(0,0,0,0.3)}
 .splash-enter-btn:active{transform:scale(0.95)}
 .splash-enter-btn svg{margin-left:-1px;margin-top:1px}
 .splash-send-btn{width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);font-size:14px;cursor:pointer;flex-shrink:0;transition:all 0.2s}
 .splash-send-btn:hover{background:rgba(255,255,255,0.2)}
 .splash-send-btn:active{transform:scale(0.9)}
-#particles-canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+#splash-blinds-canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;mix-blend-mode:multiply}
 .agent-loader-wrap{width:26px;height:26px;flex-shrink:0;position:relative;cursor:pointer}
 .splash-loader-wrap{width:30px;height:30px;flex-shrink:0;position:relative}
 body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0 rgba(191,74,29,0.3)}
@@ -425,7 +425,7 @@ body.dark .morph-loader{box-shadow:0 0 25px 0 rgba(255,191,71,0.3),0 10px 25px 0
 
 <!-- 开场页 -->
 <div class="splash" id="splash">
-<canvas id="particles-canvas"></canvas>
+<canvas id="splash-blinds-canvas"></canvas>
   <div class="splash-title" id="splash-title">Work Effently</div>
   <button class="login-btn" id="skip-btn" onclick="startAnimation()">Log In<svg class="svgIcon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></button>
   <div class="splash-dialog">
@@ -1389,76 +1389,108 @@ function init(){
   window.addEventListener('resize',function(){resize();});
 })();
 
-/* ========== Particles Splash Background (WebGL2) ========== */
+/* ========== GradientBlinds Splash Background (WebGL2) ========== */
 (function(){
-  var canvas=document.getElementById('particles-canvas');
+  var canvas=document.getElementById('splash-blinds-canvas');
   if(!canvas)return;
 
   var gl=canvas.getContext('webgl2');
   if(!gl){canvas.style.display='none';return;}
   canvas.style.display='block';
 
-  // Config
-  var COUNT=300,SPREAD=8,SPEED=0.06,BASE_SIZE=80,SZ_RND=0.8,CAM_DIST=18;
-  var COLORS=['#ffffff','#e0d0ff','#ffd0e0','#d0e8ff'];
-  var ALPHA=true,HOVER=true,HOVER_F=0.3;
+  // Config: black & white gradient
+  var COLORS=[['#ffffff','#1a1a1a'],2]; // gradientColors + colorCount
+  var ANGLE=0,NOISE=0.2,BLIND_COUNT=14,BLIND_MIN_W=50;
+  var SPOT_R=0.5,SPOT_SOFT=1,SPOT_OP=0.8;
+  var DISTORT=0,SHINE_FLIP=0,MIRROR=0;
+  var MOUSE_DAMP=0.15;
 
   function hex2rgb(h){
-    h=h.replace(/^#/,'');
-    if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
-    var n=parseInt(h,16);
-    return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255];
+    h=h.replace(/^#/,'');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n=parseInt(h,16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255];
   }
 
+  // Prepare up to 8 color stops
+  var base=COLORS[0].slice(0,8);
+  if(base.length===1)base.push(base[0]);
+  while(base.length<8)base.push(base[base.length-1]);
+  var colorArr=[];
+  for(var i=0;i<8;i++)colorArr.push(hex2rgb(base[i]));
+  var colorCount=Math.max(2,Math.min(8,COLORS[1]));
+
+  var vSrc=`#version 300 es
+in vec2 aPosition;
+in vec2 aUv;
+out vec2 vUv;
+void main(){vUv=aUv;gl_Position=vec4(aPosition,0.0,1.0);}`;
+
+  var fSrc=`#version 300 es
+precision highp float;
+uniform vec3 iResolution;
+uniform vec2 iMouse;
+uniform float iTime;
+uniform float uAngle;
+uniform float uNoise;
+uniform float uBlindCount;
+uniform float uSpotlightRadius;
+uniform float uSpotlightSoftness;
+uniform float uSpotlightOpacity;
+uniform float uMirror;
+uniform float uDistort;
+uniform float uShineFlip;
+uniform vec3 uColor0;uniform vec3 uColor1;uniform vec3 uColor2;uniform vec3 uColor3;
+uniform vec3 uColor4;uniform vec3 uColor5;uniform vec3 uColor6;uniform vec3 uColor7;
+uniform int uColorCount;
+in vec2 vUv;
+out vec4 fragColor;
+
+float rand(vec2 co){return fract(sin(dot(co,vec2(12.9898,78.233)))*43758.5453);}
+vec2 rotate2D(vec2 p,float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c)*p;}
+
+vec3 getGradientColor(float t){
+  float tt=clamp(t,0.0,1.0);int count=uColorCount;if(count<2)count=2;
+  float scaled=tt*float(count-1);float seg=floor(scaled);float f=fractal(scaled);
+  if(seg<1.0)return mix(uColor0,uColor1,f);
+  if(seg<2.0&&count>2)return mix(uColor1,uColor2,f);
+  if(seg<3.0&&count>3)return mix(uColor2,uColor3,f);
+  if(seg<4.0&&count>4)return mix(uColor3,uColor4,f);
+  if(seg<5.0&&count>5)return mix(uColor4,uColor5,f);
+  if(seg<6.0&&count>6)return mix(uColor5,uColor6,f);
+  if(seg<7.0&&count>7)return mix(uColor6,uColor7,f);
+  if(count>7)return uColor7;if(count>6)return uColor6;if(count>5)return uColor5;
+  if(count>4)return uColor4;if(count>3)return uColor3;if(count>2)return uColor2;
+  return uColor1;
+}
+
+void main(){
+  vec2 uv0=vUv;float aspect=iResolution.x/iResolution.y;
+  vec2 p=uv0*2.0-1.0;p.x*=aspect;
+  vec2 pr=rotate2D(p,uAngle);pr.x/=aspect;
+  vec2 uv=pr*0.5+0.5;
+  vec2 uvMod=uv;
+  if(uDistort>0.0){float a=uvMod.y*6.0,b=uvMod.x*6.0,w=0.01*uDistort;uvMod.x+=sin(a)*w;uvMod.y+=cos(b)*w;}
+  float t=uvMod.x;if(uMirror>0.5)t=1.0-abs(1.0-2.0*fract(t));
+  vec3 base=getGradientColor(t);
+  vec2 offset=vec2(iMouse.x/iResolution.x,iMouse.y/iResolution.y);
+  float d=length(uv0-offset);float r=max(uSpotlightRadius,1e-4);float dn=d/r;
+  float spot=(1.0-2.0*pow(dn,uSpotlightSoftness))*uSpotlightOpacity;
+  vec3 cir=vec3(spot);
+  float stripe=fract(uvMod.x*max(uBlindCount,1.0));
+  if(uShineFlip>0.5)stripe=1.0-stripe;
+  vec3 ran=vec3(stripe);
+  vec3 col=cir+base-ran;
+  col+=(rand(gl_FragCoord.xy+iTime)-0.5)*uNoise;
+  fragColor=vec4(col,1.0);
+}`;
+
+  // Fix: use fract instead of fractional
+  fSrc=fSrc.replace(/fractal/g,'fract');
+
   function mkShader(type,src){
-    var s=gl.createShader(type);
-    gl.shaderSource(s,src);gl.compileShader(s);
+    var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
     if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(s));gl.deleteShader(s);return null;}
     return s;
   }
-
-  var vSrc=[
-    'attribute vec3 aPosition;',
-    'attribute vec4 aRandom;',
-    'attribute vec3 aColor;',
-    'uniform mat4 uProjection;',
-    'uniform mat4 uView;',
-    'uniform float uTime;',
-    'uniform float uSpread;',
-    'uniform float uBaseSize;',
-    'uniform float uSizeRandom;',
-    'varying vec4 vRandom;',
-    'varying vec3 vColor;',
-    'void main(){',
-    '  vRandom=aRandom;vColor=aColor;',
-    '  vec3 pos=aPosition*uSpread;pos.z*=10.0;',
-    '  float t=uTime;',
-    '  pos.x+=sin(t*aRandom.z+6.283*aRandom.w)*mix(0.1,1.5,aRandom.x);',
-    '  pos.y+=sin(t*aRandom.y+6.283*aRandom.x)*mix(0.1,1.5,aRandom.w);',
-    '  pos.z+=sin(t*aRandom.w+6.283*aRandom.y)*mix(0.1,1.5,aRandom.z);',
-    '  vec4 mv=uView*vec4(pos,1.0);',
-    '  gl_PointSize=uBaseSize*(1.0+uSizeRandom*(aRandom.x-0.5))/length(mv.xyz);',
-    '  gl_Position=uProjection*mv;',
-    '}'
-  ].join('\n');
-
-  var fSrc=[
-    'precision highp float;',
-    'uniform float uTime;',
-    'uniform float uAlpha;',
-    'varying vec4 vRandom;',
-    'varying vec3 vColor;',
-    'void main(){',
-    '  vec2 uv=gl_PointCoord.xy;float d=length(uv-vec2(0.5));',
-    '  if(uAlpha<0.5){',
-    '    if(d>0.5)discard;',
-    '    gl_FragColor=vec4(vColor+0.2*sin(uv.yxx+uTime+vRandom.y*6.283),1.0);',
-    '  }else{',
-    '    float circle=smoothstep(0.5,0.35,d)*0.85;',
-    '    gl_FragColor=vec4(vColor+0.15*sin(uv.yxx+uTime+vRandom.y*6.283),circle);',
-    '  }',
-    '}'
-  ].join('\n');
 
   var vs=mkShader(gl.VERTEX_SHADER,vSrc);
   var fs=mkShader(gl.FRAGMENT_SHADER,fSrc);
@@ -1470,45 +1502,52 @@ function init(){
   if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(prog));return;}
   gl.useProgram(prog);
 
+  // Full-screen quad
+  var quad=new Float32Array([-1,-1,0,0, 1,-1,1,0, -1,1,0,1, 1,1,1,1]);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,quad,gl.STATIC_DRAW);
   var aPos=gl.getAttribLocation(prog,'aPosition');
-  var aRnd=gl.getAttribLocation(prog,'aRandom');
-  var aCol=gl.getAttribLocation(prog,'aColor');
-  var uProj=gl.getUniformLocation(prog,'uProjection');
-  var uView=gl.getUniformLocation(prog,'uView');
-  var uTime=gl.getUniformLocation(prog,'uTime');
-  var uSpread=gl.getUniformLocation(prog,'uSpread');
-  var uBase=gl.getUniformLocation(prog,'uBaseSize');
-  var uSzRnd=gl.getUniformLocation(prog,'uSizeRandom');
-  var uAlpha=gl.getUniformLocation(prog,'uAlpha');
+  var aUv=gl.getAttribLocation(prog,'aUv');
+  gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,16,0);
+  gl.enableVertexAttribArray(aUv);gl.vertexAttribPointer(aUv,2,gl.FLOAT,false,16,8);
 
-  // Generate particles
-  var positions=new Float32Array(COUNT*3);
-  var randoms=new Float32Array(COUNT*4);
-  var colors=new Float32Array(COUNT*3);
-  var pal=COLORS.map(hex2rgb);
+  // Uniforms
+  var uRes=gl.getUniformLocation(prog,'iResolution');
+  var uMouse=gl.getUniformLocation(prog,'iMouse');
+  var uTime=gl.getUniformLocation(prog,'iTime');
+  var uAngle=gl.getUniformLocation(prog,'uAngle');
+  var uNoiseU=gl.getUniformLocation(prog,'uNoise');
+  var uBlindC=gl.getUniformLocation(prog,'uBlindCount');
+  var uSpotR=gl.getUniformLocation(prog,'uSpotlightRadius');
+  var uSpotS=gl.getUniformLocation(prog,'uSpotlightSoftness');
+  var uSpotO=gl.getUniformLocation(prog,'uSpotlightOpacity');
+  var uMirrorU=gl.getUniformLocation(prog,'uMirror');
+  var uDistortU=gl.getUniformLocation(prog,'uDistort');
+  var uShineF=gl.getUniformLocation(prog,'uShineFlip');
+  var uColors=[];
+  for(var i=0;i<8;i++)uColors.push(gl.getUniformLocation(prog,'uColor'+i));
+  var uColorCnt=gl.getUniformLocation(prog,'uColorCount');
 
-  for(var i=0;i<COUNT;i++){
-    var x,y,z,len;
-    do{x=Math.random()*2-1;y=Math.random()*2-1;z=Math.random()*2-1;len=Math.sqrt(x*x+y*y+z*z);}while(len>1);
-    positions[i*3]=x;positions[i*3+1]=y;positions[i*3+2]=z;
-    randoms[i*4]=Math.random();randoms[i*4+1]=Math.random();randoms[i*4+2]=Math.random();randoms[i*4+3]=Math.random();
-    var c=pal[i%pal.length];colors[i*3]=c[0];colors[i*3+1]=c[1];colors[i*3+2]=c[2];
+  gl.uniform1f(uAngle,ANGLE*Math.PI/180);
+  gl.uniform1f(uNoiseU,NOISE);
+  gl.uniform1f(uSpotR,SPOT_R);
+  gl.uniform1f(uSpotS,SPOT_SOFT);
+  gl.uniform1f(uSpotO,SPOT_OP);
+  gl.uniform1f(uMirrorU,MIRROR);
+  gl.uniform1f(uDistortU,DISTORT);
+  gl.uniform1f(uShineF,SHINE_FLIP);
+  gl.uniform1i(uColorCnt,colorCount);
+  for(var i=0;i<8;i++){
+    gl.uniform3f(uColors[i],colorArr[i][0],colorArr[i][1],colorArr[i][2]);
   }
 
-  function mkBuf(data,attr,sz){
-    var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,sz,gl.FLOAT,false,0,0);
-  }
-  mkBuf(positions,aPos,3);mkBuf(randoms,aRnd,4);mkBuf(colors,aCol,3);
+  var mouseTarget=[0,0],mouseCurrent=[0,0],lastT=0;
 
-  function perspective(fov,aspect,near,far){
-    var f=1.0/Math.tan(fov/2),nf=1/(near-far);
-    return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
-  }
-
-  var mouseX=0,mouseY=0,hoverX=0,hoverY=0;
-  if(HOVER){document.addEventListener('mousemove',function(e){mouseX=(e.clientX/window.innerWidth)*2-1;mouseY=-((e.clientY/window.innerHeight)*2-1);});}
-  var rotAngle=0;
+  document.addEventListener('mousemove',function(e){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var rect=canvas.getBoundingClientRect();
+    mouseTarget=[(e.clientX-rect.left)*dpr, (rect.height-(e.clientY-rect.top))*dpr];
+  });
 
   function resize(){
     var w=canvas.parentElement.clientWidth||window.innerWidth;
@@ -1517,33 +1556,43 @@ function init(){
     canvas.width=w*dpr;canvas.height=h*dpr;
     canvas.style.width=w+'px';canvas.style.height=h+'px';
     gl.viewport(0,0,canvas.width,canvas.height);
-  }
-
-  function render(t){
-    if(canvas.style.display==='none')return;
-    resize();
-    var time=t*0.001*SPEED;
-    rotAngle+=0.0003;
-    hoverX+=(mouseX*HOVER_F-hoverX)*0.03;
-    hoverY+=(mouseY*HOVER_F-hoverY)*0.03;
-    var aspect=canvas.width/canvas.height;
-    var proj=perspective(15*Math.PI/180,aspect,0.1,100);
-    var cy=Math.cos(rotAngle+hoverX),sy=Math.sin(rotAngle+hoverX);
-    var cx=Math.cos(hoverY),sx=Math.sin(hoverY);
-    var view=new Float32Array([cy,sx*sy,-cx*sy,0, 0,cx,sx,0, sy,-sx*cy,cx*cy,0, 0,0,-CAM_DIST,1]);
-    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-    gl.useProgram(prog);
-    gl.uniformMatrix4fv(uProj,false,proj);gl.uniformMatrix4fv(uView,false,view);
-    gl.uniform1f(uTime,time);gl.uniform1f(uSpread,SPREAD);
-    gl.uniform1f(uBase,BASE_SIZE);gl.uniform1f(uSzRnd,SZ_RND);
-    gl.uniform1f(uAlpha,ALPHA?1.0:0.0);
-    gl.drawArrays(gl.POINTS,0,COUNT);
-    requestAnimationFrame(render);
+    gl.uniform3f(uRes,canvas.width,canvas.height,1);
+    // Adjust blind count based on min width
+    var maxByMin=Math.max(1,Math.floor(w/BLIND_MIN_W));
+    var effective=BLIND_COUNT?Math.min(BLIND_COUNT,maxByMin):maxByMin;
+    gl.uniform1f(uBlindC,Math.max(1,effective));
+    // Init mouse to center on first resize
+    if(mouseTarget[0]===0&&mouseTarget[1]===0){
+      mouseTarget=[canvas.width/2,canvas.height/2];
+      mouseCurrent=[canvas.width/2,canvas.height/2];
+    }
   }
 
   resize();
   window.addEventListener('resize',resize);
+
+  function render(t){
+    if(canvas.style.display==='none'){requestAnimationFrame(render);return;}
+    var time=t*0.001;
+    gl.uniform1f(uTime,time);
+
+    // Mouse dampening
+    if(MOUSE_DAMP>0){
+      if(!lastT)lastT=t;
+      var dt=(t-lastT)/1000;lastT=t;
+      var tau=Math.max(1e-4,MOUSE_DAMP);
+      var factor=1-Math.exp(-dt/tau);if(factor>1)factor=1;
+      mouseCurrent[0]+=(mouseTarget[0]-mouseCurrent[0])*factor;
+      mouseCurrent[1]+=(mouseTarget[1]-mouseCurrent[1])*factor;
+    }else{
+      mouseCurrent[0]=mouseTarget[0];mouseCurrent[1]=mouseTarget[1];lastT=t;
+    }
+    gl.uniform2f(uMouse,mouseCurrent[0],mouseCurrent[1]);
+
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    requestAnimationFrame(render);
+  }
   requestAnimationFrame(render);
 })();
 
